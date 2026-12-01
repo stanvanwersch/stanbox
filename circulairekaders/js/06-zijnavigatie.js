@@ -157,7 +157,7 @@ const ill=k=>`<svg width="64" height="50" viewBox="0 0 64 50" fill="none" stroke
 const cmin=false; // tabs zijn niet meer in- of uitklapbaar
 const CARDCSS=`.sc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px;align-items:stretch;position:relative;z-index:20}
 .sc-card{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:10px;padding:6px 14px 6px 10px;cursor:pointer;text-align:left;font-family:Inter,sans-serif;color:#252422;transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease}
-.sc-card.k-inv{background:#dcd8d1}.sc-card.k-ok{background:#e28561}.sc-card.k-ev{background:#82ae9f}.sc-card.k-mki{background:#cbc5ba}.sc-card.k-ul{background:#f6f3ec}
+.sc-card.k-inv{background:#fbe3d2}.sc-card.k-ok{background:#f7c9a9}.sc-card.k-ev{background:#ef9a78}.sc-card.k-mki{background:#ec8566}.sc-card.k-ul{background:#f6f3ec}
 .sc-card svg{flex:none;width:44px;height:34px}
 .sc-card svg .n{fill:#fff}.sc-card svg .d{fill:#1f1d1a}
 .sc-card b{font:600 14px/1.2 Poppins,sans-serif;min-width:0}

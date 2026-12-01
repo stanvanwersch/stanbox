@@ -263,7 +263,7 @@ body.has-rail.has-tb{padding:0 28px 28px}
 .has-tb .tb-act .cartb,.has-tb #ptabs .cartb{justify-content:flex-start!important}
 .has-tb .tb-act .cartb svg,.has-tb #ptabs .cartb svg{width:15px!important;height:15px!important;flex:none}
 /* langere titel: letter schaalt mee met de schermbreedte */
-@media (min-width:701px){.has-tb .tb-title{font-size:clamp(17px,1.55vw,24px)}}
+@media (min-width:701px){.has-tb .tb-title{font-size:clamp(15px,1.5vw,24px)}}
 /* smal scherm (tot 1000px): ingeklapt filter blijft een kleine tab naast de onderdelen, het filterblok zelf verdwijnt */
 @media (max-width:1000px){
   .has-tb #app .layout.sc>.side{display:none!important}
@@ -272,9 +272,13 @@ body.has-rail.has-tb{padding:0 28px 28px}
   .has-tb #app .layout.sc>.main>.mhead>.oksb{display:flex!important}
 }
 /* titel begint op dezelfde lijn als de tabs (filterkolom 300px + tussenruimte) */
+/* titel gecentreerd in de bovenbalk (brede schermen) */
 @media (min-width:1001px){
-  .has-tb .tb-home{width:300px;justify-content:flex-start}
-  .has-tb .tb-title{margin-left:20px}
+  .has-tb .rail{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,max-content) minmax(max-content,1fr);column-gap:24px}
+  .has-tb .rl-sp{display:none}
+  .has-tb .tb-home{justify-self:start}
+  .has-tb .tb-title{margin:0;text-align:center}
+  .has-tb .rl-ut{justify-self:end}
 }
 /* venster Uitleg en Verantwoording: geen lijnen */
 .uld-h{border-bottom:0}

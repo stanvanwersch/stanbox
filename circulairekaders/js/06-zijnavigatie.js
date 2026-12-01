@@ -14,14 +14,14 @@ let cur=$('evwrap')&&!$('evwrap').hidden?'ev':'ok', utab='gen';
 let mini=false; try{ mini=localStorage.getItem('chvac-rail-min')==='1'; }catch(e){}
 
 const I={
- uitleg:'<path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>',
+ uitleg:'<path d="M9 17.5h6M10 20.5h4M12 3.2a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2v.5h5.2v-.5c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.2z"/>',
  inv:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
  ok:'<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>',
  ev:'<path d="M12 3l8.5 6.2-3.2 10H6.7L3.5 9.2z"/><path d="M12 8.5l3.6 2.6-1.4 4.2H9.8l-1.4-4.2z"/>',
  mki:'<path d="M5 19c0-8 5-13.5 14-14 0 9-5 14-13 14z"/><path d="M5 19l8-8"/>',
  fold:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
- verant:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
- chat:'<path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 12.5h5"/>',
+ verant:'<path d="M14.5 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7.5z"/><path d="M14.5 3.5v4h4"/><path d="M9 14l2 2 4-4"/>',
+ chat:'<path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 20l1-3.6C4.5 15 3.5 13.1 3.5 11c0-3.9 3.8-7 8.5-7z"/><circle cx="8.6" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="15.4" cy="11" r=".9" fill="currentColor" stroke="none"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/>'
 };
 const ic=(k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
@@ -52,7 +52,7 @@ function render(){ if(TB()){ if(tbReady) renderTB(); return; }
     <div class="rl-ut">
       <button type="button" class="rl-u" data-r="lang" title="${esc(u.lang)}">${ic('globe',17)}<span>${esc(u.lang)}</span></button>
       <button type="button" class="rl-u" data-r="verant" title="${esc(u.verant)}">${ic('verant',17)}<span>${esc(u.verant)}</span></button>
-      <span class="betaw rl-bw"><span class="lang" hidden>${u.langK}</span><button type="button" class="rl-u" aria-expanded="false" title="${esc(u.beta)}" onclick="betaToggle(this)">${ic('chat',17)}<span>${esc(u.beta)}</span></button></span>
+      <span class="betaw rl-bw"><span class="lang" hidden>${u.langK}</span><button type="button" class="rl-u tb-ul tb-fb" aria-expanded="false" title="${esc(u.beta)}" onclick="betaToggle(this)">${ic('chat',17)}<span>${esc(u.beta)}</span></button></span>
     </div>`;
 }
 function setMini(v){ mini=v; document.body.classList.toggle('rail-min',mini); try{ localStorage.setItem('chvac-rail-min',mini?'1':'0'); }catch(e){} render();
@@ -61,15 +61,21 @@ function setMini(v){ mini=v; document.body.classList.toggle('rail-min',mini); tr
 
 // Uitleg: venster over de tool met links de tabbladen en rechts de uitleg
 const dlg=document.createElement('dialog'); dlg.id='ul-dlg'; dlg.className='uld'; document.body.appendChild(dlg);
-function openUitleg(){ utab=N.items.some(it=>it.k===cur)?cur:'gen'; uitleg(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); dlg.querySelector('.uld-c').scrollTop=0; }
+function openUitleg(t){ utab=typeof t==='string'?t:(N.items.some(it=>it.k===cur)?cur:'gen'); uitleg(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); dlg.querySelector('.uld-c').scrollTop=0; }
+window.CHVAC_UITLEG=openUitleg;
 function uitleg(){
   const l=lang(), U=N.uitleg[l], u=N.ui[l];
-  const tabs=[['gen',U.tabs.gen,'uitleg']].concat(N.items.map(it=>[it.k,it[l][0],it.k]));
+  const tabs=[['gen',U.tabs.gen,'uitleg']].concat(N.items.map(it=>[it.k,it[l][0],it.k]),[['fb',U.tabs.fb,'chat'],['vw',u.verant,'verant']]);
   let body='';
   if(utab==='gen'){
-    body=`<h3>${esc(U.gen.h)}</h3>${U.gen.p.map(x=>`<p>${esc(x)}</p>`).join('')}
+    body=`<h3>${esc(U.gen.h)}</h3>${U.gen.p.map(x=>`<p>${esc(x).replace(/^([^?.]{3,40}\?) /,'<b>$1</b> ')}</p>`).join('')}
       <div class="ul-steps">${N.items.map(it=>`<button type="button" class="ul-step" data-utab="${it.k}"><span class="ic">${ic(it.k,22)}</span><b>${esc(it[l][0])}</b><small>${esc(it[l][1])}</small></button>`).join('')}</div>
       <p class="ul-note">${esc(U.gen.note)}</p>`;
+  } else if(utab==='vw'){
+    body=`<h3>${esc(u.verant)}</h3>${N.verant[l].map(([h,p])=>`<section class="vw-s"><h4>${esc(h)}</h4><p>${p}</p></section>`).join('')}`;
+  } else if(utab==='fb'){
+    body=`<h3>${esc(U.fb.h)}</h3>${U.fb.p.map(x=>`<p>${esc(x)}</p>`).join('')}
+      <div class="ul-fb">${[['Stan Vanwersch','DGBC','s.vanwersch@dgbc.nl'],['Sasja van Andel','TU Delft','S.M.vanAndel-1@tudelft.nl']].map(([n,o,m])=>`<a class="ul-fbc" href="mailto:${m}?subject=${encodeURIComponent(U.fb.subj)}"><span class="ic">${ic('chat',20)}</span><span><b>${n}</b> (${o})<small>${m}</small></span></a>`).join('')}</div>`;
   } else {
     const it=N.items.find(x=>x.k===utab), T=U[utab];
     body=`<h3>${esc(it[l][0])}${utab==='inv'||utab==='mki'?`<em class="np-tag">${esc(u.soon)}</em>`:''}</h3>${T.p.map(x=>`<p>${esc(x)}</p>`).join('')}
@@ -160,7 +166,8 @@ const CARDCSS=`.sc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)
 .sc-card.k-inv{background:#fbe3d2}.sc-card.k-ok{background:#f7c9a9}.sc-card.k-ev{background:#ef9a78}.sc-card.k-mki{background:#ec8566}.sc-card.k-ul{background:#f6f3ec}
 .sc-card svg{flex:none;width:44px;height:34px}
 .sc-card svg .n{fill:#fff}.sc-card svg .d{fill:#1f1d1a}
-.sc-card b{font:600 14px/1.2 Poppins,sans-serif;min-width:0}
+.sc-card b{font:600 13px/1.2 Poppins,sans-serif;min-width:0}
+.sc-row.ic .sc-card{justify-content:center;padding:6px}.sc-row.ic .sc-card>b{display:none}
 .sc-card:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(28,26,23,.12)}
 .sc-row .sc-card:not(.on){opacity:.62}
 .sc-row .sc-card:not(.on):hover,.sc-row .sc-card:not(.on):focus-visible{opacity:1}
@@ -183,7 +190,11 @@ const CARDCSS=`.sc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)
 @media (max-width:900px){.sc-row{grid-template-columns:repeat(3,minmax(0,1fr))}.sc-d{display:none}}`;
 function cardsHTML(){ const l=lang(), u=N.ui[l];
   return `<div class="sc-row" role="navigation" aria-label="${esc(u.nav)}">${N.items.map(it=>`<button type="button" class="sc-card k-${it.k}${cur===it.k?' on':''}" data-r="${it.k}" aria-current="${cur===it.k?'page':'false'}">${ill(it.k)}<b>${esc(it[l][0])}</b><span class="sc-d" role="tooltip"><b>${esc(it[l][0])}</b>${esc(it.kort?it.kort[l]:it[l][1])}</span></button>`).join('')}<button type="button" class="sc-card k-ul" data-ul="1">${ill('ul')}<b>${esc(u.uitleg)}</b><span class="sc-d" role="tooltip"><b>${esc(u.uitleg)}</b>${esc(u.uitlegS)}</span></button></div>`; }
-function putCards(host){ if(!host) return; const sig=cur+'|'+lang()+'|'+cmin, old=host.querySelector(':scope > .sc-row'); if(old&&old.dataset.sig===sig) return; if(old) old.remove(); host.insertAdjacentHTML('afterbegin',cardsHTML()); host.firstElementChild.dataset.sig=sig; }
+function putCards(host){ if(!host) return; const sig=cur+'|'+lang()+'|'+cmin, old=host.querySelector(':scope > .sc-row'); if(old&&old.dataset.sig===sig) return; if(old) old.remove(); host.insertAdjacentHTML('afterbegin',cardsHTML()); const row=host.firstElementChild; row.dataset.sig=sig; fitCards(row); }
+// past de tekst niet meer in een tab, dan alleen de iconen (gecentreerd); de naam staat nog in de uitleg bij aanwijzen
+function fitAll(){ document.querySelectorAll('.sc-row').forEach(fitCards); const R=EVR(); if(R) R.querySelectorAll('.sc-row').forEach(fitCards); }
+let fitT=0; window.addEventListener('resize',()=>{ cancelAnimationFrame(fitT); fitT=requestAnimationFrame(fitAll); }); if(document.fonts) document.fonts.ready.then(fitAll);
+function fitCards(row){ if(!row.isConnected||!row.getClientRects().length) return; const was=row.classList.contains('ic'); row.classList.remove('ic'); const over=[...row.querySelectorAll('.sc-card>b')].some(b=>b.scrollWidth>b.clientWidth+1); if(over||was) row.classList.toggle('ic',over); }
 function placeCards(){
   if(cur==='ok') putCards(document.querySelector('#app .main'));
   else if(cur==='ev'){ const R=EVR(); putCards(R&&R.querySelector('.main')); }
@@ -223,8 +234,7 @@ function renderTB(){
     <h1 class="tb-title" id="tb-title"></h1>
     <span class="rl-sp"></span>
     <div class="rl-ut">
-      <button type="button" class="rl-u" data-r="verant" title="${esc(u.verant)}" aria-label="${esc(u.verant)}">${ic('verant',19)}<span>${esc(u.verant)}</span></button>
-      <span class="betaw rl-bw"><span class="lang" hidden>${u.langK}</span><button type="button" class="rl-u" aria-expanded="false" title="${esc(u.beta)}" aria-label="${esc(u.beta)}" onclick="betaToggle(this)">${ic('chat',19)}<span>${esc(u.beta)}</span></button></span>
+      <span class="betaw rl-bw"><span class="lang" hidden>${u.langK}</span><button type="button" class="rl-u tb-ul tb-fb" aria-expanded="false" title="${esc(u.beta)}" aria-label="${esc(u.beta)}" onclick="betaToggle(this)">${ic('chat',19)}<span>${esc(u.beta)}</span></button></span>
       <span class="tb-sep" aria-hidden="true"></span>
       <span class="tb-lw"><button type="button" class="tb-lang" data-ltog aria-haspopup="true" aria-expanded="false" title="${esc(u.lang)}">${l==='en'?'English':'Nederlands'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <span class="tb-lm" role="menu" hidden>${[['nl','Nederlands'],['en','English']].map(([k,n])=>`<button type="button" role="menuitemradio" aria-checked="${k===l}" ${k===l?'data-lclose':'data-r="lang"'}>${n}</button>`).join('')}</span></span>
@@ -232,7 +242,7 @@ function renderTB(){
   setTitle(); placeOkTools(); placeCards();
 }
 // titel in de bovenbalk: altijd dezelfde, voor alle onderdelen
-function setTitle(){ const t=$('tb-title'); if(!t) return; const h=lang()==='en'?'Explore <em>circular interventions</em> and compare <em>HVAC concepts</em>':'Ontdek <em>circulaire interventies</em> en vergelijk <em>installatieconcepten</em>'; if(t.innerHTML!==h) t.innerHTML=h; }
+function setTitle(){ const t=$('tb-title'); if(!t) return; const h=lang()==='en'?'Circular HVAC systems':'Circulaire klimaatinstallaties'; if(t.innerHTML!==h) t.innerHTML=h; }
 if(TB()){
   const st=document.createElement('style'); st.textContent=CARDCSS; document.head.appendChild(st);
   const R=EVR(); if(R){ const s2=document.createElement('style'); s2.textContent=CARDCSS+`#seg{display:none!important}
@@ -320,7 +330,7 @@ function showHint(){
   h.innerHTML=`<span class="ic">${ic('uitleg',18)}</span><span>${N.ui[lang()].hint}</span>`;
   document.body.appendChild(h);
   const place=()=>{ const r=it.getBoundingClientRect(), narrow=TB()||innerWidth<=900;
-    if(narrow){ h.classList.add('dn'); h.style.left=Math.max(8,Math.min(innerWidth-h.offsetWidth-12,r.left))+'px'; h.style.top=(r.bottom+12)+'px'; }
+    if(narrow){ h.classList.add('dn'); const x=Math.max(8,Math.min(innerWidth-h.offsetWidth-12,r.left)); h.style.left=x+'px'; h.style.top=(r.bottom+12)+'px'; h.style.setProperty('--ax',Math.round(Math.max(14,Math.min(h.offsetWidth-26,r.left+r.width/2-x-6)))+'px'); }
     else { h.classList.remove('dn'); h.style.left=(r.right+14)+'px'; h.style.top=(r.top+r.height/2-h.offsetHeight/2)+'px'; } };
   place(); requestAnimationFrame(()=>h.classList.add('on'));
   const off=e=>{ document.removeEventListener('pointerdown',off,true); removeEventListener('resize',place);

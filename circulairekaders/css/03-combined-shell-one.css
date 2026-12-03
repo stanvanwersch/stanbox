@@ -103,7 +103,7 @@
 /* ---- homepage ---- */
 .cover{position:fixed;inset:0;z-index:450;overflow-y:auto;background:#f6f3ec;color:var(--text);display:flex;align-items:center;justify-content:center;padding-block:56px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 .cover[hidden]{display:none!important}
-.cover::before{content:"";position:fixed;inset:auto 0 0 0;height:46vh;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 400' preserveAspectRatio='none'%3E%3Cpath d='M0 170 C260 100 470 110 720 170 C960 228 1200 222 1600 140 V400 H0Z' fill='%23eb5e28' fill-opacity='.10'/%3E%3Cpath d='M0 260 C300 210 520 222 780 262 C1040 302 1280 296 1600 238 V400 H0Z' fill='%23288271' fill-opacity='.10'/%3E%3Cpath d='M0 330 C320 300 560 312 820 335 C1080 358 1320 352 1600 318 V400 H0Z' fill='%23eb5e28' fill-opacity='.08'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.cover::before{content:"";position:fixed;inset:auto 0 0 0;height:clamp(80px,11vw,170px);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1905 170' preserveAspectRatio='none'%3E%3Cpath d='M0 32 C320 52 620 54 920 30 C1170 12 1420 6 1905 32 V170 H0Z' fill='%23e1835f'/%3E%3Cpath d='M0 52 C420 92 820 94 1120 81 C1420 76 1660 96 1905 118 V170 H0Z' fill='%23d9673a'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
 .cv-in{position:relative;width:100%;max-width:1180px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
 .cv-logos{display:flex;align-items:center;gap:26px;margin-bottom:52px}
 .cv-logos img{height:46px;width:auto;display:block}
@@ -159,3 +159,6 @@ body.cv-open{overflow:hidden}
 }
 @media (max-width:700px){.sslot{order:5;flex:1 1 100%!important;max-width:none!important}#app .mhead .cartb{min-width:0;padding:0 12px}#app .mhead .cartb .cl{display:inline!important}.vseg button{width:96px!important}.vseg::before{width:96px}.vseg[data-at="1"]::before{transform:translateX(98px)}}
 @media (max-width:700px){.uhead{grid-template-columns:minmax(0,1fr);row-gap:14px}.ulogos{grid-row:1;justify-self:start}.tsw{grid-row:2}.uhead h1{grid-row:3;font-size:23px}#cartBtn{min-width:0}}
+/* golf onderaan het startscherm: inhoud blijft erboven, ook op lage schermen */
+.cover{padding-bottom:calc(clamp(80px,11vw,170px) + 16px)}
+.cover .cv-in{position:relative;z-index:1}

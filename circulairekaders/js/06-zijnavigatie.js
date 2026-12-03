@@ -100,8 +100,8 @@ function verant(){ const l=lang(), u=N.ui[l];
 const fdlg=document.createElement('dialog'); fdlg.id='fb-dlg'; fdlg.className='uld fbd'; document.body.appendChild(fdlg);
 function openFb(){ const u=N.ui[lang()];
   fdlg.setAttribute('aria-label',u.beta);
-  if(!fdlg.querySelector('iframe')) fdlg.innerHTML=`<div class="uld-h"><h2>${esc(u.beta)}</h2><button type="button" class="uld-x" data-fclose="1" aria-label="${esc(u.close)}" title="${esc(u.close)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><iframe src="${N.fbForm}" title="${esc(u.beta)}" allow="fullscreen" loading="lazy"></iframe>`;
-  else fdlg.querySelector('h2').textContent=u.beta;
+  if(!fdlg.querySelector('iframe')) fdlg.innerHTML=`<div class="uld-h"><h2>${esc(u.beta)}</h2><button type="button" class="uld-x" data-fclose="1" aria-label="${esc(u.close)}" title="${esc(u.close)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="fb-intro">${esc(u.fbIntro)}</p><iframe src="${N.fbForm}" title="${esc(u.beta)}" allow="fullscreen" loading="lazy"></iframe>`;
+  else { fdlg.querySelector('h2').textContent=u.beta; fdlg.querySelector('.fb-intro').textContent=u.fbIntro; }
   if(fdlg.showModal) fdlg.showModal(); else fdlg.setAttribute('open',''); }
 function openVerant(){ verant(); if(vdlg.showModal) vdlg.showModal(); else vdlg.setAttribute('open',''); vdlg.querySelector('.uld-c').scrollTop=0; }
 function page(k){

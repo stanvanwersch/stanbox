@@ -52,7 +52,7 @@ function render(){ if(TB()){ if(tbReady) renderTB(); return; }
     <div class="rl-ut">
       <button type="button" class="rl-u" data-r="lang" title="${esc(u.lang)}">${ic('globe',17)}<span>${esc(u.lang)}</span></button>
       <button type="button" class="rl-u" data-r="verant" title="${esc(u.verant)}">${ic('verant',17)}<span>${esc(u.verant)}</span></button>
-      <span class="betaw rl-bw"><span class="lang" hidden>${u.langK}</span><button type="button" class="rl-u tb-ul tb-fb" aria-expanded="false" title="${esc(u.beta)}" onclick="betaToggle(this)">${ic('chat',17)}<span>${esc(u.beta)}</span></button></span>
+      <button type="button" class="rl-u tb-ul tb-fb" data-r="fb" title="${esc(u.beta)}">${ic('chat',17)}<span>${esc(u.beta)}</span></button>
     </div>`;
 }
 function setMini(v){ mini=v; document.body.classList.toggle('rail-min',mini); try{ localStorage.setItem('chvac-rail-min',mini?'1':'0'); }catch(e){} render();
@@ -75,7 +75,8 @@ function uitleg(){
     body=`<h3>${esc(u.verant)}</h3>${N.verant[l].map(([h,p])=>`<section class="vw-s"><h4>${esc(h)}</h4><p>${p}</p></section>`).join('')}`;
   } else if(utab==='fb'){
     body=`<h3>${esc(U.fb.h)}</h3>${U.fb.p.map(x=>`<p>${esc(x)}</p>`).join('')}
-      <div class="ul-fb">${[['Stan Vanwersch','DGBC','s.vanwersch@dgbc.nl'],['Sasja van Andel','TU Delft','S.M.vanAndel-1@tudelft.nl']].map(([n,o,m])=>`<a class="ul-fbc" href="mailto:${m}?subject=${encodeURIComponent(U.fb.subj)}"><span class="ic">${ic('chat',20)}</span><span><b>${n}</b> (${o})<small>${m}</small></span></a>`).join('')}</div>`;
+      <p><button type="button" class="ul-b pri" data-ufb="1">${esc(U.fb.btn)}</button></p>
+      <p class="ul-fbm">${esc(U.fb.mail)}</p><div class="ul-fb">${[['Stan Vanwersch','DGBC','s.vanwersch@dgbc.nl'],['Sasja van Andel','TU Delft','S.M.vanAndel-1@tudelft.nl']].map(([n,o,m])=>`<a class="ul-fbc" href="mailto:${m}?subject=${encodeURIComponent(U.fb.subj)}"><span class="ic">${ic('chat',20)}</span><span><b>${n}</b> (${o})<small>${m}</small></span></a>`).join('')}</div>`;
   } else {
     const it=N.items.find(x=>x.k===utab), T=U[utab];
     body=`<h3>${esc(it[l][0])}${utab==='inv'||utab==='mki'?`<em class="np-tag">${esc(u.soon)}</em>`:''}</h3>${T.p.map(x=>`<p>${esc(x)}</p>`).join('')}
@@ -95,6 +96,13 @@ function verant(){ const l=lang(), u=N.ui[l];
   vdlg.setAttribute('aria-label',u.verant);
   vdlg.innerHTML=`<div class="uld-h"><h2>${esc(u.verant)}</h2><button type="button" class="uld-x" data-vclose="1" aria-label="${esc(u.close)}" title="${esc(u.close)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="uld-c">${N.verant[l].map(([h,p])=>`<section class="vw-s"><h3>${esc(h)}</h3><p>${p}</p></section>`).join('')}</div>`; }
+// Feedback: venster met het feedbackformulier (Jotform); het formulier laadt pas als je het opent
+const fdlg=document.createElement('dialog'); fdlg.id='fb-dlg'; fdlg.className='uld fbd'; document.body.appendChild(fdlg);
+function openFb(){ const u=N.ui[lang()];
+  fdlg.setAttribute('aria-label',u.beta);
+  if(!fdlg.querySelector('iframe')) fdlg.innerHTML=`<div class="uld-h"><h2>${esc(u.beta)}</h2><button type="button" class="uld-x" data-fclose="1" aria-label="${esc(u.close)}" title="${esc(u.close)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><iframe src="${N.fbForm}" title="${esc(u.beta)}" allow="fullscreen" loading="lazy"></iframe>`;
+  else fdlg.querySelector('h2').textContent=u.beta;
+  if(fdlg.showModal) fdlg.showModal(); else fdlg.setAttribute('open',''); }
 function openVerant(){ verant(); if(vdlg.showModal) vdlg.showModal(); else vdlg.setAttribute('open',''); vdlg.querySelector('.uld-c').scrollTop=0; }
 function page(k){
   const s=$('sec-'+k), l=lang(), p=N.pages[k][l], u=N.ui[l];
@@ -117,6 +125,7 @@ rail.addEventListener('click',e=>{
   if(r==='lang'){ $('lang').click(); render(); refreshPages(); return; }
   if(r==='uitleg'){ openUitleg(); return; }
   if(r==='verant'){ openVerant(); return; }
+  if(r==='fb'){ openFb(); return; }
   if(N.items.some(it=>it.k===r)){ if(mini) setMini(false); go(r); }
 });
 // uitlegpagina: tabbladen en knoppen
@@ -124,6 +133,8 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('#ul-dlg [data-utab]'); if(t){ utab=t.dataset.utab; uitleg(); return; }
   const g=e.target.closest('#ul-dlg [data-ugo]'); if(g){ dlg.close(); if(mini) setMini(false); go(g.dataset.ugo); return; }
   if(e.target.closest('#ul-dlg [data-uclose]')){ dlg.close(); return; }
+  if(e.target.closest('#ul-dlg [data-ufb]')){ dlg.close(); openFb(); return; }
+  if(e.target.closest('#fb-dlg [data-fclose]')||e.target===fdlg){ fdlg.close(); return; }
   if(e.target.closest('#ul-dlg [data-uinfo]')){ dlg.close(); $('infoBtn').click(); return; }
   if(e.target===dlg){ dlg.close(); return; }
   if(e.target.closest('#vw-dlg [data-vclose]')||e.target===vdlg){ vdlg.close(); }
@@ -162,7 +173,7 @@ const ILL={
 const ill=k=>`<svg width="64" height="50" viewBox="0 0 64 50" fill="none" stroke="#1f1d1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ILL[k]}</svg>`;
 const cmin=false; // tabs zijn niet meer in- of uitklapbaar
 const CARDCSS=`.sc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px;align-items:stretch;position:relative;z-index:20}
-.sc-card{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:10px;padding:6px 14px 6px 10px;cursor:pointer;text-align:left;font-family:Inter,sans-serif;color:#252422;transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease}
+.sc-card{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:10px;padding:6px 14px 6px 10px;cursor:pointer;text-align:left;font-family:Poppins,sans-serif;color:#252422;transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease}
 .sc-card.k-inv{background:#fbe3d2}.sc-card.k-ok{background:#f7c9a9}.sc-card.k-ev{background:#ef9a78}.sc-card.k-mki{background:#ec8566}.sc-card.k-ul{background:#f6f3ec}
 .sc-card svg{flex:none;width:44px;height:34px}
 .sc-card svg .n{fill:#fff}.sc-card svg .d{fill:#1f1d1a}
@@ -171,7 +182,7 @@ const CARDCSS=`.sc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)
 .sc-card:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(28,26,23,.12)}
 .sc-row .sc-card:not(.on){opacity:.62}
 .sc-row .sc-card:not(.on):hover,.sc-row .sc-card:not(.on):focus-visible{opacity:1}
-.sc-d{position:absolute;left:0;top:calc(100% + 8px);width:max(100%,240px);box-sizing:border-box;background:#fff;color:#4f4b45;border:1px solid #e4dfd6;border-radius:8px;box-shadow:0 8px 22px rgba(28,26,23,.14);padding:10px 12px;font:400 12.5px/1.45 Inter,sans-serif;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease,visibility 0s .15s;pointer-events:none;z-index:30}
+.sc-d{position:absolute;left:0;top:calc(100% + 8px);width:max(100%,240px);box-sizing:border-box;background:#fff;color:#4f4b45;border:1px solid #e4dfd6;border-radius:8px;box-shadow:0 8px 22px rgba(28,26,23,.14);padding:10px 12px;font:400 12.5px/1.45 Poppins,sans-serif;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease,visibility 0s .15s;pointer-events:none;z-index:30}
 .sc-d b{display:block;font:600 13px/1.3 Poppins,sans-serif;color:#252422;margin-bottom:3px}
 .sc-card:hover .sc-d,.sc-card:focus-visible .sc-d{opacity:1;visibility:visible;transform:none;transition-delay:.25s,.25s,0s}
 .sc-card:last-child .sc-d{left:auto;right:0}
@@ -234,7 +245,7 @@ function renderTB(){
     <h1 class="tb-title" id="tb-title"></h1>
     <span class="rl-sp"></span>
     <div class="rl-ut">
-      <span class="betaw rl-bw"><span class="lang" hidden>${u.langK}</span><button type="button" class="rl-u tb-ul tb-fb" aria-expanded="false" title="${esc(u.beta)}" aria-label="${esc(u.beta)}" onclick="betaToggle(this)">${ic('chat',19)}<span>${esc(u.beta)}</span></button></span>
+      <button type="button" class="rl-u tb-ul tb-fb" data-r="fb" title="${esc(u.beta)}" aria-haspopup="dialog">${ic('chat',19)}<span>${esc(u.beta)}</span></button>
       <span class="tb-sep" aria-hidden="true"></span>
       <span class="tb-lw"><button type="button" class="tb-lang" data-ltog aria-haspopup="true" aria-expanded="false" title="${esc(u.lang)}">${l==='en'?'English':'Nederlands'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <span class="tb-lm" role="menu" hidden>${[['nl','Nederlands'],['en','English']].map(([k,n])=>`<button type="button" role="menuitemradio" aria-checked="${k===l}" ${k===l?'data-lclose':'data-r="lang"'}>${n}</button>`).join('')}</span></span>

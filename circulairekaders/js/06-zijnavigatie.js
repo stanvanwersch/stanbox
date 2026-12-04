@@ -253,7 +253,7 @@ function renderTB(){
   setTitle(); placeOkTools(); placeCards();
 }
 // titel in de bovenbalk: altijd dezelfde, voor alle onderdelen
-function setTitle(){ const t=$('tb-title'); if(!t) return; const h=lang()==='en'?'Circular HVAC systems':'Circulaire klimaatinstallaties'; if(t.innerHTML!==h) t.innerHTML=h; }
+function setTitle(){ const t=$('tb-title'); if(!t) return; const h=`<span class="ckis"><b>CKI</b> <i>Studio</i><sup class="ckiv">v1</sup></span>`; if(t.innerHTML!==h) t.innerHTML=h; }
 if(TB()){
   const st=document.createElement('style'); st.textContent=CARDCSS; document.head.appendChild(st);
   const R=EVR(); if(R){ const s2=document.createElement('style'); s2.textContent=CARDCSS+`#seg{display:none!important}

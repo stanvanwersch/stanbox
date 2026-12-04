@@ -1,8 +1,8 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const LBL={nl:['Ontwerpkader','Evaluatiekader'],en:['Design','Evaluation']};
-const CV={nl:{h:'Kaders voor <em>circulaire klimaatinstallaties</em>',p:'Ontdek welke circulaire interventies er zijn voor verwarming, koeling en ventilatie en vergelijk installatieconcepten op circulariteit, comfort en kosten.',b1:'Start',b2:'Wat doet deze tool?',c1t:'Interventies',fx:{sedum:'Sedumdak',shade:'Zonwering',trees:'Bomen en groen',pipeins:'Leidingisolatie'},c1s:'Interventies in het gebouw',c2t:'Vergelijken',c2s:'Concepten in een radardiagram',foot:'Deze interactieve tool wordt ontwikkeld door TU Delft, Dutch Green Building Council en LBP|SIGHT en is bedoeld om te leren en verkennen. Deze tool is nog in ontwikkeling.'},
- en:{h:'Frameworks for <em>circular HVAC systems</em>',p:'Explore circular interventions for heating, cooling and ventilation, and compare HVAC concepts on circularity, comfort and cost.',b1:'Start',b2:'What does this tool do?',c1t:'Interventions',fx:{sedum:'Sedum roof',shade:'Sun shading',trees:'Trees and greenery',pipeins:'Pipe insulation'},c1s:'Interventions in the building',c2t:'Compare',c2s:'Concepts in a radar diagram',foot:'This interactive tool is being developed by TU Delft, Dutch Green Building Council and LBP|SIGHT and is intended for learning and exploration. This tool is still in development.'}};
+const CV={nl:{h:'<span class="ckis"><b>CKI</b> <i>Studio</i><sup class="ckiv">v1</sup></span>',p:'Ontdek welke circulaire interventies er zijn voor verwarming, koeling en ventilatie en vergelijk installatieconcepten op circulariteit, comfort en kosten.',b1:'Start',b2:'Wat doet deze tool?',c1t:'Interventies',fx:{sedum:'Sedumdak',shade:'Zonwering',trees:'Bomen en groen',pipeins:'Leidingisolatie'},c1s:'Interventies in het gebouw',c2t:'Vergelijken',c2s:'Concepten in een radardiagram',foot:'Deze interactieve tool wordt ontwikkeld door TU Delft, Dutch Green Building Council en LBP|SIGHT en is bedoeld om te leren en verkennen. Deze tool is nog in ontwikkeling.'},
+ en:{h:'<span class="ckis"><b>CKI</b> <i>Studio</i><sup class="ckiv">v1</sup></span>',p:'Explore circular interventions for heating, cooling and ventilation, and compare HVAC concepts on circularity, comfort and cost.',b1:'Start',b2:'What does this tool do?',c1t:'Interventions',fx:{sedum:'Sedum roof',shade:'Sun shading',trees:'Trees and greenery',pipeins:'Pipe insulation'},c1s:'Interventions in the building',c2t:'Compare',c2s:'Concepts in a radar diagram',foot:'This interactive tool is being developed by TU Delft, Dutch Green Building Council and LBP|SIGHT and is intended for learning and exploration. This tool is still in development.'}};
 const ARR='<svg viewBox="17 11 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 27.6Q27 23.4 34 14.3M25.4 15.1C28.4 14.6 31.3 14.3 34.3 14.1C34.2 17.1 34 19.9 33.7 22.8"/></svg>';
 function paintCover(){ const l=lang(), c=CV[l]||CV.nl;
   $('cv-h').innerHTML=c.h; $('cv-p').textContent=c.p; const AR='<svg viewBox="17 11 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 27.6Q27 23.4 34 14.3M25.4 15.1C28.4 14.6 31.3 14.3 34.3 14.1C34.2 17.1 34 19.9 33.7 22.8"/></svg>'; $('cv-b1').innerHTML=c.b1+AR; $('cv-b2').textContent=c.b2; $('cv-foot').textContent=c.foot;
@@ -10,7 +10,7 @@ function paintCover(){ const l=lang(), c=CV[l]||CV.nl;
   const cv=window.OK&&OK.cover?OK.cover():null, th=cv?cv.u:(window.OK?OK.thumb('r'):'');
   $('cv-c1v').innerHTML=th?`<img src="${th}" alt="">`+(cv?Object.entries(cv.pts).filter(([k,[x,y]])=>x>.04&&x<.9&&y>.06&&y<.94).map(([k,[x,y]])=>`<span class="cvm" style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%"><i>+</i><b>${c.fx[k]||k}</b></span>`).join(''):''):''; $('cv-c2v').innerHTML=window.EV?EV.radar():'';
   const lb=$('cv-lang'); lb.textContent=l==='nl'?'en':'nl'; lb.title=l==='nl'?'English':'Nederlands'; lb.setAttribute('aria-label',lb.title); }
-function home(){ $('cover').hidden=false; document.body.classList.add('cv-open'); paintCover(); $('cover').scrollTop=0; document.title='Circular HVAC Framework'; }
+function home(){ $('cover').hidden=false; document.body.classList.add('cv-open'); paintCover(); $('cover').scrollTop=0; document.title='CKI Studio'; }
 function enter(t){ $('cover').hidden=true; document.body.classList.remove('cv-open'); show(t); window.scrollTo(0,0); }
 let tool='ok', placed=false; try{ if(localStorage.getItem('chvac-tool')==='ev') tool='ev'; }catch(e){}
 // logos double as the way home
@@ -24,7 +24,7 @@ function paint(){
   ['ok','ev'].forEach(k=>{ const b=$('tsw-'+k); b.classList.toggle('on',tool===k); b.setAttribute('aria-selected',String(tool===k)); });
   const ab=$('tsw-'+tool), ti=$('tind'); if(!placed) ti.classList.add('now'); ti.style.left=ab.offsetLeft+'px'; ti.style.width=ab.offsetWidth+'px'; if(!placed){ void ti.offsetWidth; ti.classList.remove('now'); placed=true; }
   $('uh1').innerHTML=tool==='ok'?(window.OK?OK.h1():''):(window.EV?EV.h1():'');
-  document.title=tool==='ok'?(window.OK?OK.name():''):(window.EV?EV.name():'');
+  document.title='CKI Studio';
   document.documentElement.lang=l;
 }
 function show(t){

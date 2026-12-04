@@ -159,7 +159,7 @@ function frame(){ const st=$('stage'); if(!st) return; const w=st.clientWidth; M
 /* views */
 function draw(){
   const t=L();
-  document.documentElement.lang=S.lang; document.title=t.name;
+  document.documentElement.lang=S.lang; document.title='CKI Studio';
   if(window.UH) UH.sync('ok');
   $('q').placeholder=t.search; $('q').setAttribute('aria-label',t.search); $('qx').setAttribute('aria-label',t.clear);
   cartBtn(); $('infoL').textContent=t.info; brBtnUpd(); if(infoDlg&&infoDlg.open) renderInfo(); $('lang').textContent=t.langBtn; $('lang').title=t.langTitle; $('lang').setAttribute('aria-label',t.langTitle);

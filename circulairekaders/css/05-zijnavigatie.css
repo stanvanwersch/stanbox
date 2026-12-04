@@ -311,3 +311,7 @@ body.has-rail.has-tb{padding:0 28px 28px}
 .uld.fbd iframe{flex:1;width:100%;border:0;background:var(--white)}
 .ul-fbm{margin-top:18px!important;color:var(--text2)}
 .uld.fbd .fb-intro{margin:0 22px 14px;padding:14px 18px;background:#f6f3ec;border-radius:10px;font-size:14px;line-height:1.55;color:var(--text2)}
+/* logo's iets kleiner */
+.has-tb .tb-home img{height:28px}
+.cv-logos img{height:40px}
+@media (max-width:900px){.cv-logos img{height:32px}}

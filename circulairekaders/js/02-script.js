@@ -29,12 +29,12 @@ const T={
   lead:'Kies een gebouwtype en een installatiefunctie. Klik daarna op een punt in de doorsnede om te zien welke circulaire interventies daar mogelijk zijn.',
   step1:'Kies een gebouw',step2:'Kies een functie',
   B:{r:['Woningbouw','Rijwoning of appartement'],c:['Utiliteitsbouw','Kantoorgebouw']},
-  building:'Gebouw',func:'Functie',filters:'Filters',reset:'Filters herstellen',
+  building:'Toepasbaarheid',users:'Gebruiker',allU:'Alle gebruikers',U:{arch:'Architecten',cons:'Installatieadviseurs',inst:'Installateurs',mfr:'Installatiefabrikanten',own:'Vastgoedeigenaren'},func:'Functie',filters:'Filters',reset:'Filters herstellen',
   FN:{heating:'Verwarming',cooling:'Koeling',ventilation:'Ventilatie'},
-  LV:{context:'Contextniveau',building:'Gebouwniveau',system:'Systeemniveau',product:'Productniveau',component:'Componentniveau'},
+  LV:{context:'Omgevingsniveau',building:'Gebouwniveau',system:'Systeemniveau',product:'Productniveau',component:'Componentniveau'},
   AP:{c:'Utiliteitsbouw',r:'Woningbouw'},
   GO:{m:'Materiaalreductie',e:'Energiereductie'},
-  ST:{reconsider:'Heroverwegen',reuse:'Hergebruiken',repair_on:'Repareren of reviseren op locatie',repair_off:'Repareren, reviseren of herfabriceren elders',repurpose:'Herbestemmen',d_context:'Contextniveau',d_building:'Gebouwniveau',g_design:'Algemene ontwerprichtlijnen',g_org:'Organisatorische maatregelen'},
+  ST:{reconsider:'Heroverwegen',reuse:'Hergebruiken',repair_on:'Repareren of reviseren op locatie',repair_off:'Repareren, reviseren of herfabriceren elders',repurpose:'Herbestemmen',d_context:'Omgevingsniveau',d_building:'Gebouwniveau',g_design:'Algemene ontwerprichtlijnen',g_org:'Organisatorische maatregelen'},
   CO:{gen:'Opwekking',dist:'Distributie',term:'Afgifte',ctrl:'Regeling',gen_all:'Algemeen'},
   H:{ctx:['Omgeving','Schaduw, groen en zon rond het gebouw'],bld:['Gebouwschil','Isolatie, glas, zonwering en indeling'],gen:['Opwekking','Warmtepomp, ketel, WTW-unit of LBK'],dist:['Distributie','Leidingen, kanalen en pompen'],term:['Afgifte','Radiatoren, vloer, klimaatplafond en roosters'],ctrl:['Regeling','Thermostaten, sensoren en software'],gnl:['Algemeen','Ontwerprichtlijnen en afspraken met leveranciers']},
   pickF:'Kies hierboven verwarming, koeling of ventilatie om de klikbare punten te zien.',
@@ -44,18 +44,18 @@ const T={
   gNote:'Algemene ontwerprichtlijnen en organisatorische maatregelen gelden voor alle gebouwen, functies en schaalniveaus. Je ziet ze daarom altijd allemaal, zonder filters.',
   IN:{lead:'Deze website biedt informatie over hoe klimaatinstallaties op een meer circulaire manier kunnen worden ontworpen. De informatie wordt op verschillende abstractie- en schaalniveaus aangeboden, zodat deze voor verschillende gebruikers relevante inzichten biedt, zoals installatieadviseurs, HVAC-fabrikanten, architecten en vastgoedeigenaren.',
    h1:'Wat vind je hier?',p1:'De website biedt zowel algemene richtlijnen voor een meer circulair ontwerp als specifieke maatregelen om de vraag naar HVAC-systemen te verminderen en om HVAC-systemen zelf meer circulair te maken.',
-   types:{guidelines:'Algemene richtlijnen voor een meer circulair ontwerp, plus organisatorische maatregelen.',demand:'Maatregelen op gebouw- en contextniveau die de vraag naar klimaatinstallaties verminderen.',systems:'Maatregelen die de installatie zelf circulairder maken, volgens de R-strategieën.'},go:'Bekijk in de tabel',
+   types:{guidelines:'Algemene richtlijnen voor een meer circulair ontwerp, plus organisatorische maatregelen.',demand:'Maatregelen op gebouw- en omgevingsniveau die de vraag naar klimaatinstallaties verminderen.',systems:'Maatregelen die de installatie zelf circulairder maken, volgens de R-strategieën.'},go:'Bekijk in de tabel',
    h2:'Systeemonderdelen: het FODAR-principe',p2:'Strategieën kunnen worden gefilterd op basis van verschillende systeemonderdelen, volgens het FODAR-principe. Hierbij worden de systeemonderdelen onderverdeeld in vier categorieën: opwekkingsapparaten, distributiesystemen, afgiftesystemen en regelsystemen. Deze categorieën kunnen verder worden uitgesplitst naar de functies verwarming, koeling en ventilatie.',
    fodar:[['F','Functie',['Verwarming','Koeling','Ventilatie']],['O','Opwekking',['Warmtepomp','Gasketel','Koelmachine']],['D','Distributie',['Leidingen','Pompen','Luchtkanalen']],['A','Afgifte',['Radiatoren','Vloerverwarming','Ventilatieroosters']],['R','Regeling',['Thermostaten','Sensoren','Gebouwautomatisering']]],
    h3:'Schaalniveaus',p3:'Daarnaast kunnen bij het circulair ontwerpen van HVAC-systemen verschillende schaalniveaus worden beschouwd: het systeem-, product- en componentniveau, maar ook een breder perspectief waarbij gekeken wordt naar het gebouw en de omgeving.',
    lvx:{context:['Zonnestraling','Groene omgeving','Schaduw'],building:['Isolatie','Oriëntatie en indeling','Zonwering'],system:['Samenstelling van installatieproducten'],product:['Bijv. een warmtepomp, ventilatiekanaal of radiator'],component:['Onderdelen in producten, bijv. een motor']},
    h4:'Voor wie?',p4:'Welk schaalniveau het meest relevant is, verschilt per gebruiker.',
-   who:[['Installatieadviseurs','naar verwachting vooral het systeem- en productniveau.',['system','product']],['HVAC-fabrikanten','met name het componentniveau.',['component']],['Architecten','waarschijnlijk het gebouw- en contextniveau.',['building','context']],['Vastgoedeigenaren','alle schaalniveaus kunnen relevant zijn.',['*']]],
+   who:[['Installatieadviseurs','naar verwachting vooral het systeem- en productniveau.',['system','product']],['Installateurs','waarschijnlijk vooral het systeem-, product- en componentniveau.',['system','product','component']],['HVAC-fabrikanten','met name het componentniveau.',['component']],['Architecten','waarschijnlijk het gebouw- en omgevingsniveau.',['building','context']],['Vastgoedeigenaren','alle schaalniveaus kunnen relevant zijn.',['*']]],
    src:'De gegevens in dit overzicht zijn verzameld door middel van interviews met experts met kennis en ervaring op het gebied van HVAC en de circulaire economie. Het overzicht wordt regelmatig bijgewerkt.'},cart:'Mijn selectie',cartEb:'Ontwerpkader circulaire klimaatinstallaties',name:'Ontwerpkader circulaire klimaatinstallaties',add:'Toevoegen aan selectie',added:'In je selectie',addAria:'Toevoegen aan mijn selectie',rmAria:'Verwijderen uit mijn selectie',csv:'Download CSV',print:'Opslaan als PDF',toConcept:'Maak er een concept van',busy:'PDF maken…',pdfName:'mijn-selectie-circulaire-klimaatinstallaties.pdf',pg2:'Pagina',fTitle:'Filter',foldF:'Filter inklappen',hideP:'Paneel naar rechts schuiven',showP:'Paneel tonen',clearF:'Wissen',view:'Weergave',kCt:'Categorie',csvH:['Maatregel','Categorie','R-strategie / niveau','Component','Functie','Schaalniveau','Toepassing','Doel','Waarom dit helpt','Aandachtspunt','BREEAM-NL'],none:'Geen interventies bij deze filters.',
   allParts:'Alle onderdelen',interventions:'interventies',results:'Zoekresultaten',noResults:'Geen interventies gevonden.',
   tagM:'materiaal',tagE:'energie',lgLv:'schaalniveau',lgW:'bekend neveneffect',
-  why:'Waarom dit helpt',watch:'Aandachtspunt',brIh:'BREEAM-NL',brIp:'BREEAM is de internationaal erkende en onafhankelijke certificeringsmethode die de duurzaamheidsprestaties van gebouwen, gebieden en projecten inzichtelijk maakt. DGBC beheert en ontwikkelt de Nederlandse methode: BREEAM-NL. Er bestaan drie keurmerken: BREEAM-NL Nieuwbouw en Renovatie, BREEAM-NL In-Use (bestaande bouw) en BREEAM-NL Gebied. Voor elk keurmerk is een beoordelingsrichtlijn beschikbaar met de criteria voor het behalen van een BREEAM-NL-certificaat. Op <a href="https://www.breeam.nl" target="_blank" rel="noopener">breeam.nl</a> vind je meer informatie over de methode. In deze tool vink je boven de lijst met interventies <i>Toon link met BREEAM-NL</i> aan om te zien aan welke credits een interventie kan bijdragen. Dat is indicatief en geen garantie voor een hogere score: of een credit wordt toegekend, bepaalt de assessor.',brT:'Relatie met BREEAM-NL',brOn:'Toon de relatie met BREEAM-NL',brOff:'Verberg de relatie met BREEAM-NL',brNone:'Geen directe relatie met BREEAM-NL gevonden.',brNote:'Indicatief: de interventie kan bijdragen aan deze credits. Dit is geen garantie voor een hogere score. Of een credit wordt toegekend, bepaalt de assessor.',brNoteS:'De interventie kan bijdragen aan deze credits. Dit is geen garantie voor een hogere score. Of een credit wordt toegekend, bepaalt de assessor.',brInf:'Relatie met BREEAM-NL',brPopP:'Zet dit aan om bij elke interventie te zien aan welke BREEAM-NL-credits ze kan bijdragen. In de lijst verschijnen dan de creditcodes. Klik je op een interventie, dan zie je de credits per schema.',brTog:'Toon relatie met BREEAM-NL',brTogL:'Toon link met BREEAM-NL',brNb:'Nieuwbouw en renovatie',brIu:'In-Use',brSel:'Bijdrage aan BREEAM-NL',brSelS:'Credits waaraan je selectie mogelijk bijdraagt (aantal interventies)',brCsv:'BREEAM-NL',noWhy:'Nog niet beschreven in het kader.',noNeg:'Geen neveneffecten genoemd in de interviews. Dat betekent niet dat ze er niet zijn.',
-  kFn:'Functie',kLv:'Schaalniveau',kCo:'Component',kSt:'R-strategie',kCat:'Categorie',kAp:'Toepassing',kGo:'Doel',notSpec:'Niet gespecificeerd',and:' en ',
+  why:'Waarom dit helpt',watch:'Aandachtspunt',brIh:'BREEAM-NL',brIp:'BREEAM is de internationaal erkende en onafhankelijke certificeringsmethode die de duurzaamheidsprestaties van gebouwen, gebieden en projecten inzichtelijk maakt. DGBC beheert en ontwikkelt de Nederlandse methode: BREEAM-NL. Er bestaan drie keurmerken: BREEAM-NL Nieuwbouw en Renovatie, BREEAM-NL In-Use (bestaande bouw) en BREEAM-NL Gebied. Voor elk keurmerk is een beoordelingsrichtlijn beschikbaar met de criteria voor het behalen van een BREEAM-NL-certificaat. Op <a href="https://www.breeam.nl" target="_blank" rel="noopener">breeam.nl</a> vind je meer informatie over de methode. In deze tool vink je in het filtervlak <i>Toon link met BREEAM-NL</i> aan om te zien aan welke credits een interventie kan bijdragen. Dat is indicatief en geen garantie voor een hogere score: of een credit wordt toegekend, bepaalt de assessor.',brT:'Relatie met BREEAM-NL',brOn:'Toon de relatie met BREEAM-NL',brOff:'Verberg de relatie met BREEAM-NL',brNone:'Geen directe relatie met BREEAM-NL gevonden.',brNote:'Indicatief: de interventie kan bijdragen aan deze credits. Dit is geen garantie voor een hogere score. Of een credit wordt toegekend, bepaalt de assessor.',brNoteS:'De interventie kan bijdragen aan deze credits. Dit is geen garantie voor een hogere score. Of een credit wordt toegekend, bepaalt de assessor.',brInf:'Relatie met BREEAM-NL',brPopP:'Zet dit aan om bij elke interventie te zien aan welke BREEAM-NL-credits ze kan bijdragen. In de lijst verschijnen dan de creditcodes. Klik je op een interventie, dan zie je de credits per schema.',brTog:'Toon relatie met BREEAM-NL',brTogL:'Toon link met BREEAM-NL',brNb:'Nieuwbouw en renovatie',brIu:'In-Use',brSel:'Bijdrage aan BREEAM-NL',brSelS:'Credits waaraan je selectie mogelijk bijdraagt (aantal interventies)',brCsv:'BREEAM-NL',noWhy:'Nog niet beschreven in het kader.',noNeg:'Geen neveneffecten genoemd in de interviews. Dat betekent niet dat ze er niet zijn.',
+  kFn:'Functie',kLv:'Schaalniveau',kCo:'Component',kSt:'R-strategie',kCat:'Categorie',kAp:'Toepasbaarheid',kUs:'Gebruikers',kGo:'Doel',notSpec:'Niet gespecificeerd',and:' en ',
   rooms:{r:['Zolder','Slaapkamer','Woonkamer'],c:['Kantoorvloer']},
   src:'Interventies verzameld in zeven semigestructureerde interviews met acht installatieprofessionals en geordend met een analytisch model van R-strategieën (Potting, 2017), FODAR-componenten en schaalniveaus. Effectiviteit en neveneffecten zijn nog niet per project geëvalueerd. Ontwikkeld door TU Delft, Dutch Green Building Council en LBP|SIGHT.'
  },
@@ -65,7 +65,7 @@ const T={
   lead:'Choose a building type and an HVAC function. Then click a point in the cross-section to see which circular interventions are possible there.',
   step1:'Choose a building',step2:'Choose a function',
   B:{r:['Residential','Terraced house or apartment'],c:['Commercial','Office building']},
-  building:'Building',func:'Function',filters:'Filters',reset:'Reset filters',
+  building:'Applicability',users:'User',allU:'All users',U:{arch:'Architects',cons:'Installation consultants',inst:'Installers',mfr:'HVAC manufacturers',own:'Real estate owners'},func:'Function',filters:'Filters',reset:'Reset filters',
   FN:{heating:'Heating',cooling:'Cooling',ventilation:'Ventilation'},
   LV:{context:'Contextual level',building:'Building level',system:'System level',product:'Product level',component:'Component level'},
   AP:{c:'Commercial construction',r:'Residential construction'},
@@ -86,12 +86,12 @@ const T={
    h3:'Scale levels',p3:'Also, different scale levels can be considered in circular HVAC design: including the system, product and component level, but also a more zoomed out perspective can be considered at the building and contextual level.',
    lvx:{context:['Solar radiation','Green surroundings','Shade'],building:['Insulation','Orientation and layout','Sun shading'],system:['Composition of installation products'],product:['E.g. a heat pump, ventilation duct or radiator'],component:['Parts within products, e.g. a motor']},
    h4:'Who is it for?',p4:'Which scale level is most relevant differs per stakeholder.',
-   who:[['Installation consultants','the system and product level are expected to be the most relevant.',['system','product']],['HVAC manufacturers','the component level is expected to be the most relevant.',['component']],['Architects','the building and contextual level probably offer the most relevant insights.',['building','context']],['Property owners','all levels could be relevant.',['*']]],
+   who:[['Installation consultants','the system and product level are expected to be the most relevant.',['system','product']],['Installers','the system, product and component level are probably the most relevant.',['system','product','component']],['HVAC manufacturers','the component level is expected to be the most relevant.',['component']],['Architects','the building and contextual level probably offer the most relevant insights.',['building','context']],['Property owners','all levels could be relevant.',['*']]],
    src:'The data in this overview is collected through interviews with experts with a background related to HVAC and circular economy and will be updated on a regular basis.'},cart:'My selection',cartEb:'Circular HVAC Design Framework',name:'Circular HVAC Design Framework',add:'Add to selection',added:'In your selection',addAria:'Add to my selection',rmAria:'Remove from my selection',csv:'Download CSV',print:'Save as PDF',toConcept:'Turn into a concept',busy:'Creating PDF…',pdfName:'my-selection-circular-hvac.pdf',pg2:'Page',fTitle:'Filter',foldF:'Collapse filter',hideP:'Slide panel to the right',showP:'Show panel',clearF:'Clear',view:'View',kCt:'Category',csvH:['Intervention','Category','R-strategy / level','Component','Function','Scale level','Applicability','Goal','Why this helps','Consideration','BREEAM-NL'],none:'No interventions match these filters.',
   allParts:'All parts',interventions:'interventions',results:'Search results',noResults:'No interventions found.',
   tagM:'material',tagE:'energy',lgLv:'scale level',lgW:'known side-effect',
-  why:'Why this helps',watch:'Consideration',brIh:'BREEAM-NL',brIp:'BREEAM is the internationally recognised, independent certification method that makes the sustainability performance of buildings, areas and projects transparent. DGBC manages and develops the Dutch method: BREEAM-NL. There are three schemes: BREEAM-NL New Construction and Renovation, BREEAM-NL In-Use (existing buildings) and BREEAM-NL Area. For each scheme an assessment guideline is available with the criteria for obtaining a BREEAM-NL certificate. More information about the method is available at <a href="https://www.breeam.nl" target="_blank" rel="noopener">breeam.nl</a>. In this tool, tick <i>Show link with BREEAM-NL</i> above the list of interventions to see which credits an intervention can contribute to. This is indicative and no guarantee of a higher score: whether a credit is awarded is up to the assessor.',brT:'Relation with BREEAM-NL',brOn:'Show the relation with BREEAM-NL',brOff:'Hide the relation with BREEAM-NL',brNone:'No direct relation with BREEAM-NL found.',brNote:'Indicative: the intervention can contribute to these credits. This is no guarantee of a higher score. Whether a credit is awarded is up to the assessor.',brNoteS:'The intervention can contribute to these credits. This is no guarantee of a higher score. Whether a credit is awarded is up to the assessor.',brInf:'Relation with BREEAM-NL',brPopP:'Turn this on to see for each intervention which BREEAM-NL credits it can contribute to. The credit codes then appear in the list. Click an intervention to see the credits per scheme.',brTog:'Show relation with BREEAM-NL',brTogL:'Show link with BREEAM-NL',brNb:'New construction and renovation',brIu:'In-Use',brSel:'Contribution to BREEAM-NL',brSelS:'Credits your selection may contribute to (number of interventions)',brCsv:'BREEAM-NL',noWhy:'Not yet described in the framework.',noNeg:'No side-effects recorded in the interviews. That does not mean there are none.',
-  kFn:'Function',kLv:'Scale level',kCo:'Component',kSt:'R-strategy',kCat:'Category',kAp:'Applicability',kGo:'Goal',notSpec:'Not specified',and:' and ',
+  why:'Why this helps',watch:'Consideration',brIh:'BREEAM-NL',brIp:'BREEAM is the internationally recognised, independent certification method that makes the sustainability performance of buildings, areas and projects transparent. DGBC manages and develops the Dutch method: BREEAM-NL. There are three schemes: BREEAM-NL New Construction and Renovation, BREEAM-NL In-Use (existing buildings) and BREEAM-NL Area. For each scheme an assessment guideline is available with the criteria for obtaining a BREEAM-NL certificate. More information about the method is available at <a href="https://www.breeam.nl" target="_blank" rel="noopener">breeam.nl</a>. In this tool, tick <i>Show link with BREEAM-NL</i> in the filter panel to see which credits an intervention can contribute to. This is indicative and no guarantee of a higher score: whether a credit is awarded is up to the assessor.',brT:'Relation with BREEAM-NL',brOn:'Show the relation with BREEAM-NL',brOff:'Hide the relation with BREEAM-NL',brNone:'No direct relation with BREEAM-NL found.',brNote:'Indicative: the intervention can contribute to these credits. This is no guarantee of a higher score. Whether a credit is awarded is up to the assessor.',brNoteS:'The intervention can contribute to these credits. This is no guarantee of a higher score. Whether a credit is awarded is up to the assessor.',brInf:'Relation with BREEAM-NL',brPopP:'Turn this on to see for each intervention which BREEAM-NL credits it can contribute to. The credit codes then appear in the list. Click an intervention to see the credits per scheme.',brTog:'Show relation with BREEAM-NL',brTogL:'Show link with BREEAM-NL',brNb:'New construction and renovation',brIu:'In-Use',brSel:'Contribution to BREEAM-NL',brSelS:'Credits your selection may contribute to (number of interventions)',brCsv:'BREEAM-NL',noWhy:'Not yet described in the framework.',noNeg:'No side-effects recorded in the interviews. That does not mean there are none.',
+  kFn:'Function',kLv:'Scale level',kCo:'Component',kSt:'R-strategy',kCat:'Category',kAp:'Applicability',kUs:'Users',kGo:'Goal',notSpec:'Not specified',and:' and ',
   rooms:{r:['Attic','Bedroom','Living room'],c:['Office floor']},
   src:'Interventions collected in seven semi-structured interviews with eight HVAC practitioners and structured with an analytical model of R-strategies (Potting, 2017), FODAR components and scale levels. Effectiveness and side-effects have not yet been evaluated per project. Developed by TU Delft, Dutch Green Building Council and LBP|SIGHT.'
  }
@@ -99,7 +99,7 @@ const T={
 
 /* state */
 const ALL={l:['context','building','system','product','component'],g:['m','e']};
-const S={sideMin:(()=>{try{return localStorage.getItem('chvac-okside')==='1';}catch(e){return false;}})(),mode:'3d',ta:'all',tf:'all',tab:'systems',lang:'nl',b:'r',f:null,h:null,q:'',l:new Set(),g:new Set()};
+const S={sideMin:(()=>{try{return localStorage.getItem('chvac-okside')==='1';}catch(e){return false;}})(),mode:'3d',ta:'all',u:new Set(),uOpen:false,tf:'all',tab:'demand',lang:'nl',b:'r',f:null,h:null,q:'',l:new Set(),g:new Set()};
 try{const s=JSON.parse(localStorage.getItem('chvac-v')||'null'); if(s){if(s.lang==='en'||s.lang==='nl')S.lang=s.lang; S.br=!!s.br;}}catch(e){}
 const save=()=>{try{localStorage.setItem('chvac-v',JSON.stringify({lang:S.lang,br:!!S.br}));}catch(e){}};
 const L=()=>T[S.lang];
@@ -113,8 +113,10 @@ function inHot(it,h){
 }
 function hotOf(it){return HK.find(h=>inHot(it,h));}
 const passL=it=>!S.l.size||S.l.has(it.l);
-const passG=it=>!S.g.size||it.g.some(g=>S.g.has(g));
-function passF(it){ return passL(it)&&passG(it); }
+const passG=()=>true;   // filteren op doel (materiaal/energie) is weg; het doel staat nog als label bij elke interventie
+// filter Gebruiker (kolom Users in de Excel van Sasja); geldt net als Toepasbaarheid niet voor de algemene richtlijnen
+const passU=it=>!S.u.size||isG(it)||(it.u||[]).some(x=>S.u.has(x));
+function passF(it){ return passL(it)&&passG(it)&&passU(it); }
 const matchQ=it=>{ if(S.qa){ const s=['t','w','t2','w2'].map(k=>it[k]||'').join(' ').toLowerCase(); return S.qa.some(k=>s.includes(k)); } const q=S.q.toLowerCase(); return ['t','w','n','t2','w2','n2'].map(k=>it[k]||'').join(' ').toLowerCase().includes(q);};
 const isG=it=>/^g_/.test(it.s);
 function pool(){return DATA.filter(it=>it.a.includes(S.b)&&it.f===S.f&&(isG(it)||passF(it)));}
@@ -183,8 +185,8 @@ function draw(){
 }
 
 const TPAGES=[
- {id:'systems',rows:['reconsider','reuse','repair_on','repair_off','repurpose'],cols:['gen','dist','term','ctrl'],colKey:'CO',rowHead:'rStrat',pick:(it,r,c)=>it.s===r&&it.c===c},
  {id:'demand',rows:['d_context','d_building'],cols:['heating','cooling','ventilation'],colKey:'FN',rowHead:'level',pick:(it,r,c)=>it.s===r&&it.f===c},
+ {id:'systems',rows:['reconsider','reuse','repair_on','repair_off','repurpose'],cols:['gen','dist','term','ctrl'],colKey:'CO',rowHead:'rStrat',pick:(it,r,c)=>it.s===r&&it.c===c},
  {id:'guidelines',rows:['all'],cols:['g_design','g_org'],colKey:'ST',pick:(it,r,c)=>it.s===c}];
 const TREG=[];
 function setApp(h){ const sb=document.querySelector('.search'), mv=[$('cartBtn'),$('infoBtn'),$('brBtn'),$('lang'),$('beta')].filter(Boolean), foc=document.activeElement===$('q');
@@ -219,23 +221,27 @@ function side(){
   const bOpts=tbl?[['all',t.allB],['r',t.B.r[0]],['c',t.B.c[0]]]:[['r',t.B.r[0]],['c',t.B.c[0]]];
   const fOpts=(tbl?[['all',t.allF]]:[]).concat(['heating','cooling','ventilation'].map(f=>[f,t.FN[f]]));
   const ck=(g,k,lab,n)=>{const on=S[g].has(k); return `<button type="button" class="ck${!n&&!on?' zero':''}" data-g="${g}" data-k="${k}" aria-pressed="${on}"><span class="bx"></span><span class="lb">${lab}</span><span class="n">(${n})</span></button>`;};
-  const nL=k=>group(base.filter(it=>it.l===k&&passG(it))).length, nG=k=>group(base.filter(it=>it.g.includes(k)&&passL(it))).length;
-  const nLs=tbl?selL(pid).length:S.l.size, nAct=gOnly?0:nLs+S.g.size;
+  const nL=k=>group(base.filter(it=>it.l===k&&passU(it))).length;
+  const nLs=tbl?selL(pid).length:S.l.size, nAct=gOnly?0:nLs+(S.u.size?1:0);
+  // Gebruiker: keuzelijst waarin je meerdere gebruikers tegelijk aanvinkt (niets aangevinkt = alle gebruikers).
+  const uK=Object.keys(t.U).filter(k=>S.u.has(k)), uLbl=!uK.length?t.allU:uK.map(k=>t.U[k]).join(', ');
+  const uSel=`<div class="usel${S.uOpen?' open':''}" data-u><button type="button" class="usb" data-uopen aria-haspopup="listbox" aria-expanded="${!!S.uOpen}" aria-label="${t.users}"><span>${uLbl}</span></button>${S.uOpen?`<div class="ulist" role="listbox" aria-multiselectable="true">${Object.entries(t.U).map(([k,l])=>`<label class="uopt"><input type="checkbox" data-uk="${k}"${S.u.has(k)?' checked':''}><span>${l}</span></label>`).join('')}${uK.length?`<button type="button" class="uclr" data-uclr>${t.allU}</button>`:''}</div>`:''}</div>`;
   const clr=g=>(g==='l'?nLs:S[g].size)?`<button type="button" class="sclr" data-clr="${g}">${t.clearF}</button>`:'';
   el.classList.toggle('so',!!S.so);
   el.innerHTML=`<div class="sideh"><h2><button type="button" class="stog" aria-expanded="${!!S.so}">${t.fTitle}${nAct?`<span class="sn">${nAct}</span>`:''}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h2><button type="button" class="sfold" data-okfold aria-label="${t.foldF}" title="${t.foldF}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
     ${gOnly?`<section><p class="snote">${t.gNote}</p></section>`:`
+    <section><div class="sh"><h3>${t.users}</h3></div>${uSel}</section>
     <section><div class="sh"><h3>${t.building}</h3></div><div class="pills">${bOpts.map(([k,l])=>pill(tbl?'ta':'b',k,l,tbl?S.ta===k:S.b===k)).join('')}</div></section>
     ${showF?`<section><div class="sh"><h3>${t.func}</h3></div><div class="pills">${fOpts.map(([k,l])=>pill(tbl?'tf':'f',k,l,tbl?S.tf===k:S.f===k,k==='all'?'':' f-'+k+(!tbl&&!S.f?' pulse':''))).join('')}</div></section>`:''}
     <section><div class="sh"><h3>${t.kLv}</h3>${clr('l')}</div><div class="cks">${lvls.map(k=>ck('l',k,t.LV[k],nL(k))).join('')}</div></section>
-    <section><div class="sh"><h3>${t.kGo}</h3>${clr('g')}</div><div class="cks">${ALL.g.map(k=>ck('g',k,t.GO[k],nG(k))).join('')}</div></section>
+    ${BR?`<section class="sbr"><div class="sh"><h3>${t.brIh}</h3></div><div class="cks"><button type="button" class="ck" data-brtog="1" aria-pressed="${!!S.br}"><span class="bx"></span><span class="lb">${esc(t.brTogL)}</span></button></div></section>`:''}
     ${nAct?`<button class="rreset" type="button" data-reset>${t.reset}</button>`:''}`}${tbl?'':`<p class="scap" id="cap">${esc(CAPTXT)}</p>`}`;
 }
 const PGL={systems:['system','product','component'],demand:['context','building'],guidelines:[]};
 const selL=pid=>[...S.l].filter(x=>PGL[pid].includes(x));
 const passLp=(it,pid)=>{const sel=selL(pid); return !sel.length||sel.includes(it.l);};
 function tbase(it,pid){ if(pgOf(it.s)!==pid) return false; if(S.q&&!matchQ(it)) return false; if(pid==='guidelines') return true;
-  if(S.ta!=='all'&&!it.a.includes(S.ta)) return false; if(pid==='systems'&&S.tf!=='all'&&it.f!==S.tf) return false; return true; }
+  if(S.ta!=='all'&&!it.a.includes(S.ta)) return false; if(!passU(it)) return false; if(pid==='systems'&&S.tf!=='all'&&it.f!==S.tf) return false; return true; }
 function tpassP(it,pid){ return tbase(it,pid)&&(pid==='guidelines'||(passLp(it,pid)&&passG(it))); }
 function tpass(it){ return tpassP(it,pgOf(it.s)); }
 function drawTable(){
@@ -243,7 +249,7 @@ function drawTable(){
   $('ptabs').innerHTML=TPAGES.map(p=>{const n=group(vis.filter(it=>p.rows.some(r=>p.cols.some(c=>p.pick(it,r,c))))).length; return `<button type="button" class="ptab${S.tab===p.id?' on':''}" data-tab="${p.id}">${t.pg[p.id]}<span class="nc">${n}</span></button>`;}).join('');
   const p=TPAGES.find(x=>x.id===S.tab), head=p.rows[0]!=='all', lab=c=>t[p.colKey][c];
   let h=`<div class="tw"><table class="mx${p.cols.length<4?' single':''}"><thead><tr>${head?`<th class="rh">${t[p.rowHead]}</th>`:''}${p.cols.map(c=>`<th>${lab(c)}</th>`).join('')}</tr></thead><tbody>`;
-  p.rows.forEach(r=>{ h+=`<tr>${head?`<th scope="row">${t.ST[r]}</th>`:''}`; p.cols.forEach(c=>{ const gs=group(vis.filter(it=>p.pick(it,r,c)));
+  p.rows.forEach(r=>{ h+=`<tr>${head?`<th scope="row" data-st="${r}">${t.ST[r]}</th>`:''}`; p.cols.forEach(c=>{ const gs=group(vis.filter(it=>p.pick(it,r,c)));
     h+=`<td data-label="${esc(lab(c))}"${gs.length?'':' class="e"'}><div class="cell">${gs.length?gs.map(g=>{const id=TREG.push(g)-1, on=CART.has(g.t);
       return `<div class="trow${on?' in':''}"><button type="button" class="tiv" data-t="${id}"><span class="tx">${hx(tx(g.src,'t'))}</span></button>${addBtn('tap',id,on)}</div>`;}).join(''):'<div class="empty">—</div>'}</div></td>`; }); h+='</tr>'; });
   h+=`</tbody></table></div>`;
@@ -283,7 +289,7 @@ const brOf=(t,b)=>(BR&&BR.items[t]&&BR.items[t][b])||{};
 const brName=(b,s,k)=>brTx(BR&&BR.credits[b+s]&&BR.credits[b+s][k]);
 const brSch=(b,s)=>brTx(BR.schemas[b][s]);
 function brTypes(as){ const set=new Set(as); if(S.mode!=='table'&&S.b&&set.has(S.b)) return [S.b]; if(S.mode==='table'&&S.ta!=='all'&&set.has(S.ta)) return [S.ta]; return ['r','c'].filter(b=>set.has(b)); }
-// aanvinkoptie boven de lijst met interventies
+// (oud) aanvinkoptie boven de lijst met interventies; staat nu in het filtervlak
 function brChk(){ if(!BR) return ''; const t=L(); return `<button type="button" class="brchk" role="checkbox" aria-checked="${!!S.br}" data-brtog="1"><span class="bx"></span><span>${esc(t.brTogL)}</span></button>`; }
 // (oud) i-knop naast de paneeltitel met uitleg en schakelaar voor BREEAM-NL
 function brI(){ if(!BR) return ''; const t=L();
@@ -349,7 +355,7 @@ function panel(){
     const q=S.q.toLowerCase();
     const res=DATA.filter(it=>it.a.includes(S.b)&&passF(it)&&matchQ(it));
     const gs=group(res);
-    p.innerHTML=`<div class="ph"><div><h2>${t.results}</h2><p>${gs.length} ${t.interventions}</p></div></div><div class="pb">${brChk()}${
+    p.innerHTML=`<div class="ph"><div><h2>${t.results}</h2><p>${gs.length} ${t.interventions}</p></div></div><div class="pb">${
       gs.length?HK.map(k=>{const sub=gs.filter(g=>inHot(g.src,k)); return sub.length?`<div class="grp-t">${t.H[k][0]}</div>`+sub.map(g=>ivHTML(g,true)).join(''):'';}).join(''):`<div class="empty">${t.noResults}</div>`}</div>`;
     p.dataset.mode='search'; p.hidden=false; place(); return;
   }
@@ -368,7 +374,7 @@ function panel(){
   const keys=S.h==='gnl'?['g_design','g_org']:S.h==='ctx'?['d_context']:S.h==='bld'?['d_building']:RS;
   const gs=group(items);
   let body=keys.map(s=>{const sub=gs.filter(g=>g.s===s); return sub.length?`<div class="grp-t">${t.ST[s]}</div>`+sub.map(g=>ivHTML(g,false)).join(''):'';}).join('');
-  p.innerHTML=`<div class="ph"><div><h2>${t.H[S.h][0]}</h2><p>${gs.length} ${t.interventions}</p></div>${close}</div><div class="pb">${brChk()}${body||`<div class="empty">${t.none}</div>`}</div>`;
+  p.innerHTML=`<div class="ph"><div><h2>${t.H[S.h][0]}</h2><p>${gs.length} ${t.interventions}</p></div>${close}</div><div class="pb">${body||`<div class="empty">${t.none}</div>`}</div>`;
   const pk=S.b+S.f+S.h; const keep=pk===PANELKEY?p.scrollTop:0; PANELKEY=pk;
   p.dataset.mode=S.h==='gnl'?'gnl':'mk'; p.hidden=false; p.scrollTop=keep; place();
 }
@@ -392,7 +398,7 @@ document.addEventListener('click',e=>{
   const el=e.target;
   if(el.closest&&el.closest('#ev-host,.uhead')) return;
   if(el.closest('[data-brinf]')){ S.brPop=!S.brPop; panel(); return; }
-  if(el.closest('[data-brtog]')){ S.br=!S.br; save(); brBtnUpd(); if(S.b||S.mode==='table') update(); return; }
+  if(el.closest('[data-brtog]')){ S.br=!S.br; save(); brBtnUpd(); document.querySelectorAll('[data-brtog]').forEach(b=>b.setAttribute(b.getAttribute('role')==='checkbox'?'aria-checked':'aria-pressed',String(S.br))); if(S.b||S.mode==='table') update(); return; }
   if(S.brPop&&!el.closest('.brpop')){ S.brPop=false; panel(); }
   if(el.closest('#okgrip')){ if(OKG.moved){ OKG.moved=false; return; } S.popMin=!S.popMin; place(); return; }
   if(el.closest('[data-okfold]')){ S.sideMin=true; okSide(); return; }
@@ -410,7 +416,10 @@ document.addEventListener('click',e=>{
   const sc=el.closest('[data-clr]'); if(sc){ const g=sc.dataset.clr; if(g==='l'&&S.mode==='table') PGL[S.tab].forEach(x=>S.l.delete(x)); else S[g].clear(); update(); return;}
   const tap=el.closest('[data-tap]'); if(tap){toggleAp(TREG[+tap.dataset.tap].t); return;}
   const fi=el.closest('.fi'); if(fi){const s=S[fi.dataset.g],k=fi.dataset.k; s.has(k)?s.delete(k):s.add(k); update(); return;}
-  if(el.closest('[data-reset]')){S.l=new Set();S.g=new Set();update();return;}
+  if(el.closest('[data-uopen]')){ S.uOpen=!S.uOpen; update(); return; }
+  if(el.closest('[data-uclr]')){ S.u=new Set(); S.pin=null; S.pinG=null; update(); return; }
+  if(S.uOpen&&!el.closest('.usel')){ S.uOpen=false; update(); }
+  if(el.closest('[data-reset]')){S.l=new Set();S.g=new Set();S.u=new Set();update();return;}
   const b=el.closest('[data-b]'); if(b){ S.pin=null; S.pinG=null; SHOWN=''; const nb=b.dataset.b; if(S.b!==nb){S.b=nb;S.h=null;} draw(); window.scrollTo({top:0,behavior:'smooth'}); return;}
   const f=el.closest('[data-f]'); if(f&&f.tagName==='BUTTON'&&!f.classList.contains('ivr')){ S.pin=null; S.pinG=null;S.f=f.dataset.f; S.h=null; draw(); return;}
   const hh=el.closest('[data-h]'); if(hh){const k=hh.dataset.h||null; S.view=null; S.pin=null; S.pinG=null; S.popMin=false; S.h=(k&&S.h===k)?null:k; update(); return;}
@@ -429,6 +438,8 @@ document.addEventListener('click',e=>{
 if($('home')) $('home').addEventListener('click',()=>{S.mode='3d';S.b='r';S.f=null;S.l.clear();S.g.clear();S.h=null;S.q='';S.qa=null;$('q').value='';$('qx').hidden=true;draw();});
 $('lang').addEventListener('click',()=>{S.lang=S.lang==='nl'?'en':'nl'; save(); draw();});
 if($('brBtn')){ if(!BR) $('brBtn').remove(); else { brBtnUpd(); $('brBtn').addEventListener('click',()=>{ S.br=!S.br; save(); brBtnUpd(); if(S.b||S.mode==='table') update(); }); } }
+// filter Gebruiker (keuzelijst)
+document.addEventListener('change',e=>{ const u=e.target.closest&&e.target.closest('input[data-uk]'); if(!u) return; const k=u.dataset.uk; S.u.has(k)?S.u.delete(k):S.u.add(k); S.pin=null; S.pinG=null; update(); document.querySelector(`input[data-uk="${k}"]`)?.focus(); });
 $('q').addEventListener('input',e=>{S.qa=null; S.q=e.target.value.trim(); $('qx').hidden=!S.q; if(S.mode==='table') drawTable(); else if(S.q&&!S.b){S.b='r'; draw();} else if(S.b) update();});
 $('qx').addEventListener('click',()=>{$('q').value='';S.q='';S.qa=null;$('qx').hidden=true;if(S.b||S.mode==='table')update();$('q').focus();});
 
@@ -569,7 +580,9 @@ const m=e.target.closest&&e.target.closest('.mk,.gnl'); if(m&&m.dataset.h&&m.dat
 document.addEventListener('mouseout',e=>{const m=e.target.closest&&e.target.closest('.mk'); if(m&&!(e.relatedTarget&&m.contains(e.relatedTarget))) S3.hover(null);});
 try{THUMB.r=S3.thumb('r',960,600);THUMB.c=S3.thumb('c',960,600);}catch(e){}
 try{COVER=S3.thumbFx('r',960,600,['sedum','shade','trees','pipeins'],'heating');}catch(e){}
-window.OK={itemName:k=>{ const a=DATA.filter(d=>d.t===k); return a.length?tx(group(a)[0].src,'t'):k; },openItem:k=>{ const a=DATA.filter(d=>d.t===k); if(a.length) openDlg(group(a)[0]); },openFor:(label,kw)=>{ S.mode='3d'; if(!S.b) S.b='r'; S.qa=kw; S.q=label; $('q').value=label; $('qx').hidden=false; S.h=null; S.pin=null; S.pinG=null; draw(); },cover:()=>COVER,thumb:k=>THUMB[k]||'',side:()=>!!S.sideMin,setSide:v=>{ if(!!S.sideMin!==!!v){ S.sideMin=!!v; okSide(); } },lang:()=>S.lang,setLang:l=>{ if(S.lang!==l){ S.lang=l; save(); draw(); } },h1:()=>L().h1,name:()=>L().name,home:()=>$('home').click(),refresh:()=>{ if($('stage')){ S3.resize(); frame(); } }};
+// Startscherm: hetzelfde huis stap voor stap met meer interventies (voor de simulatie)
+let COVERS=[]; try{const K=['sedum','shade','trees','pipeins']; COVERS=K.map((k,i)=>S3.thumbFx('r',960,600,K.slice(0,i+1),'heating').u); COVERS.unshift(S3.thumbFx('r',960,600,[],'heating').u);}catch(e){}
+window.OK={itemName:k=>{ const a=DATA.filter(d=>d.t===k); return a.length?tx(group(a)[0].src,'t'):k; },openItem:k=>{ const a=DATA.filter(d=>d.t===k); if(a.length) openDlg(group(a)[0]); },openFor:(label,kw)=>{ S.mode='3d'; if(!S.b) S.b='r'; S.qa=kw; S.q=label; $('q').value=label; $('qx').hidden=false; S.h=null; S.pin=null; S.pinG=null; draw(); },cover:()=>COVER,covers:()=>COVERS,thumb:k=>THUMB[k]||'',side:()=>!!S.sideMin,setSide:v=>{ if(!!S.sideMin!==!!v){ S.sideMin=!!v; okSide(); } },lang:()=>S.lang,setLang:l=>{ if(S.lang!==l){ S.lang=l; save(); draw(); } },h1:()=>L().h1,name:()=>L().name,home:()=>$('home').click(),refresh:()=>{ const st=$('stage'); if(st){ if(S.b&&S3.hostEl&&S3.hostEl()!==st){ S3.mount(st,S.b,frame); S3.setEffects(S.b,fxKeys(S.b),false); update(); } S3.resize(); frame(); } }};
 draw();
 addEventListener('resize',()=>{S3.resize();frame();});
 const setH=()=>document.documentElement.style.setProperty('--head-h',($('head').offsetHeight+8)+'px');

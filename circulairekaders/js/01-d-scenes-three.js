@@ -88,6 +88,7 @@ function fxMats(M){return{
   pcm:new THREE.MeshStandardMaterial({color:0x8a6fd1,roughness:.6}),
   carpet:new THREE.MeshStandardMaterial({color:0xc8553d,roughness:1}),
   blade:new THREE.MeshStandardMaterial({color:0x6b7075,roughness:.5}),
+  pv:new THREE.MeshStandardMaterial({color:0x26385c,roughness:.25,metalness:.45}),
   sedum:M.sedum(4,6)};}
 function fxGroup(g,key){const grp=new THREE.Group(); grp.visible=false; grp.userData.fxKey=key; g.add(grp); return grp;}
 function fxify(fx){ Object.values(fx).forEach(grp=>grp.traverse(o=>{ if(!o.isMesh) return; o.userData.fx=true; delete o.userData.env; o.raycast=()=>{};
@@ -218,6 +219,7 @@ function house(){
   e=fxGroup(g,'pcm'); B(e,7.5,.16,9.5,F.pcm,0,y2-.24,0); fx.pcm=e;
   e=fxGroup(g,'carpet'); B(e,2.8,.04,2.0,F.carpet,1.7,y1+.13,1.6); fx.carpet=e;
   e=fxGroup(g,'fans'); ceilFan(e,F,1.4,y2-.75,.6); fx.fans=e;
+  e=fxGroup(g,'pv'); {const q=new THREE.Group(); [-1.35,0,1.35].forEach(x=>[-.2,.2].forEach(f=>B(q,1.2,.06,sl*.36,F.pv,x,.24,f*sl))); q.rotation.x=pitch; q.position.set(-2.1,roofY+.1,2.55); e.add(q);} fx.pv=e;
   fxify(fx);
 
   const anchors={ // marker anchor points per function
@@ -307,6 +309,7 @@ function office(){
   e=fxGroup(g,'pcm'); for(let i=1;i<=N;i++)B(e,X-.2,.14,2*Z-.3,F.pcm,X/2,y0+i*FH-.25,0); fx.pcm=e;
   e=fxGroup(g,'carpet'); fx.carpet=e;
   e=fxGroup(g,'fans'); for(let i=0;i<N;i++)ceilFan(e,F,3.2,y0+i*FH+FH-.75,.3); fx.fans=e;
+  e=fxGroup(g,'pv'); [.9,2.6].forEach(z=>{ for(let x=-5.6;x<5.7;x+=1.4) B(e,1.25,.06,.95,F.pv,x,top+.62,z,{rx:.35}); }); fx.pv=e;
   fxify(fx);
   const F2=y0+FH*2;
   const anchors={
@@ -340,7 +343,7 @@ const built={};
 function get(b){ if(!built[b]){const sc=base(); const d=b==='r'?house():office(); sc.add(d.group); built[b]={sc,...d}; restyle(b,'line');} return built[b]; }
 function thumb(b,w,h,f){ensureR(); const d=get(b); R.setSize(w,h,false); cam.aspect=w/h; cam.position.copy(d.cam); cam.lookAt(d.target); cam.updateProjectionMatrix(); setFn(b,f||null,null); R.setClearColor(0xf2eee7,1); R.render(d.sc,cam); const u=R.domElement.toDataURL('image/jpeg',.9); R.setClearColor(0x000000,0); return u;}
 function mount(el,b,frameCb){
-  ensureR(); host=el; cur=b; onFrame=frameCb; const d=get(b); scene=d.sc;
+  ensureR(); host=el; cur=b; onFrame=frameCb; quiet=false; const d=get(b); scene=d.sc;
   el.prepend(R.domElement); R.domElement.style.width='100%'; R.domElement.style.height='100%'; R.domElement.style.display='block'; R.domElement.style.touchAction='pan-y';
   cam.position.copy(d.cam);
   if(ctl) ctl.dispose();
@@ -356,7 +359,7 @@ function applyShift(){ if(!host) return; const w=host.clientWidth,h=host.clientH
 function setShift(px){ shT=px; }
 function stepShift(){ const d=shT-shC; if(Math.abs(d)<.5){ if(shC!==shT){shC=shT; applyShift();} return; } shC+=d*.14; applyShift(); }
 function resize(){ if(!host) return; const w=host.clientWidth, h=host.clientHeight; const c=R.domElement, pr=R.getPixelRatio(); if(c.width!==Math.floor(w*pr)||c.height!==Math.floor(h*pr)){ R.setSize(w,h,false); cam.aspect=w/h; applyShift(); if(scene) R.render(scene,cam); } else { cam.aspect=w/h; applyShift(); } }
-let raf=0; function loop(){ cancelAnimationFrame(raf); const tick=()=>{ raf=requestAnimationFrame(tick); if(!host||!document.body.contains(host)){cancelAnimationFrame(raf);return;} stepFly(); stepShift(); ctl.update(); t+=.016; pulse(); animFx(); animIcon(); R.render(scene,cam); if(onFrame)onFrame(); }; tick(); }
+let raf=0; function loop(){ cancelAnimationFrame(raf); const tick=()=>{ raf=requestAnimationFrame(tick); if(!host||!host.isConnected){cancelAnimationFrame(raf);return;} stepFly(); stepShift(); ctl.update(); t+=.016; pulse(); animFx(); animIcon(); R.render(scene,cam); if(onFrame)onFrame(); }; tick(); }
 let t=0, selKey=null, selFn=null;
 const COL={h:0xc0392b,c:0x2a6fc0,v:0x4bae8a};
 const FK={heating:'h',cooling:'c',ventilation:'v'};
@@ -396,7 +399,7 @@ function flyTo(p){ if(!ctl||!cur) return; const d=get(cur); if(!p){ goal={t:d.ta
   const tgt=d.target.clone().lerp(p,.5); goal={t:tgt,c:tgt.clone().add(dir.multiplyScalar(dist))}; }
 function stepFly(){ if(!goal) return; ctl.target.lerp(goal.t,.08); cam.position.lerp(goal.c,.08); if(ctl.target.distanceTo(goal.t)<.02&&cam.position.distanceTo(goal.c)<.05) goal=null; }
 /* picking */
-const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let onPick=null,onHover=null;
+const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let onPick=null,onHover=null,quiet=false;
 function pickAt(ev){ const r=R.domElement.getBoundingClientRect(); ptr.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1); ray.setFromCamera(ptr,cam);
   const k=f2k(selFn); if(!k) return null; const hits=ray.intersectObjects(scene.children,true);
   for(const h of hits){ const o=h.object; if(!o.isMesh||o.userData.halo||o.userData.fx||o.userData.flash) continue;
@@ -407,8 +410,8 @@ function pickAt(ev){ const r=R.domElement.getBoundingClientRect(); ptr.set((ev.c
   return null; }
 function bindPick(){ const el=R.domElement; let down=null;
   el.onpointerdown=e=>{down=[e.clientX,e.clientY];};
-  el.onpointerup=e=>{ if(!down) return; const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]); down=null; if(moved>6) return; if(onPick) onPick(pickAt(e)); };
-  el.onpointermove=e=>{ if(e.buttons||e.pointerType==='touch') return; const hk=pickAt(e); el.style.cursor=hk?'pointer':''; if(hk!==hovKey){ hovKey=hk; apply(cur); if(onHover) onHover(hk);} };
+  el.onpointerup=e=>{ if(!down) return; const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]); down=null; if(moved>6||quiet) return; if(onPick) onPick(pickAt(e)); };
+  el.onpointermove=e=>{ if(e.buttons||e.pointerType==='touch'||quiet) return; const hk=pickAt(e); el.style.cursor=hk?'pointer':''; if(hk!==hovKey){ hovKey=hk; apply(cur); if(onHover) onHover(hk);} };
   el.onpointerleave=()=>{ if(hovKey){hovKey=null; apply(cur); if(onHover) onHover(null);} el.style.cursor=''; };
 }
 
@@ -462,5 +465,7 @@ function animIcon(){ if(!icon||icon.userData.t0==null) return; const p=Math.min(
 function thumbFx(b,w,h,keys,f){ ensureR(); setEffects(b,new Set(keys),false); const u=thumb(b,w,h,f); const pts={};
   keys.forEach(k=>{ const c=fxCenter(b,k); if(c){ const v=c.clone().project(cam); pts[k]=[(v.x+1)/2,(1-v.y)/2]; } }); setEffects(b,new Set(),false); return {u,pts}; }
 function hover(hk){ if(hk===hovKey) return; hovKey=hk; if(cur) apply(cur); }
-return {thumbFx,thumb,mount,setFn,project,resize,get,restyle,flyTo,hover,setEffects,flashFx,fxCenter,setMute,setShift,showIcon,setValid:v=>{valid=new Set(v);},onPick:f=>{onPick=f;},onHover:f=>{onHover=f;},anchors:b=>get(b).anchors};
+// Ander werkvlak (Huidige installaties) gebruikt dezelfde weergave: verplaats het canvas zonder de camera te resetten.
+function rehost(el,frameCb){ if(!R||!cur) return false; host=el; onFrame=frameCb; el.prepend(R.domElement); resize(); loop(); return true; }
+return {rehost,hostEl:()=>host,curB:()=>cur,setQuiet:v=>{quiet=!!v;},thumbFx,thumb,mount,setFn,project,resize,get,restyle,flyTo,hover,setEffects,flashFx,fxCenter,setMute,setShift,showIcon,setValid:v=>{valid=new Set(v);},onPick:f=>{onPick=f;},onHover:f=>{onHover=f;},anchors:b=>get(b).anchors};
 })();

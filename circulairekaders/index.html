@@ -35,13 +35,10 @@
       <div class="cv-logos" id="cv-logos"></div>
       <h1 class="cv-h" id="cv-h"></h1>
       <p class="cv-p" id="cv-p"></p>
-      <div class="cv-cta"><button type="button" class="cv-b pri" data-go="ok" id="cv-b1"></button><button type="button" class="cv-b sec" id="cv-b2"></button></div>
+      <div class="cv-cta"><button type="button" class="cv-b pri" data-go="bi" id="cv-b1"></button><button type="button" class="cv-b sec" id="cv-b2"></button></div>
       <p class="cv-foot" id="cv-foot"></p>
     </div>
-    <div class="cv-cards">
-      <button type="button" class="cv-card a" data-go="ok"><div class="t"><b id="cv-c1t"></b></div><div class="v" id="cv-c1v"></div></button>
-      <button type="button" class="cv-card b" data-go="ev"><div class="t"><b id="cv-c2t"></b></div><div class="v" id="cv-c2v"></div></button>
-    </div>
+    <div class="cv-sim" id="cv-sim" role="img"></div>
   </div>
 </div>
 <header class="uhead">
@@ -52,7 +49,7 @@
 <main class="wrap" id="app"></main>
 <div class="wrap" id="evwrap" hidden><div id="ev-host"></div></div>
 <template id="ev-tpl"><link rel="stylesheet" href="css/04-layout-follows-the.css">
-<div class="evroot"><main class="wrap">
+<div class="evroot"><div class="bipage" id="bipage" hidden></div><div class="bipage mipage" id="mipage" hidden></div><main class="wrap" id="evmain">
   <div class="layout">
     <aside class="side" id="side"></aside>
     <div class="main">
@@ -66,6 +63,7 @@
         <span class="betaw"><button type="button" class="sqb" aria-expanded="false" onclick="betaToggle(this)">beta</button></span>
       </div>
       <div class="stage" id="stage">
+        <div class="evnote" id="evnote" hidden></div>
         <div class="chips" id="chips"></div>
         <div class="rwrap" id="rwrap"></div>
         <div class="cats" id="cats"></div>
@@ -122,6 +120,8 @@
 
 
 <script src="js/03-script.js"></script>
+<script src="data/installatie-opties.js"></script>
+<script src="data/nmd-kaarten.js"></script>
 <script src="js/04-script.js"></script>
 <script src="js/05-script.js"></script>
 <script src="data/navigatie.js"></script>

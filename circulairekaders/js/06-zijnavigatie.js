@@ -9,8 +9,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const lang=()=>window.OK&&OK.lang?OK.lang():'nl';
 const EVR=()=>{ const h=$('ev-host'); return h&&h.shadowRoot; };
-const PAGES=['inv','mki'];
-let cur=$('evwrap')&&!$('evwrap').hidden?'ev':'ok', utab='gen';
+const PAGES=[];   // Huidige installaties en Milieu-indicatie waren plaatshouders; sinds 07-12-2026 pagina's van het evaluatiekader (Sasja)
+// tab in de bovenbalk  <->  stand van het evaluatiekader (04-script.js): bi = bestaande installaties, mi = milieu-indicatie
+const T2EV={inv:'bi',mki:'mi'}, EV2T={bi:'inv',mi:'mki'}, EVTABS=['inv','ev','mki'];
+let cur=$('evwrap')&&!$('evwrap').hidden?(EV2T[(()=>{ try{ return localStorage.getItem('chvac-tool'); }catch(e){ return null; } })()]||'ev'):'ok', utab='gen';
 let mini=false; try{ mini=localStorage.getItem('chvac-rail-min')==='1'; }catch(e){}
 
 const I={
@@ -46,7 +48,7 @@ function render(){ if(TB()){ if(tbReady) renderTB(); return; }
     <nav class="rl-nav" aria-label="${esc(u.nav)}">
       ${item('uitleg',u.uitleg,u.uitlegS,false).replace(' on"','"')}
       <div class="rl-sep"></div>
-      ${N.items.map(it=>{ const [n,d]=it[l]; return item(it.k,n,d,it.k==='inv'||it.k==='mki'); }).join('')}
+      ${N.items.map(it=>{ const [n,d]=it[l]; return item(it.k,n,d,false); }).join('')}
     </nav>
     <div class="rl-sp"></div>
     <div class="rl-ut">
@@ -79,7 +81,7 @@ function uitleg(){
       <p class="ul-fbm">${esc(U.fb.mail)}</p><div class="ul-fb">${[['Stan Vanwersch','DGBC','s.vanwersch@dgbc.nl'],['Sasja van Andel','TU Delft','S.M.vanAndel-1@tudelft.nl']].map(([n,o,m])=>`<a class="ul-fbc" href="mailto:${m}?subject=${encodeURIComponent(U.fb.subj)}"><span class="ic">${ic('chat',20)}</span><span><b>${n}</b> (${o})<small>${m}</small></span></a>`).join('')}</div>`;
   } else {
     const it=N.items.find(x=>x.k===utab), T=U[utab];
-    body=`<h3>${esc(it[l][0])}${utab==='inv'||utab==='mki'?`<em class="np-tag">${esc(u.soon)}</em>`:''}</h3>${T.p.map(x=>`<p>${esc(x)}</p>`).join('')}
+    body=`<h3>${esc(it[l][0])}</h3>${T.p.map(x=>`<p>${esc(x)}</p>`).join('')}
       ${T.ol?`<ol>${T.ol.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
       ${T.note?`<p class="ul-note">${esc(T.note)}</p>`:''}
       <div class="ul-act">${T.more?`<button type="button" class="ul-b" data-uinfo="1">${esc(T.more)}</button>`:''}${utab!==cur?`<button type="button" class="ul-b pri" data-ugo="${utab}">${esc(u.goto)}</button>`:''}</div>`;
@@ -113,7 +115,7 @@ let go=function(k){
   const own=PAGES.includes(k);
   PAGES.forEach(x=>{ const s=$('sec-'+x); s.hidden=x!==k; if(x===k) page(x); });
   if(own){ $('app').hidden=true; $('evwrap').hidden=true; document.querySelector('.uhead').hidden=true; }
-  else { document.querySelector('.uhead').hidden=false; UH.show(k); }
+  else { document.querySelector('.uhead').hidden=false; UH.show(T2EV[k]||k); }
   render();
 }
 const refreshPages=()=>{ PAGES.forEach(x=>{ if(!$('sec-'+x).hidden) page(x); }); if(dlg.open) uitleg(); if(vdlg.open) verant(); };
@@ -141,12 +143,12 @@ document.addEventListener('click',e=>{
 });
 // taalwissel en wisselen vanuit het startscherm volgen
 const sync=UH.sync; UH.sync=(...a)=>{ sync(...a); render(); refreshPages(); };
-const show=UH.show; UH.show=t=>{ cur=t; PAGES.forEach(x=>$('sec-'+x).hidden=true); document.querySelector('.uhead').hidden=false; show(t); render(); };
-new MutationObserver(()=>{ const k=!$('evwrap').hidden?'ev':!$('app').hidden?'ok':cur; if(k!==cur&&(k==='ok'||k==='ev')){ cur=k; render(); } }).observe($('evwrap'),{attributes:true,attributeFilter:['hidden']});
+const show=UH.show; UH.show=t=>{ cur=EV2T[t]||t; PAGES.forEach(x=>$('sec-'+x).hidden=true); document.querySelector('.uhead').hidden=false; show(t); render(); };
+new MutationObserver(()=>{ const k=!$('evwrap').hidden?(EVTABS.includes(cur)?cur:'ev'):!$('app').hidden?'ok':cur; if(k!==cur&&(k==='ok'||EVTABS.includes(k))){ cur=k; render(); } }).observe($('evwrap'),{attributes:true,attributeFilter:['hidden']});
 render();
 
 // onderkant van taal en beta gelijk met de onderkant van het vlak van de tool
-function vlak(){ if(cur==='ok') return document.querySelector('#app .layout'); if(cur==='ev') return $('ev-host'); return null; } // pagina's in ontwikkeling: taal en beta gewoon onderaan
+function vlak(){ if(cur==='ok') return document.querySelector('#app .layout'); if(EVTABS.includes(cur)) return $('ev-host'); return null; } // pagina's in ontwikkeling: taal en beta gewoon onderaan
 let alT=0; function align(){ if(TB()){ rail.style.paddingBottom=''; return; } cancelAnimationFrame(alT); alT=requestAnimationFrame(()=>{
   const v=vlak(); let pb=14;
   if(v&&innerWidth>900&&!document.body.classList.contains('cv-open')){ const b=v.getBoundingClientRect().bottom; if(b>0&&b<innerHeight) pb=Math.max(14,Math.round(innerHeight-b)); }
@@ -171,6 +173,7 @@ const ILL={
  mki:`<path d="M12 44 C12 22 27 9 52 7 C52 31 38 44 12 44 Z" fill="#fff" fill-opacity=".4"/><path d="M12 44 C12 22 27 9 52 7 C52 31 38 44 12 44 Z"/><path d="M12 44 L42 17"/><path d="M24 33 L22 23 M31 26 L41 28 M36 22 L36 13"/><circle cx="22" cy="23" r="2.8" class="n"/><circle cx="41" cy="28" r="2.8" class="n"/><circle cx="36" cy="13" r="2.8" class="n"/>`
 };
 const ill=k=>`<svg width="64" height="50" viewBox="0 0 64 50" fill="none" stroke="#1f1d1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ILL[k]}</svg>`;
+window.CKI_ILL=ill; // ook voor de simulatie op het startscherm
 const cmin=false; // tabs zijn niet meer in- of uitklapbaar
 const CARDCSS=`.sc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px;align-items:stretch;position:relative;z-index:20}
 .sc-card{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:10px;padding:6px 14px 6px 10px;cursor:pointer;text-align:left;font-family:Poppins,sans-serif;color:#252422;transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease}
@@ -208,7 +211,8 @@ let fitT=0; window.addEventListener('resize',()=>{ cancelAnimationFrame(fitT); f
 function fitCards(row){ if(!row.isConnected||!row.getClientRects().length) return; const was=row.classList.contains('ic'); row.classList.remove('ic'); const over=[...row.querySelectorAll('.sc-card>b')].some(b=>b.scrollWidth>b.clientWidth+1); if(over||was) row.classList.toggle('ic',over); }
 function placeCards(){
   if(cur==='ok') putCards(document.querySelector('#app .main'));
-  else if(cur==='ev'){ const R=EVR(); putCards(R&&R.querySelector('.main')); }
+  else if(cur==='ev'){ const R=EVR(); putCards(R&&R.querySelector('#evmain .main')); }
+  else if(T2EV[cur]){ const R=EVR(), pg=R&&R.getElementById(T2EV[cur]+'page'); putCards(pg&&(pg.querySelector(':scope > .layout > .main')||pg)); }
   else putCards($('sec-'+cur));
 }
 // gereedschap in de linkerkolom (ontwerpkader: 3D/Tabel en zoeken)
@@ -253,14 +257,14 @@ function renderTB(){
   setTitle(); placeOkTools(); placeCards();
 }
 // titel in de bovenbalk: altijd dezelfde, voor alle onderdelen
-function setTitle(){ const t=$('tb-title'); if(!t) return; const h=`<span class="ckis"><b>CKI</b> <i>Studio</i><sup class="ckiv">v1</sup></span>`; if(t.innerHTML!==h) t.innerHTML=h; }
+function setTitle(){ const t=$('tb-title'); if(!t) return; const h=`<span class="ckis"><b>CKI</b> <i>Studio</i><sup class="ckiv" data-fh="ver" tabindex="0">v1</sup></span>`; if(t.innerHTML!==h) t.innerHTML=h; }
 if(TB()){
   const st=document.createElement('style'); st.textContent=CARDCSS; document.head.appendChild(st);
   const R=EVR(); if(R){ const s2=document.createElement('style'); s2.textContent=CARDCSS+`#seg{display:none!important}
 .ftools.evt{display:flex;flex-direction:column;gap:8px;padding:0 0 14px;margin:0 0 4px;border-bottom:1px solid #e4dfd6}
 .ftools.evt .ss-box{width:100%;height:40px;flex:none;align-self:stretch}.layout:not(.sc) .mhead{display:none}.ss-box .dd{flex:none;display:flex}.ss-box #fileB{width:28px;height:28px;min-width:0!important;padding:0;border:1px solid #cfc8bc;border-radius:4px;justify-content:center;background:#fff}.ss-box #fileB span{display:none}.ss-box #fileB:hover{border-color:#eb5e28;color:#eb5e28}.ss-box .ddm{left:auto;right:0}
 .mhead .ftools.evt{flex-direction:row;border:0;padding:0;margin:0}.mhead .ftools.evt .ss-box{width:300px}`; R.appendChild(s2);
-    new MutationObserver(()=>{ placeEvTools(); if(cur==='ev') placeCards(); }).observe(R,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+    new MutationObserver(()=>{ placeEvTools(); if(EVTABS.includes(cur)) placeCards(); }).observe(R,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
     R.addEventListener('click',e=>{ const c=e.target.closest('.sc-card[data-r]'); if(c) go(c.dataset.r); if(e.target.closest('.sc-card[data-ul]')) openUitleg(); }); placeEvTools(); }
   new MutationObserver(()=>{ placeOkTools(); if(cur==='ok') placeCards(); }).observe($('app'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
   new MutationObserver(setTitle).observe($('uh1'),{childList:true,subtree:true,characterData:true});
@@ -302,10 +306,13 @@ if(TB()){
   function filterInfo(){
     const side=document.querySelector('#app #side'); if(!side||!N.filterInfo) return; const tx=N.filterInfo[lang()];
     side.querySelectorAll('section').forEach(sec=>{
-      const k=sec.querySelector('[data-b],[data-ta]')?'b':sec.querySelector('[data-f],[data-tf]')?'f':sec.querySelector('.ck[data-g="l"]')?'l':sec.querySelector('.ck[data-g="g"]')?'g':null;
-      const h=sec.querySelector('.sh h3'); if(!k||!h||h.querySelector('.fi-i')) return;
+      const k=sec.querySelector('[data-u]')?'u':sec.querySelector('[data-b],[data-ta]')?'b':sec.querySelector('[data-f],[data-tf]')?'f':sec.querySelector('.ck[data-g="l"]')?'l':sec.querySelector('[data-brtog]')?'br':null;
+      const h=sec.querySelector('.sh h3'); if(!k||!tx[k]||!h||h.querySelector('.fi-i')) return;
       h.insertAdjacentHTML('beforeend',`<span class="fi-i" data-fi="${k}" tabindex="0" role="img" aria-label="${esc(tx[k][0])}">${BUB(17)}</span>`);
     });
+    // lampje bij elke R-strategie in de tabel (uitleg uit 'Teksten webtool' van Sasja)
+    document.querySelectorAll('#app table.mx th[data-st]').forEach(th=>{ const k='st_'+th.dataset.st; if(!tx[k]||th.querySelector('.fi-i')) return;
+      th.insertAdjacentHTML('beforeend',` <span class="fi-i" data-fi="${k}" tabindex="0" role="img" aria-label="${esc(tx[k][0])}">${BUB(15)}</span>`); });
     const bc=document.querySelector('#app .brchk'); if(bc&&tx.br&&bc.dataset.fh!=='br') bc.dataset.fh='br';
   }
   let fiT=0;

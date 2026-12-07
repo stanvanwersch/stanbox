@@ -219,6 +219,9 @@ function sortList(arr){
 }
 // Options in a popup: the Excel options plus own entries already used in the existing installations or in this list.
 function optionsFor(slot,ctx){ const o=optsOf(slot).slice(); [...P().inv,...listOf(ctx)].forEach(e=>{ if(e.slot===slot&&!o.some(x=>same(x,e.el))) o.push(e.el); }); return o; }
+// Raadt bij een oude vrije regel het vaste onderdeel (alleen als de naam duidelijk is).
+const GUESS=[[/airco/i,'c-O'],[/luchtkana|ventilatiekana/i,'v-D'],[/ventilat|systeem [a-e]|wtw|balansventil/i,'v-T'],[/ketel|warmtepomp|wko|warmtenet|stadsverw/i,'h-O'],[/leiding/i,'h-D'],[/radiator|convector|vloerverw|wandverw/i,'h-A'],[/thermostaat|regel/i,'h-R'],[/isolatie|zonwering|zonnepane|glas|beglazing/i,'p']];
+function guessSlot(el){ const v=String(el||''); if(/^\s*(geen|no|none)\b/i.test(v)) return null; for(const [re,sl] of GUESS){ if(re.test(v)&&(sl==='p'||!OPTS||sl in OPTS)) return sl; } return null; }
 // Converts older data: one box per part ('p-iso', 'h-O', …) and the 'keep' ticks per concept become concept installations.
 const OLD_P={'p-iso':'Isolatie','p-zon':'Zonwering','p-pv':'Zonnepanelen'};
 function norm(p){
@@ -228,6 +231,8 @@ function norm(p){
     const old=e.id; if(!e.el){ ren[old]=null; return false; }
     e.slot=OLD_P[old]?'p':old; if(OLD_P[old]) e.el=OLD_P[old]+': '+e.el; e.id=e.slot+'|'+nid(); ren[old]=e.id; return true;
   });
+  // Nog oudere vrije regels (zonder vast onderdeel): lege weg, de rest zo goed mogelijk bij een vast onderdeel zetten.
+  p.inv=p.inv.filter(e=>e.slot||String(e.el||'').trim()); p.inv.forEach(e=>{ if(e.slot) return; const g=guessSlot(e.el); if(g){ e.slot=g; e.id=g+'|'+nid(); } });
   (p.concepts||[]).forEach(c=>{
     if(!Array.isArray(c.inst)){ const keep=(c.keep||[]).map(k=>k in ren?ren[k]:k);
       c.inst=p.inv.filter(e=>e.slot&&keep.includes(e.id)).map(e=>({id:e.slot+'|'+nid(),slot:e.slot,el:e.el,life:e.life??''})); }
@@ -434,11 +439,11 @@ function bifDrop(){ const t=L(), fs=bifs(), nm=f=>f==='p'?t.pas:t.fnL[f], o=S.bi
 function btDrop(){ const t=L(), p=P(), o=S.bifOpen==='bt';
   return `<div class="bdrop${o?' open':''}"><button type="button" class="bdb" data-bifo="bt" aria-expanded="${o}" aria-label="${esc(t.selT)}"><span>${esc(t.BT[p.btype]||t.selT)}</span>${I.chevd||''}</button>${o?`<div class="bdl" role="radiogroup" aria-label="${esc(t.btype)}">${Object.keys(t.BT).map(k=>`<label class="bdo"><input type="radio" name="bt" data-btsel="1" value="${k}"${p.btype===k?' checked':''}>${t.BT[k]}</label>`).join('')}</div>`:''}</div>`; }
 // Linkerblad: overzicht van de gekozen (ingevulde) onderdelen, per groep; klik en het paneel schuift uit.
-function biSum(){ const t=L(), list=listOf('bi').filter(e=>e.slot), n=list.length;
+function biSum(){ const t=L(), list=listOf('bi').filter(e=>e.slot), rest=P().inv.filter(e=>!e.slot&&String(e.el||'').trim()), n=list.length+rest.length;
   if(!n) return `<p class="bsn">${t.sumNone}</p>`;
   return `<div class="bsl">`+BIF.map(f=>{ const it=list.filter(e=>f==='p'?e.slot==='p':e.slot.startsWith(f+'-')); if(!it.length) return '';
     const op=(S.bsOpen||{})[f]??bifs().includes(f);
-    return `<div class="bsg${op?' open':''}"><button type="button" class="bsh" data-bsx="${f}" aria-expanded="${op}"><span class="gd f-${f==='p'?'pas':B3F[f]}"></span><span class="bst">${f==='p'?t.pas:t.fnL[f]}</span><span class="bsc">${it.length}</span>${I.chevd||''}</button>${!op?'':it.map(e=>{ const st=statOf(e,'bi'); return `<button type="button" class="bsi" data-dd="${e.slot}" data-ctx="bi"><span>${esc(optLbl(e.el))}</span><small>${esc(e.slot==='p'?st.s:t.slotL[e.slot.split('-')[1]]+', '+st.s)}</small></button>`; }).join('')}</div>`; }).join('')+`</div>`; }
+    return `<div class="bsg${op?' open':''}"><button type="button" class="bsh" data-bsx="${f}" aria-expanded="${op}"><span class="gd f-${f==='p'?'pas':B3F[f]}"></span><span class="bst">${f==='p'?t.pas:t.fnL[f]}</span><span class="bsc">${it.length}</span>${I.chevd||''}</button>${!op?'':it.map(e=>{ const st=statOf(e,'bi'); return `<button type="button" class="bsi" data-dd="${e.slot}" data-ctx="bi"><span>${esc(optLbl(e.el))}</span><small>${esc(e.slot==='p'?st.s:t.slotL[e.slot.split('-')[1]]+', '+st.s)}</small></button>`; }).join('')}</div>`; }).join('')+(rest.length?`<div class="bsg open"><div class="bsh bso"><span class="bst">${t.other2}</span><span class="bsc">${rest.length}</span></div>${rest.map(e=>{ const sh=shortRep(e); return `<div class="bsi"><span>${esc(e.el)}</span><small>${esc(sh.t)}</small></div>`; }).join('')}</div>`:'')+`</div>`; }
 // Proef: tabelweergave van Huidige installaties. Een overzicht van wat er is (functie, onderdeel, installatie, resterende
 // levensduur); onderdelen zonder installatie staan er licht bij als 'nog niet ingevuld'. Klik op een regel en het paneel schuift uit.
 function biTable(){ const t=L(), list=listOf('bi'), cur=S.dd&&S.ddc==='bi'?S.dd:null;
@@ -531,7 +536,7 @@ function renderBI(){
     <div class="mistage bistage${tab?'':' b3on'}${biDD?' po':''}${biDD&&S.ddMin?' pc':''}">
       <div class="bichips"><div class="bisel">${btDrop()}${bifDrop()}</div><button type="button" class="tbb" data-bview="${tab?'3d':'tab'}">${tab?I.house3:I.table}<span>${tab?t.bv3d:t.bvtab}</span></button><button type="button" class="tbb ic" data-binote="1" aria-haspopup="dialog" aria-label="${esc(L().mi.howT2)}" title="${esc(L().mi.howT2)}">${BUB}</button></div>
       ${tab?biTable():`<div class="b3d" id="b3d"><div class="b3m" id="b3m"></div></div>`}
-      ${rest.length?`<h4 class="sub">${t.other2}</h4><div class="sinv">${invEd}</div>`:''}
+      ${tab&&rest.length?`<div class="birest"><h4>${t.other2}</h4><div class="sinv">${invEd}</div></div>`:''}
       ${biDD?`<button type="button" class="pgrip" data-ddmin="1" title="${esc(S.ddMin?t.showP:t.hideP)}" aria-label="${esc(S.ddMin?t.showP:t.hideP)}">${I.chev}</button><aside class="pop" id="bipop"></aside>`:''}
     </div>
   </div></div>`;

@@ -1055,3 +1055,8 @@ svg.ar{flex:none}
 .bsh .cv{color:var(--accent);transition:transform .18s}
 .bsg.open .bsh .cv{transform:rotate(180deg)}
 .bsg.open{padding-bottom:6px}
+/* Huidige installaties: oude vrije regels onder het overzicht */
+.birest{margin-top:18px}
+.birest h4{margin:0 0 8px;font:600 13px/1.3 var(--sans);color:var(--text)}
+.bsh.bso{cursor:default}.bsh.bso:hover{background:none}
+div.bsi{cursor:default}

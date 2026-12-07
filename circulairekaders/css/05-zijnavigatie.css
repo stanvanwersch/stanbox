@@ -337,3 +337,6 @@ body.has-rail.has-tb{padding:0 28px 28px}
 @media (max-width:700px){.has-tb .tb-title{font-size:26px}}
 /* bovenbalk volgt de breedte van het werkvlak (max 1440px), ook bij uitzoomen */
 @media (min-width:1001px){.has-tb .rail{padding-left:max(28px,calc(50% - 692px));padding-right:max(28px,calc(50% - 692px))}}
+/* tabelbalk: knoppen 3D-gebouw en Mijn selectie naar een nieuwe regel als het niet past */
+.has-tb #ptabs{flex-wrap:wrap;overflow:visible;row-gap:8px}
+.has-tb #ptabs .tb-t3{margin-left:auto}

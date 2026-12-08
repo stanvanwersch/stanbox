@@ -35,7 +35,8 @@ function simGo(i){ simT.forEach(clearTimeout); simT=[]; const el=$('cv-sim'); if
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||$('cover').hidden) return;
   simT.push(setTimeout(()=>simGo((i+1)%4),SIMD[i])); }
 function home(){ $('cover').hidden=false; document.body.classList.add('cv-open'); paintCover(); $('cover').scrollTop=0; document.title='CKI Studio'; }
-function enter(t){ simT.forEach(clearTimeout); $('cover').hidden=true; document.body.classList.remove('cv-open'); show(t); window.scrollTo(0,0); }
+// Via UH.show (niet de lokale show), zodat de navigatie weet welk onderdeel open staat en de tabs daar komen.
+function enter(t){ simT.forEach(clearTimeout); $('cover').hidden=true; document.body.classList.remove('cv-open'); window.UH.show(t); window.scrollTo(0,0); }
 // evaluatiekader in drie standen (van Sasja): bi = bestaande installaties, ev = vergelijken, mi = milieu-indicatie
 const EVT=['bi','ev','mi'];
 let tool='ok', placed=false; try{ const k=localStorage.getItem('chvac-tool'); if(EVT.includes(k)) tool=k; }catch(e){}

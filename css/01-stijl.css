@@ -109,6 +109,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
 .visual{position:relative;z-index:2;margin-top:300vh;}   /* ruimte ertussen voor aanspoelende tools */
 .visual-stad{height:520vh;}
 .visual-data{height:420vh;}
+.visual-vastloper{height:420vh;}   /* js/08-vastloper.js: het spoor is direct zichtbaar */
+.visual.visual-vastloper canvas{opacity:1;}
 .visual canvas{width:100%;height:100%;display:block;opacity:0;}
 /* kleine gimmick: zongebouwtjes in de tussenruimtes en soms daarna (js/06-zongebouw.js, geplaatst door js/01-…) */
 .zongebouw{position:absolute;width:210px;height:210px;pointer-events:none;}

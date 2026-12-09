@@ -175,9 +175,13 @@
     var xN = (rx(t) - rx0) / 2, yN = (ry(t) - ry0) / 2;
     return { x: minL + ((xN + 1) / 2) * (maxL - minL), y: minT + Math.max(0, Math.min(1, .2 + yN * .5)) * (maxT - minT) };
   }
+  /* js/08-vastloper.js mag de plek tijdelijk overnemen (de stanbox 'loopt vast' en trekt een spoor) */
+  window.stanboxMaat = function(){ return { w:BOX_W, h:BOX_H }; };
   function wander(){
     if(animating || expanded) return;
-    var p = wanderPos(); lastX = p.x; lastY = p.y;
+    var p = wanderPos();
+    if(window.vastloperPlek){ var o = window.vastloperPlek(p); if(o) p = o; }
+    lastX = p.x; lastY = p.y;
     box.style.left = lastX + 'px'; box.style.top = lastY + 'px';
     box.style.width = BOX_W + 'px'; box.style.height = BOX_H + 'px';
   }

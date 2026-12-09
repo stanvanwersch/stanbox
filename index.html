@@ -6,12 +6,12 @@
 <title>Stanbox</title>
 <meta name="description" content="Stanbox is a personal sandbox for experiments with data, visualisations and tools.">
 <meta name="theme-color" content="#FBE3D2">
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261127">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261209b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/01-stijl.css?v=20261127">
-<script src="js/00-intro-vooraf.js?v=20261127"></script>
+<link rel="stylesheet" href="css/01-stijl.css?v=20261209b">
+<script src="js/00-intro-vooraf.js?v=20261209b"></script>
 </head>
 <body>
 
@@ -164,6 +164,11 @@
   <div class="wereld-sticky"><canvas id="data-canvas"></canvas></div>
 </section>
 
+<!-- gimmick: de stanbox loopt vast en trekt een spoor over het scherm (js/08-vastloper.js) -->
+<section class="visual visual-vastloper" id="vastloper" aria-hidden="true">
+  <div class="wereld-sticky"><canvas></canvas></div>
+</section>
+
 <!-- onderbreking: van stad naar bouwsteen, inzoomen tijdens het scrollen (js/04-stad.js) -->
 <section class="visual visual-stad" id="stad" aria-hidden="true">
   <div class="wereld-sticky"><canvas id="stad-canvas"></canvas></div>
@@ -227,13 +232,14 @@
   </div>
 </div>
 
-<script src="data/tools.js?v=20261209"></script>
-<script src="js/01-endless-background-with.js?v=20261209"></script>
-<script src="js/02-sandbox-logo.js?v=20261127"></script>
-<script src="js/03-wereldbol.js?v=20261127"></script>
-<script src="js/04-stad.js?v=20261127"></script>
-<script src="js/05-datalandschap.js?v=20261127"></script>
-<script src="js/06-zongebouw.js?v=20261127"></script>
-<script src="js/07-intro.js?v=20261127"></script>
+<script src="data/tools.js?v=20261209b"></script>
+<script src="js/01-endless-background-with.js?v=20261209b"></script>
+<script src="js/02-sandbox-logo.js?v=20261209b"></script>
+<script src="js/03-wereldbol.js?v=20261209b"></script>
+<script src="js/04-stad.js?v=20261209b"></script>
+<script src="js/05-datalandschap.js?v=20261209b"></script>
+<script src="js/06-zongebouw.js?v=20261209b"></script>
+<script src="js/07-intro.js?v=20261209b"></script>
+<script src="js/08-vastloper.js?v=20261209b"></script>
 </body>
 </html>

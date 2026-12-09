@@ -298,9 +298,6 @@
   function openTool(t){
     if(t.modal){ openDialog(); return; }
     if(!t.url) return;
-    // Een http-adres mag niet in een frame op een https-pagina (de browser blokkeert het): open het dan in een nieuw tabblad.
-    // Geldt nu voor CKI Studio, zolang het https-certificaat van www.circulaireklimaatinstallaties.nl nog niet klaar is.
-    if(location.protocol === 'https:' && /^http:/i.test(t.url)){ window.open(t.url, '_blank', 'noopener'); return; }
     currentTool = t;
     $('frame-cover').style.backgroundImage = 'url("' + IMAGES[t.id] + '")';
     frame.classList.remove('loaded'); frame.classList.add('active');

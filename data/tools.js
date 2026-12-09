@@ -7,7 +7,7 @@ var TOOLS = [
   {"id": "watercalculator", "name": "Water Calculator", "url": "https://stanbox.nl/watercalculator"},
   {"id": "damagecurve", "name": "Damage Curve", "desc": "Make generic damage curves building-specific", "url": "https://stanbox.nl/damagecurve"},
   {"id": "energie", "name": "Paris Proof Dashboard", "desc": "Energy performance based on the WEii (actual energy intensity indicator)", "url": "https://stanbox.nl/energie"},
-  {"id": "ontwerpkader", "name": "CKI Studio", "desc": "Designing circular climate installations in building renovations", "url": "http://www.circulaireklimaatinstallaties.nl/"},
+  {"id": "ontwerpkader", "name": "CKI Studio", "desc": "Designing circular climate installations in building renovations", "url": "https://www.circulaireklimaatinstallaties.nl/"},
   {"id": "wateroverlast", "name": "FCAB Extreme Rainfall", "desc": "FCAB scores for flooding caused by short, extreme rainfall", "url": "https://stanbox.nl/wateroverlast"},
   {"id": "sri", "name": "Smart Readiness Indicator", "desc": "How well a building’s technology supports its users, saves energy and responds to the grid", "url": "https://stanbox.nl/sri"},
   {"id": "energyprofiles", "name": "Energy Profiles", "desc": "Electricity per municipality and neighbourhood, hour by hour", "url": "https://stanbox.nl/energyprofiles"}

@@ -34,15 +34,23 @@
     g.fillText('Open the stanbox', bw/2, ty + th*.68);
     SPOOR = c;
   }
+  /* Op een telefoon schuift de adresbalk tijdens het scrollen weg en terug; de hoogte van het
+     venster verandert dan steeds een beetje. Baan en spoor rekenen daarom met een vaste maat,
+     die alleen verandert als de breedte verandert (telefoon gedraaid). Het tekenvlak volgt zijn
+     eigen werkelijke maat (1 op 1 met het scherm), zodat het spoor niet uitgerekt wordt. */
+  var vasteBreedte = 0;
   function maat(){
     dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
-    maakSpoor();
+    if(window.innerWidth !== vasteBreedte){
+      vasteBreedte = window.innerWidth;
+      W = window.innerWidth; H = window.innerHeight;
+      start = null; maakSpoor();
+    }
+    cv.width = Math.round((cv.clientWidth || W) * dpr); cv.height = Math.round((cv.clientHeight || H) * dpr);
   }
 
   function voortgang(){
-    var r = sec.getBoundingClientRect(), bereik = sec.offsetHeight - window.innerHeight;
+    var r = sec.getBoundingClientRect(), bereik = sec.offsetHeight - H;
     return -r.top / Math.max(1, bereik);
   }
   /* de baan: grote halen over het hele scherm, vanaf de plek waar de stanbox binnenkwam */
@@ -71,7 +79,11 @@
   function teken(){
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
     var p = voortgang();
-    if(p <= 0 || p >= 1 || !start) return;
+    if(p <= 0 || p >= 1) return;
+    if(!start){   /* nog geen beginplek bekend (bv. direct na laden midden in het stuk): neem de huidige plek */
+      var bx = document.getElementById('sandbox');
+      start = { x: parseFloat(bx.style.left) || (W - bw) / 2, y: parseFloat(bx.style.top) || (H - bh) / 2 };
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var tot = p < VUL ? Math.floor((N - 1) * p / VUL) : N - 1;
     var van = p < VUL ? 0 : Math.floor((N - 1) * glad(VUL, TERUG, p));   /* staart trekt in vanaf het oudste eind */
@@ -81,6 +93,6 @@
   var raf = 0;
   function vraag(){ if(!raf) raf = requestAnimationFrame(function(){ raf = 0; teken(); }); }
   window.addEventListener('scroll', vraag, { passive:true });
-  window.addEventListener('resize', function(){ maat(); start = null; vraag(); });
+  window.addEventListener('resize', function(){ maat(); vraag(); });   /* adresbalk: niets weggooien, alleen opnieuw tekenen */
   maat(); teken();
 })();

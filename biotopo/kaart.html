@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biotopo</title>
+  <meta name="description" content="Kaart met de indicatieve biodiversiteitsscore van gemeente tot perceel.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/01-stijl.css?v=17">
+  <link rel="stylesheet" href="css/03-tool.css?v=17">
+</head>
+<body class="kaartpagina">
+  <header class="kop">
+    <span class="concept" data-tekst-title="conceptUitleg" title="Dit is een conceptversie. De methode, de score en de gegevens kunnen nog veranderen."><span class="concept-lang" data-tekst="conceptLang">Dit is een conceptversie.</span><span class="concept-kort" data-tekst="concept">concept</span></span>
+    <a href="index.html" class="logo" data-label="logoStartLabel" aria-label="Biotopo, naar het startscherm">
+      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <path fill="var(--stanbox-blok-1, currentColor)" d="M 15 0 H 67.5 A 15 15 0 0 1 82.5 15 V 34 H 55 A 20 20 0 0 0 35 54 V 58.5 A 10 10 0 0 1 25 68.5 H 15 A 15 15 0 0 1 0 53.5 V 15 A 15 15 0 0 1 15 0 Z"/>
+        <path fill="var(--stanbox-blok-2, currentColor)" d="M 55 44 H 85 A 15 15 0 0 1 100 59 V 85 A 15 15 0 0 1 85 100 H 30.5 A 15 15 0 0 1 15.5 85 V 78.5 H 25 A 20 20 0 0 0 45 58.5 V 54 A 10 10 0 0 1 55 44 Z"/>
+      </svg>
+      <span class="logo-woord" data-tekst="naam">Biotopo</span>
+    </a>
+    <div class="kop-rechts">
+      <nav class="stappen" role="tablist">
+        <button type="button" class="stap aan" id="stap1" data-stap="1" role="tab" data-tekst-title="stap1Uitleg">
+          <span class="stap-naam" data-tekst="stap1"></span>
+        </button>
+        <button type="button" class="stap" id="stap2" data-stap="2" role="tab" data-tekst-title="stap2Uitleg">
+          <span class="stap-naam" data-tekst="stap2"></span>
+        </button>
+      </nav>
+      <button type="button" class="taalknop" id="taalknop" aria-label="Switch to English"><span data-taal="nl" class="aan">NL</span><span data-taal="en">EN</span></button>
+    </div>
+  </header>
+
+  <main class="tool" id="tool">
+    <div class="korrel" aria-hidden="true"></div>
+    <div class="tool-raster">
+      <div class="kaart-vak">
+        <div id="kaart" class="kaart"></div>
+        <div class="kaart-boven">
+          <div class="zoek">
+            <input type="search" id="zoek" autocomplete="off" data-tekst-placeholder="zoek">
+            <ul class="zoeklijst" id="zoeklijst" hidden></ul>
+          </div>
+          <div class="schakel" id="laagschakel">
+            <button type="button" class="aan" data-laag="score" data-tekst="kaartScore"></button>
+            <button type="button" data-laag="potentie" data-tekst="kaartPotentie"></button>
+          </div>
+          <div class="schakel" id="ondergrondschakel">
+            <button type="button" class="aan" data-ondergrond="kaart" data-tekst="ondergrondKaart"></button>
+            <button type="button" data-ondergrond="luchtfoto" data-tekst="ondergrondLuchtfoto"></button>
+          </div>
+        </div>
+        <div class="legenda" id="legenda"></div>
+      </div>
+      <aside class="paneel" id="paneel" aria-live="polite"></aside>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="data/01-teksten.js?v=17"></script>
+  <script src="data/03-methode.js?v=17"></script>
+  <script src="data/04-gemeenten.js?v=17"></script>
+  <script src="data/05-zoekindex.js?v=17"></script>
+  <script src="data/06-bij.js?v=17"></script>
+  <script src="js/01-taal.js?v=17"></script>
+  <script src="js/04-rekenen.js?v=17"></script>
+  <script src="js/05-kaart.js?v=17"></script>
+  <script src="js/06-paneel.js?v=17"></script>
+  <script src="js/07-zoeken.js?v=17"></script>
+  <script src="js/08-start.js?v=17"></script>
+  <script src="js/09-kaartdecor.js?v=17"></script>
+</body>
+</html>

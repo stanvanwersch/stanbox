@@ -1,0 +1,140 @@
+/* Openingsbeeld: papieren landschap met bloemen, gebouwen en origami-bijen */
+
+.held {
+  position: relative;
+  overflow: hidden;
+  height: max(560px, calc(100svh - var(--kop-hoogte)));
+  background: var(--perzik-licht);
+}
+
+.landschap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.held-tekst {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  padding: clamp(48px, 11vh, 130px) clamp(20px, 6vw, 120px) 0;
+}
+.held-tekst h1 {
+  margin: 0 0 28px;
+  font-family: var(--font-kop);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 1.12;
+  animation: opkomen 1s 0.2s both ease-out;
+}
+.held-tekst p {
+  margin: 0;
+  max-width: 600px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  animation: opkomen 1s 0.5s both ease-out;
+}
+
+@keyframes opkomen {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* bloemen: stengel groeit, kop ontvouwt zich, daarna wiegen */
+.bloem .wieg {
+  animation: wiegen var(--duur, 6s) var(--vertraging, 0s) ease-in-out infinite alternate;
+}
+.bloem .stengel {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: groeien 1.4s var(--groei, 0s) forwards cubic-bezier(.3,.7,.3,1);
+}
+.bloem .blad,
+.bloem .kop {
+  transform: scale(0);
+  animation: ontvouwen 0.9s calc(var(--groei, 0s) + 0.9s) forwards cubic-bezier(.2,1.4,.4,1);
+}
+.bloem .blad { animation-delay: calc(var(--groei, 0s) + 0.5s); }
+
+@keyframes groeien { to { stroke-dashoffset: 0; } }
+@keyframes ontvouwen { to { transform: scale(1); } }
+@keyframes wiegen {
+  from { transform: rotate(calc(var(--uitslag, 1.5deg) * -1)); }
+  to { transform: rotate(var(--uitslag, 1.5deg)); }
+}
+
+/* gebouwen schuiven als papier omhoog */
+.gebouw {
+  transform: translateY(120px);
+  opacity: 0;
+  animation: gebouwOp 1.2s var(--groei, 0s) forwards cubic-bezier(.2,.9,.3,1);
+}
+@keyframes gebouwOp { to { transform: none; opacity: 1; } }
+
+.raam-licht { animation: raam 7s var(--vertraging, 0s) ease-in-out infinite; }
+@keyframes raam { 0%, 70%, 100% { opacity: 0; } 80%, 92% { opacity: 1; } }
+
+.wolk { animation: drijven var(--duur, 30s) ease-in-out infinite alternate; }
+@keyframes drijven { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+
+/* groene band onder het beeld */
+.band {
+  background: var(--groen);
+  color: var(--wit);
+  padding: 56px clamp(20px, 6vw, 120px) 48px;
+}
+.band-binnen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  max-width: 1360px;
+}
+.punt h2, .punt h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-kop);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.punt p { margin: 0; }
+.voetnoot { margin: 40px 0 0; font-size: 14px; opacity: 0.7; }
+
+@media (max-width: 820px) {
+  .band-binnen { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .held-tekst h1, .held-tekst p,
+  .bloem .wieg, .bloem .stengel, .bloem .blad, .bloem .kop,
+  .gebouw, .raam-licht, .wolk {
+    animation: none;
+    stroke-dashoffset: 0;
+    transform: none;
+    opacity: 1;
+  }
+  .raam-licht { opacity: 0; }
+}
+
+.held-knop { margin-top: 28px; animation: opkomen 1s 0.8s both ease-out; }
+
+/* ---------- uitleg onderaan ---------- */
+.band-kop { margin: 0 0 24px; font-family: var(--font-kop); font-weight: 600; letter-spacing: -0.02em; font-size: 30px; }
+.punt h3 { margin: 0 0 8px; font-family: var(--font-kop); font-weight: 600; letter-spacing: -0.02em; font-size: 20px; }
+.bronnen-kop { margin: 40px 0 10px; font-family: var(--font-kop); font-weight: 600; letter-spacing: -0.02em; font-size: 20px; }
+.bronnen { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.bronnen li { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.bronnen a { color: var(--wit); }
+.bronnen a:hover { color: var(--perzik); }
+.bronnen span { opacity: 0.75; }
+
+
+
+/* origami-bij als icoon in de knop "Bekijk de kaart" (js/03-startscherm.js); vleugels klapperen bij hover */
+.knop-icoon { display: inline-flex; }
+.knop-icoon .knop-bij { width: 28px; height: 22px; margin: -4px -2px -4px 0; }
+.held-knop:hover .knop-vleugel { animation: knopSlag 0.09s ease-in-out infinite alternate; }
+@keyframes knopSlag { to { transform: scaleY(0.2); } }
+@media (prefers-reduced-motion: reduce) { .held-knop:hover .knop-vleugel { animation: none; } }

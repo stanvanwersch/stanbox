@@ -138,13 +138,48 @@
         bouwjaar: pand ? pand.properties.bouwjaar : null,
         pandOpp: pand ? Math.round(oppervlakte(pand.geometry)) : null,
         perceelOpp: perceel ? (perceel.properties.kadastrale_grootte_waarde || Math.round(oppervlakte(perceel.geometry))) : null,
-        dak: null   // daktype en hoogte uit de 3D BAG, zie haalDak
+        dak: null,  // daktype en hoogte uit de 3D BAG, zie haalDak
+        // buurpanden: een gevel die daartegen staat is een blinde muur (tussenwoning), zie js/10-perceel3d.js
+        buren: res[0].filter(function (f) { return f !== pand && f.geometry; }).map(function (f) { return f.geometry; })
       };
       NPI.tekenPerceel();
       if (s.stap === 2) NPI.zoomPerceel();
       NPI.tekenPaneel();
       if (pand) { haalDak(pand.properties.identificatie, s.perceel); haalLagen(pand, s.perceel); }
     });
+  }
+
+  // Richting van de nok uit de dakvlakken van het 3D-model (LoD 2.2) in de 3D BAG. Elk schuin dakvlak heeft een
+  // azimut (kompasrichting waarnaar het vlak kijkt); de nok staat daar haaks op. Gewogen naar oppervlakte,
+  // met dubbele hoeken, zodat tegenover elkaar liggende vlakken elkaar versterken.
+  // Uitkomst in de assen van het 3D-perceel: x naar het oosten, y naar het zuiden.
+  function nokRichting(d) {
+    var f = d.feature || d, tr = (d.metadata && d.metadata.transform) || { scale: [1, 1, 1] }, sc = tr.scale;
+    var V = f.vertices || [], cx = 0, cy = 0;
+    Object.keys(f.CityObjects || {}).forEach(function (k) {
+      (f.CityObjects[k].geometry || []).forEach(function (g) {
+        if (String(g.lod) !== "2.2" || !g.semantics || g.type !== "Solid") return;
+        var vlakken = g.boundaries[0], waarden = g.semantics.values[0], soorten = g.semantics.surfaces;
+        vlakken.forEach(function (vlak, i) {
+          var srt = soorten[waarden[i]];
+          if (!srt || srt.type !== "RoofSurface" || !(srt.b3_hellingshoek >= 15) || srt.b3_azimut == null) return;
+          // oppervlakte (Newell) van de buitenring
+          var r = vlak[0], nx = 0, ny = 0, nz = 0;
+          for (var j = 0; j < r.length; j++) {
+            var p = V[r[j]], q = V[r[(j + 1) % r.length]];
+            var px = p[0] * sc[0], py = p[1] * sc[1], pz = p[2] * sc[2], qx = q[0] * sc[0], qy = q[1] * sc[1], qz = q[2] * sc[2];
+            nx += (py - qy) * (pz + qz); ny += (pz - qz) * (px + qx); nz += (px - qx) * (py + qy);
+          }
+          var opp = Math.hypot(nx, ny, nz) / 2, az = srt.b3_azimut * Math.PI / 180;
+          // nokrichting (oost, zuid) = haaks op de kijkrichting (sin az, -cos az)
+          var hoekNok = Math.atan2(Math.sin(az), Math.cos(az));
+          cx += opp * Math.cos(2 * hoekNok); cy += opp * Math.sin(2 * hoekNok);
+        });
+      });
+    });
+    if (!cx && !cy) return null;
+    var h = Math.atan2(cy, cx) / 2;
+    return [Math.cos(h), Math.sin(h)];
   }
 
   // Daktype en hoogte uit de 3D BAG (TU Delft, gemeten met het AHN); zonder antwoord blijft het een schatting.
@@ -163,7 +198,8 @@
           schuin: schuin,
           goot: Math.max(2.5, (schuin ? a.b3_h_dak_min : a.b3_h_dak_70p) - mv),
           nok: schuin ? Math.max(1, Math.min(9, a.b3_h_dak_max - a.b3_h_dak_min)) : 0,
-          lagen: a.b3_bouwlagen || null
+          lagen: a.b3_bouwlagen || null,
+          nokRichting: schuin ? nokRichting(d) : null
         };
         NPI.tekenPaneel();
       })

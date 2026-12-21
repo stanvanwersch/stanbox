@@ -84,6 +84,14 @@
   // vast willekeurig getal per plek, zodat de tuin niet verspringt
   function ruis(n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); }
 
+  // staat de gevel a-b tegen een buurpand? (tussenwoning: blinde muur)
+  function tegenBuur(a, b, buren) {
+    return buren.length > 0 && [0.2, 0.5, 0.8].every(function (f) {
+      var x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f;
+      return buren.some(function (r) { return afstandTotRand(x, y, r) < 0.8 || inRing(x, y, r); });
+    });
+  }
+
   // kleinste omsluitende rechthoek (voor het zadeldak)
   function rechthoek(r) {
     var best = null;
@@ -121,6 +129,10 @@
     }
     var perceel = naarM(grootsteRing(pc.perceel)), pand = naarM(grootsteRing(pc.pand));
     if (!perceel) return null;
+    var buren = [];
+    (pc.buren || []).forEach(function (g) {
+      (g.type === "Polygon" ? [g.coordinates] : g.coordinates).forEach(function (p) { buren.push(naarM(p[0])); });
+    });
 
     // midden en straal; een heel groot perceel knippen we af rond het pand
     var basis = pand || perceel, mx = 0, my = 0;
@@ -137,6 +149,24 @@
     // pand: hoogte geschat uit het grondvlak
     var pandOpp = pand ? Math.abs(opp(pand)) : 0, rh = pand ? rechthoek(pand) : null;
     var rechthoekig = rh && pandOpp / rh.opp > 0.82;
+    // Rijwoning: de nok loopt van buur naar buur (langs de straat), de puntgevels staan tegen de buren.
+    // Ligt de langste gevel tegen een buurpand evenwijdig aan de nok, draai de nok dan een kwartslag.
+    var nokR = pc.dak && pc.dak.nokRichting;
+    if (rh && nokR) {
+      // gemeten richting van de nok uit de 3D BAG
+      if (Math.abs(nokR[0] * rh.u[0] + nokR[1] * rh.u[1]) < Math.abs(nokR[0] * rh.v[0] + nokR[1] * rh.v[1])) {
+        rh = { opp: rh.opp, u: rh.v, v: [-rh.u[0], -rh.u[1]], midden: rh.midden, L: rh.W, W: rh.L };
+      }
+    } else if (rh && buren.length) {
+      var langst = null, ll = 0;
+      for (var bi = 0; bi < pand.length; bi++) {
+        var pa = pand[bi], pb = pand[(bi + 1) % pand.length], lw = Math.hypot(pb[0] - pa[0], pb[1] - pa[1]);
+        if (lw > ll && tegenBuur(pa, pb, buren)) { ll = lw; langst = [(pb[0] - pa[0]) / lw, (pb[1] - pa[1]) / lw]; }
+      }
+      if (langst && Math.abs(langst[0] * rh.u[0] + langst[1] * rh.u[1]) > Math.abs(langst[0] * rh.v[0] + langst[1] * rh.v[1])) {
+        rh = { opp: rh.opp, u: rh.v, v: [-rh.u[0], -rh.u[1]], midden: rh.midden, L: rh.W, W: rh.L };
+      }
+    }
     var klein = pandOpp <= 260;
     // Dakvorm en hoogte: gemeten uit de 3D BAG als die er is, anders geschat uit het grondvlak.
     // Bouwlagen: uit de BAG (gebruiksoppervlakte gedeeld door grondvlak), anders uit de hoogte.
@@ -222,7 +252,7 @@
     var marge = Math.max(3, (uit[1] - uit[0]) * 0.06);
     var viewBox = [uit[0] - marge, uit[2] - marge, uit[1] - uit[0] + 2 * marge, uit[3] - uit[2] + 2 * marge + 1];
 
-    return { bron: pc, perceel: perceel, pand: pand, gebouw: gebouw, vakjes: vakjes, opGroen: opGroen, stap: stap,
+    return { bron: pc, perceel: perceel, pand: pand, gebouw: gebouw, buren: buren, vakjes: vakjes, opGroen: opGroen, stap: stap,
       bomen: bomen, vijver: vijver, lamp: lamp, struiken: struiken, bergplek: bergplek, grens: grens,
       midden: midden, viewBox: viewBox, groot: groot };
   }
@@ -425,7 +455,12 @@
     wanden.sort(function (x, y) { return diepte((x.a[0] + x.b[0]) / 2, (x.a[1] + x.b[1]) / 2) - diepte((y.a[0] + y.b[0]) / 2, (y.a[1] + y.b[1]) / 2); });
 
     // grootste zichtbare wand krijgt de nestkasten
-    var grootste = wanden.slice().sort(function (x, y) { return Math.hypot(y.b[0] - y.a[0], y.b[1] - y.a[1]) - Math.hypot(x.b[0] - x.a[0], x.b[1] - x.a[1]); });
+    // gevel tegen een buurpand (tussenwoning): blinde muur, zonder ramen, gevelgroen of nestkasten
+    wanden.forEach(function (w) {
+      w.blind = tegenBuur(w.a, w.b, model.buren);
+    });
+    var open = wanden.filter(function (w) { return !w.blind; });
+    var grootste = open.slice().sort(function (x, y) { return Math.hypot(y.b[0] - y.a[0], y.b[1] - y.a[1]) - Math.hypot(x.b[0] - x.a[0], x.b[1] - x.a[1]); });
     var out = achterDak + "<g" + vraag("gevel") + ">";
     wanden.forEach(function (w) {
       var t = (w.z.r[0] - w.z.r[1]) / Math.SQRT2;            // -1 links (licht), 1 rechts (schaduw)
@@ -438,7 +473,7 @@
     out += "</g>";
     // ramen (glas) en gevelgroen
     var ramen = "<g" + vraag("glas") + ">", groen = "", glas = antw("glas") === 1;
-    wanden.forEach(function (w) {
+    open.forEach(function (w) {
       var dx = w.b[0] - w.a[0], dy = w.b[1] - w.a[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
       var ox = w.z.nx * 0.03, oy = w.z.ny * 0.03, per = Math.floor(l / 2.6), fh = h / verdiepingen;
       function raam(m, z0, rh2, br) {

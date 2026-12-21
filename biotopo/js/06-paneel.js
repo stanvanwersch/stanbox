@@ -84,7 +84,7 @@
     var s = NPI.stand;
     if (s.adres) {
       return "<div class=\"adres-kaart\"><div><div class=\"zacht\">" + NPI_T("perceel") + "</div><b>" + esc(s.adres.naam) + "</b></div>" +
-        "<button type=\"button\" class=\"knop knop-primair\" data-actie=\"stap\" data-stap=\"2\">" + NPI_T("naarPerceel") + " →</button></div>";
+        "<button type=\"button\" class=\"knop knop-primair\" data-actie=\"stap\" data-stap=\"2\">" + NPI_T("naarPerceel") + "</button></div>";
     }
     return s.buurt ? "<p class=\"hint\">" + NPI_T("kiesAdres") + "</p>" : "";
   }
@@ -116,7 +116,7 @@
   function perceel() {
     var s = NPI.stand;
     if (!s.adres) {
-      return "<p class=\"hint\">" + NPI_T("kiesAdres") + "</p><button type=\"button\" class=\"knop knop-secundair\" data-actie=\"stap\" data-stap=\"1\">← " + NPI_T("terugOmgeving") + "</button>";
+      return "<p class=\"hint\">" + NPI_T("kiesAdres") + "</p><button type=\"button\" class=\"knop knop-secundair\" data-actie=\"stap\" data-stap=\"1\">" + NPI_T("terugOmgeving") + "</button>";
     }
     var buurt = s.adres.buurt || s.buurt;
     var o = NPI.uitkomst(buurt);
@@ -124,7 +124,7 @@
     var tot = R.totaal(o.score, p.score);
     var w = M.weging;
 
-    var html = "<button type=\"button\" class=\"terug\" data-actie=\"stap\" data-stap=\"1\">← " + NPI_T("terugOmgeving") + "</button>";
+    var html = "<button type=\"button\" class=\"terug\" data-actie=\"stap\" data-stap=\"1\">" + NPI_T("terugOmgeving") + "</button>";
     html += "<div class=\"pn-soort\">" + NPI_T("perceel") + "</div><h2>" + esc(s.adres.naam) + "</h2>";
 
     // pand en perceel uit BAG en Kadaster
@@ -137,6 +137,7 @@
         (pc.pandOpp ? "<div><span class=\"zacht\">" + NPI_T("pandOpp") + "</span><b>" + getal(pc.pandOpp) + " m²</b></div>" : "") +
         (pc.perceelOpp && pc.pandOpp ? "<div><span class=\"zacht\">" + NPI_T("onbebouwd") + "</span><b>" + getal(Math.max(0, pc.perceelOpp - pc.pandOpp)) + " m²</b></div>" : "") +
         "</div>";
+      if (pc && pc !== "laden" && pc.perceel && !NPI.stand.in3d) html += "<button type=\"button\" class=\"knop knop-secundair p3-paneelknop\" data-actie=\"3d\">" + NPI_T("p3Knop") + "</button>";
     }
 
     html += "<div class=\"tegels drie\">" +
@@ -183,6 +184,7 @@
     var actie = el.getAttribute("data-actie");
     if (actie === "kies") NPI.kies(el.getAttribute("data-niveau"), el.getAttribute("data-id"));
     else if (actie === "stap") NPI.naarStap(+el.getAttribute("data-stap"));
+    else if (actie === "3d") NPI.zetOndergrond("3d");
     else if (actie === "antwoord") {
       NPI.stand.antwoorden[el.getAttribute("data-vraag")] = +el.getAttribute("data-optie");
       NPI.tekenPaneel();

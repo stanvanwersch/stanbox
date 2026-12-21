@@ -25,6 +25,9 @@ window.NPI = (function () {
   NPI.kaart = kaart;
   NPI.stand.ondergrond = "kaart";
   NPI.zetOndergrond = function (naam) {
+    // "3d" is geen kaartlaag maar het 3D-perceel over de kaart heen (js/10-perceel3d.js)
+    if (naam === "3d") { if (NPI.toon3d) NPI.toon3d(true); return; }
+    if (NPI.toon3d) NPI.toon3d(false);
     if (NPI.stand.ondergrond === naam) return;
     kaart.removeLayer(ondergronden[NPI.stand.ondergrond]);
     ondergronden[naam].addTo(kaart);

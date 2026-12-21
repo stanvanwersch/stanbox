@@ -10,29 +10,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="css/01-stijl.css?v=17">
-  <link rel="stylesheet" href="css/03-tool.css?v=17">
+  <link rel="stylesheet" href="css/01-stijl.css?v=20">
+  <link rel="stylesheet" href="css/03-tool.css?v=20">
 </head>
 <body class="kaartpagina">
   <header class="kop">
-    <span class="concept" data-tekst-title="conceptUitleg" title="Dit is een conceptversie. De methode, de score en de gegevens kunnen nog veranderen."><span class="concept-lang" data-tekst="conceptLang">Dit is een conceptversie.</span><span class="concept-kort" data-tekst="concept">concept</span></span>
-    <a href="index.html" class="logo" data-label="logoStartLabel" aria-label="Biotopo, naar het startscherm">
-      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
-        <path fill="var(--stanbox-blok-1, currentColor)" d="M 15 0 H 67.5 A 15 15 0 0 1 82.5 15 V 34 H 55 A 20 20 0 0 0 35 54 V 58.5 A 10 10 0 0 1 25 68.5 H 15 A 15 15 0 0 1 0 53.5 V 15 A 15 15 0 0 1 15 0 Z"/>
-        <path fill="var(--stanbox-blok-2, currentColor)" d="M 55 44 H 85 A 15 15 0 0 1 100 59 V 85 A 15 15 0 0 1 85 100 H 30.5 A 15 15 0 0 1 15.5 85 V 78.5 H 25 A 20 20 0 0 0 45 58.5 V 54 A 10 10 0 0 1 55 44 Z"/>
-      </svg>
-      <span class="logo-woord" data-tekst="naam">Biotopo</span>
-    </a>
+    <div class="kop-logo">
+      <a href="index.html" class="logo" data-label="logoStartLabel" aria-label="Biotopo, naar het startscherm">
+        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
+          <path fill="var(--stanbox-blok-1, currentColor)" d="M 15 0 H 67.5 A 15 15 0 0 1 82.5 15 V 34 H 55 A 20 20 0 0 0 35 54 V 58.5 A 10 10 0 0 1 25 68.5 H 15 A 15 15 0 0 1 0 53.5 V 15 A 15 15 0 0 1 15 0 Z"/>
+          <path fill="var(--stanbox-blok-2, currentColor)" d="M 55 44 H 85 A 15 15 0 0 1 100 59 V 85 A 15 15 0 0 1 85 100 H 30.5 A 15 15 0 0 1 15.5 85 V 78.5 H 25 A 20 20 0 0 0 45 58.5 V 54 A 10 10 0 0 1 55 44 Z"/>
+        </svg>
+        <span class="logo-woord" data-tekst="naam">Biotopo</span>
+      </a>
+      <span class="concept" data-tekst="concept" data-tekst-title="conceptUitleg" title="Dit is een conceptversie. De methode, de score en de gegevens kunnen nog veranderen.">conceptversie</span>
+    </div>
+    <nav class="stappen" role="tablist">
+      <button type="button" class="stap aan" id="stap1" data-stap="1" role="tab" data-tekst-title="stap1Uitleg">
+        <span class="stap-naam" data-tekst="stap1"></span>
+      </button>
+      <button type="button" class="stap" id="stap2" data-stap="2" role="tab" data-tekst-title="stap2Uitleg">
+        <span class="stap-naam" data-tekst="stap2"></span>
+      </button>
+    </nav>
     <div class="kop-rechts">
-      <nav class="stappen" role="tablist">
-        <button type="button" class="stap aan" id="stap1" data-stap="1" role="tab" data-tekst-title="stap1Uitleg">
-          <span class="stap-naam" data-tekst="stap1"></span>
-        </button>
-        <button type="button" class="stap" id="stap2" data-stap="2" role="tab" data-tekst-title="stap2Uitleg">
-          <span class="stap-naam" data-tekst="stap2"></span>
-        </button>
-      </nav>
-      <button type="button" class="taalknop" id="taalknop" aria-label="Switch to English"><span data-taal="nl" class="aan">NL</span><span data-taal="en">EN</span></button>
+      <button type="button" class="taalknop" id="taalknop" aria-label="Switch to English"><svg class="taal-bol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="taal-naam">English</span></button>
     </div>
   </header>
 
@@ -53,6 +55,7 @@
           <div class="schakel" id="ondergrondschakel">
             <button type="button" class="aan" data-ondergrond="kaart" data-tekst="ondergrondKaart"></button>
             <button type="button" data-ondergrond="luchtfoto" data-tekst="ondergrondLuchtfoto"></button>
+            <button type="button" data-ondergrond="3d" data-tekst="ondergrond3d"></button>
           </div>
         </div>
         <div class="legenda" id="legenda"></div>
@@ -62,17 +65,18 @@
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script src="data/01-teksten.js?v=17"></script>
-  <script src="data/03-methode.js?v=17"></script>
-  <script src="data/04-gemeenten.js?v=17"></script>
-  <script src="data/05-zoekindex.js?v=17"></script>
-  <script src="data/06-bij.js?v=17"></script>
-  <script src="js/01-taal.js?v=17"></script>
-  <script src="js/04-rekenen.js?v=17"></script>
-  <script src="js/05-kaart.js?v=17"></script>
-  <script src="js/06-paneel.js?v=17"></script>
-  <script src="js/07-zoeken.js?v=17"></script>
-  <script src="js/08-start.js?v=17"></script>
-  <script src="js/09-kaartdecor.js?v=17"></script>
+  <script src="data/01-teksten.js?v=20"></script>
+  <script src="data/03-methode.js?v=20"></script>
+  <script src="data/04-gemeenten.js?v=20"></script>
+  <script src="data/05-zoekindex.js?v=20"></script>
+  <script src="data/06-bij.js?v=20"></script>
+  <script src="js/01-taal.js?v=20"></script>
+  <script src="js/04-rekenen.js?v=20"></script>
+  <script src="js/05-kaart.js?v=20"></script>
+  <script src="js/06-paneel.js?v=20"></script>
+  <script src="js/07-zoeken.js?v=20"></script>
+  <script src="js/08-start.js?v=20"></script>
+  <script src="js/09-kaartdecor.js?v=20"></script>
+  <script src="js/10-perceel3d.js?v=20"></script>
 </body>
 </html>

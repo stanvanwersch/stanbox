@@ -42,7 +42,8 @@
     if (q.length < 2) { lijst.hidden = true; resultaten = []; return; }
     resultaten = lokaal(q);
     actief = -1;
-    toon();
+    // "niets gevonden" pas tonen als ook de adressen binnen zijn
+    if (resultaten.length || q.length < 3) toon();
     if (q.length < 3) return;
     var nr = ++volgnummer;
     fetch(LOC + "suggest?rows=5&fq=type:adres&q=" + encodeURIComponent(q))

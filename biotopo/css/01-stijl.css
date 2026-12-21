@@ -70,25 +70,20 @@ body {
 }
 
 .taalknop {
-  /* NL | EN als pilletje, net als de stappen Omgeving | Perceel; de gekozen taal is groen */
-  display: flex;
-  gap: 2px;
-  padding: 4px;
+  /* rustig: wereldbolletje met de andere taal voluit, zonder kader */
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 14px/1 var(--font-kop);
+  color: rgba(26, 26, 26, 0.65);
+  background: transparent;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
+  padding: 8px 10px;
   cursor: pointer;
 }
-.taalknop span {
-  font: 600 14px/1 var(--font-kop);
-  letter-spacing: 0.01em;
-  color: var(--zwart);
-  border-radius: 999px;
-  padding: 7px 11px;
-  transition: background 0.2s, color 0.2s;
-}
-.taalknop span.aan { background: var(--groen); color: var(--wit); }
-.taalknop:hover span:not(.aan) { background: rgba(255, 255, 255, 0.7); color: var(--koraal); }
+.taalknop .taal-bol { width: 17px; height: 17px; flex: none; }
+.taalknop:hover { color: var(--koraal); }
 
 @media (max-width: 520px) {
   .logo { font-size: 19px; }
@@ -121,34 +116,24 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.33 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
 }
 
-/* bovenbalk in drie delen: links het conceptlabel, in het midden het logo, rechts (stappen en) taal */
+/* bovenbalk in drie delen (21-12-2026, Stan): links Biotopo met klein "conceptversie" eronder,
+   in het midden Omgeving | Perceel (alleen op de kaart), rechts de taal */
 .kop { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; }
-.kop > .concept { justify-self: start; }
-.kop > .logo { justify-self: center; }
-.kop-rechts { justify-self: end; display: flex; align-items: center; gap: 12px; }
-
-/* conceptlabel: pilletje zoals NL | EN, met het woord in een koraal bolletje */
+.kop-logo { grid-column: 1; justify-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.kop > .stappen { grid-column: 2; justify-self: center; }
+.kop-rechts { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 12px; }
 .concept {
-  display: inline-flex;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
+  font: 400 11px/1 var(--font-tekst);
+  letter-spacing: 0.02em;
+  color: rgba(26, 26, 26, 0.55);
   cursor: help;
-}
-.concept-kort { display: none; }
-@media (max-width: 900px) { .concept-lang { display: none; } .concept-kort { display: inline; } }
-.concept span {
-  font: 600 14px/1 var(--font-kop);
-  letter-spacing: 0.01em;
-  color: var(--wit);
-  background: var(--koraal);
-  border-radius: 999px;
-  padding: 7px 12px;
   white-space: nowrap;
 }
 
-/* smal scherm: geen drie kolommen, logo direct na het label */
+/* smal scherm: geen drie kolommen, alles op een rij */
 @media (max-width: 700px) {
   .kop { display: flex; gap: 10px; }
+  .kop > .stappen { margin-left: auto; }
   .kop-rechts { margin-left: auto; gap: 8px; }
+  .kop > .stappen + .kop-rechts { margin-left: 0; }
 }

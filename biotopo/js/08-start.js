@@ -137,12 +137,60 @@
         perceel: perceel ? perceel.geometry : null,
         bouwjaar: pand ? pand.properties.bouwjaar : null,
         pandOpp: pand ? Math.round(oppervlakte(pand.geometry)) : null,
-        perceelOpp: perceel ? (perceel.properties.kadastrale_grootte_waarde || Math.round(oppervlakte(perceel.geometry))) : null
+        perceelOpp: perceel ? (perceel.properties.kadastrale_grootte_waarde || Math.round(oppervlakte(perceel.geometry))) : null,
+        dak: null   // daktype en hoogte uit de 3D BAG, zie haalDak
       };
       NPI.tekenPerceel();
       if (s.stap === 2) NPI.zoomPerceel();
       NPI.tekenPaneel();
+      if (pand) { haalDak(pand.properties.identificatie, s.perceel); haalLagen(pand, s.perceel); }
     });
+  }
+
+  // Daktype en hoogte uit de 3D BAG (TU Delft, gemeten met het AHN); zonder antwoord blijft het een schatting.
+  function haalDak(id, pc) {
+    if (!id) return;
+    fetch("https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand." + id)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || s.perceel !== pc) return;
+        var objecten = (d.feature || d).CityObjects || {}, a = null;
+        Object.keys(objecten).some(function (k) { a = objecten[k].attributes; return a && a.b3_dak_type; });
+        if (!a || !a.b3_dak_type || a.b3_h_dak_max == null || a.b3_h_maaiveld == null) return;
+        var schuin = a.b3_dak_type === "slanted" && (a.b3_opp_dak_schuin || 0) >= (a.b3_opp_dak_plat || 0);
+        var mv = a.b3_h_maaiveld;
+        pc.dak = {
+          schuin: schuin,
+          goot: Math.max(2.5, (schuin ? a.b3_h_dak_min : a.b3_h_dak_70p) - mv),
+          nok: schuin ? Math.max(1, Math.min(9, a.b3_h_dak_max - a.b3_h_dak_min)) : 0,
+          lagen: a.b3_bouwlagen || null
+        };
+        NPI.tekenPaneel();
+      })
+      .catch(function () {});
+  }
+
+  // Bouwlagen uit de BAG: gebruiksoppervlakte van alle verblijfsobjecten in het pand, omgerekend naar bvo
+  // (gebruiksoppervlakte is ongeveer 80 % van het bvo), gedeeld door het grondvlak. Idee van Stan (21-12-2026).
+  function haalLagen(pand, pc) {
+    var xs = [], ys = [];
+    alsMulti(pand.geometry).forEach(function (p) { p[0].forEach(function (c) { xs.push(c[0]); ys.push(c[1]); }); });
+    var bbox = [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)].join(",");
+    fetch("https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?f=json&limit=1000&bbox=" + bbox)
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (s.perceel !== pc || !pc.pandOpp) return;
+        var go = 0, n = 0;
+        (d.features || []).forEach(function (f) {
+          var href = f.properties["pand.href"] || [];
+          if (href.some(function (h) { return h.slice(-pand.id.length) === pand.id; })) { go += f.properties.oppervlakte || 0; n++; }
+        });
+        if (!n) return;
+        pc.gebruiksOpp = go;
+        pc.lagen = Math.max(1, Math.min(40, Math.round(go / 0.8 / pc.pandOpp)));
+        NPI.tekenPaneel();
+      })
+      .catch(function () {});
   }
 
   // ---------- stappen ----------

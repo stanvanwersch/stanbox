@@ -50,7 +50,7 @@ window.NPI_METHODE = {
   // Stap 2: het perceel. Gebouwscore = omgeving en perceel samen.
   weging: { omgeving: 40, perceel: 60 },
   perceel: [
-    { id: "groen",
+    { id: "groen", kort: { nl: "tuin", en: "garden" },
       vraag: { nl: "Hoeveel van de onbebouwde grond is onverhard en begroeid?", en: "How much of the unbuilt land is unpaved and planted?" },
       tip: { nl: "Tegels eruit, planten erin: de grootste stap op de meeste percelen.", en: "Remove paving, add plants: the biggest step on most plots." },
       opties: [
@@ -59,7 +59,7 @@ window.NPI_METHODE = {
         { punten: 12, label: { nl: "30 tot 60 %", en: "30 to 60 %" } },
         { punten: 18, label: { nl: "meer dan 60 %", en: "more than 60 %" } }
       ] },
-    { id: "bomen",
+    { id: "bomen", kort: { nl: "bomen", en: "trees" },
       vraag: { nl: "Staan er bomen op het perceel?", en: "Are there trees on the plot?" },
       tip: { nl: "Plant een inheemse boom, zoals een veldesdoorn, zomereik of meidoorn.", en: "Plant a native tree, such as field maple, oak or hawthorn." },
       opties: [
@@ -68,7 +68,7 @@ window.NPI_METHODE = {
         { punten: 9,  label: { nl: "een of meer grote bomen", en: "one or more large trees" } },
         { punten: 12, label: { nl: "meerdere, ook inheemse", en: "several, including native" } }
       ] },
-    { id: "lagen",
+    { id: "lagen", kort: { nl: "lagen", en: "layers" },
       vraag: { nl: "Hoeveel lagen heeft de beplanting?", en: "How many layers does the planting have?" },
       tip: { nl: "Combineer kruiden, struiken en bomen: elke laag trekt andere soorten.", en: "Combine herbs, shrubs and trees: each layer attracts different species." },
       opties: [
@@ -76,7 +76,7 @@ window.NPI_METHODE = {
         { punten: 4, label: { nl: "twee lagen", en: "two layers" } },
         { punten: 8, label: { nl: "kruiden, struiken en bomen", en: "herbs, shrubs and trees" } }
       ] },
-    { id: "planten",
+    { id: "planten", kort: { nl: "planten", en: "plants" },
       vraag: { nl: "Zijn de planten inheems en bloeien ze verspreid over het jaar?", en: "Are the plants native and flowering throughout the year?" },
       tip: { nl: "Kies inheemse soorten met bloei van maart tot oktober, voor bijen en vlinders.", en: "Choose native species flowering from March to October, for bees and butterflies." },
       opties: [
@@ -84,7 +84,7 @@ window.NPI_METHODE = {
         { punten: 4, label: { nl: "deels", en: "partly" } },
         { punten: 8, label: { nl: "grotendeels", en: "mostly" } }
       ] },
-    { id: "dak",
+    { id: "dak", kort: { nl: "dak", en: "roof" },
       vraag: { nl: "Heeft het gebouw een groen dak?", en: "Does the building have a green roof?" },
       tip: { nl: "Een kruidenrijk dak trekt veel meer insecten dan alleen sedum.", en: "A herb-rich roof attracts many more insects than sedum alone." },
       opties: [
@@ -93,7 +93,7 @@ window.NPI_METHODE = {
         { punten: 9,  label: { nl: "kruiden- of biodivers dak", en: "herb-rich or biodiverse roof" } },
         { punten: 12, label: { nl: "daktuin met struiken", en: "roof garden with shrubs" } }
       ] },
-    { id: "gevel",
+    { id: "gevel", kort: { nl: "gevel", en: "facade" },
       vraag: { nl: "Is er gevelgroen?", en: "Is there a green facade?" },
       tip: { nl: "Klimplanten zoals klimop of wilde wingerd: nestplek en voedsel voor vogels.", en: "Climbers such as ivy or Virginia creeper: nesting and food for birds." },
       opties: [
@@ -101,7 +101,7 @@ window.NPI_METHODE = {
         { punten: 4, label: { nl: "enkele klimplanten", en: "a few climbers" } },
         { punten: 8, label: { nl: "een groot deel van de gevel", en: "a large part of the facade" } }
       ] },
-    { id: "nest",
+    { id: "nest", kort: { nl: "nestplekken", en: "nesting" },
       vraag: { nl: "Zijn er nest- en verblijfplaatsen voor dieren?", en: "Are there nesting places for animals?" },
       tip: { nl: "Neststenen voor gierzwaluw en huismus en een vleermuiskast in de gevel.", en: "Nest bricks for swifts and sparrows and a bat box in the facade." },
       opties: [
@@ -109,7 +109,7 @@ window.NPI_METHODE = {
         { punten: 5,  label: { nl: "voor één soort", en: "for one species" } },
         { punten: 10, label: { nl: "voor meerdere soorten", en: "for several species" } }
       ] },
-    { id: "water",
+    { id: "water", kort: { nl: "water", en: "water" },
       vraag: { nl: "Is er water op het perceel?", en: "Is there water on the plot?" },
       tip: { nl: "Een kleine vijver of wadi met een flauwe oever is al genoeg.", en: "A small pond or swale with a gentle bank is enough." },
       opties: [
@@ -117,7 +117,7 @@ window.NPI_METHODE = {
         { punten: 3, label: { nl: "klein (bijvoorbeeld een vijvertje)", en: "small (for example a little pond)" } },
         { punten: 6, label: { nl: "ja, met een natuurlijke oever", en: "yes, with a natural bank" } }
       ] },
-    { id: "beheer",
+    { id: "beheer", kort: { nl: "beheer", en: "management" },
       vraag: { nl: "Wordt het groen natuurvriendelijk beheerd?", en: "Is the green managed in a nature-friendly way?" },
       tip: { nl: "Gefaseerd maaien, geen gif en blad laten liggen.", en: "Phased mowing, no pesticides and leaving leaves." },
       opties: [
@@ -125,21 +125,21 @@ window.NPI_METHODE = {
         { punten: 4, label: { nl: "deels", en: "partly" } },
         { punten: 7, label: { nl: "ja", en: "yes" } }
       ] },
-    { id: "grens",
+    { id: "grens", kort: { nl: "erfgrens", en: "boundary" },
       vraag: { nl: "Kunnen dieren het perceel in en uit?", en: "Can animals move in and out of the plot?" },
       tip: { nl: "Een haag in plaats van een schutting, of een egelgat onderin.", en: "A hedge instead of a fence, or a hedgehog hole at the bottom." },
       opties: [
         { punten: 0, label: { nl: "nee, dichte schutting of muur", en: "no, closed fence or wall" } },
         { punten: 5, label: { nl: "ja, haag of doorgang", en: "yes, hedge or passage" } }
       ] },
-    { id: "licht",
+    { id: "licht", kort: { nl: "verlichting", en: "lighting" },
       vraag: { nl: "Is de buitenverlichting diervriendelijk?", en: "Is the outdoor lighting wildlife-friendly?" },
       tip: { nl: "Weinig, warm en naar beneden gericht licht, 's nachts uit.", en: "Little, warm and downward light, off at night." },
       opties: [
         { punten: 0, label: { nl: "nee of onbekend", en: "no or unknown" } },
         { punten: 4, label: { nl: "ja", en: "yes" } }
       ] },
-    { id: "glas",
+    { id: "glas", kort: { nl: "glas", en: "glass" },
       vraag: { nl: "Zijn grote glasvlakken vogelvriendelijk gemaakt?", en: "Are large glass facades bird-friendly?" },
       tip: { nl: "Markeringen op het glas voorkomen dat vogels ertegenaan vliegen.", en: "Markings on the glass prevent birds from flying into it." },
       opties: [
@@ -156,6 +156,8 @@ window.NPI_METHODE = {
     { naam: "Natura 2000 via PDOK (RVO)", url: "https://www.pdok.nl/",
       wat: { nl: "afstand tot beschermde natuur", en: "distance to protected nature" } },
     { naam: "BAG, Kadastrale kaart en Locatieserver via PDOK", url: "https://www.pdok.nl/",
-      wat: { nl: "adres, pand en perceel (live opgehaald)", en: "address, building and plot (fetched live)" } }
+      wat: { nl: "adres, pand en perceel (live opgehaald)", en: "address, building and plot (fetched live)" } },
+    { naam: "3D BAG (TU Delft, CC BY 4.0)", url: "https://3dbag.nl/",
+      wat: { nl: "dakvorm en hoogte van het pand voor het 3D-perceel (live opgehaald)", en: "roof shape and height of the building for the 3D plot (fetched live)" } }
   ]
 };

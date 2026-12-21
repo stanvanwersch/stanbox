@@ -6,6 +6,9 @@
   var knop = document.getElementById("taalknop");
   var taal = "nl";
   try { taal = localStorage.getItem("npi-taal") || "nl"; } catch (e) {}
+  // ?taal=en of ?taal=nl in de link gaat voor (bijvoorbeeld vanaf het Engelstalige stanbox.nl) en wordt onthouden
+  var uitLink = (location.search.match(/[?&]taal=(nl|en)\b/) || [])[1];
+  if (uitLink) { taal = uitLink; try { localStorage.setItem("npi-taal", taal); } catch (e) {} }
   if (!teksten[taal]) taal = "nl";
 
   window.NPI_TAAL = function () { return taal; };
@@ -31,7 +34,7 @@
       el.placeholder = t[el.getAttribute("data-tekst-placeholder")] || "";
       el.setAttribute("aria-label", el.placeholder);
     });
-    knop.querySelectorAll("[data-taal]").forEach(function (s) { s.classList.toggle("aan", s.getAttribute("data-taal") === taal); });
+    knop.querySelector(".taal-naam").textContent = t.taalknop;   // de andere taal, voluit
     knop.setAttribute("aria-label", t.taalknopLabel);
     var logo = document.querySelector(".logo");
     logo.setAttribute("aria-label", t[logo.getAttribute("data-label") || "logoLabel"]);

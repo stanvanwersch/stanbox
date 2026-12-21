@@ -27,8 +27,10 @@
   laag.hidden = true;
   laag.innerHTML =
     '<svg class="p3-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>' +
-    '<div class="p3-kaart"><div class="p3-score"></div><p class="p3-hint"></p>' +
-    '<div class="p3-dakvorm"><span class="p3-dakvorm-label"></span><div class="schakel"><button type="button" data-dakvorm="plat"></button><button type="button" data-dakvorm="schuin"></button></div></div></div>' +
+    '<div class="p3-kaart"><button type="button" class="p3-uitleg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="p3-score"></div><p class="p3-hint"></p>' +
+    // dakvorm als twee kaartjes met een huisje (21-12-2026, Stan koos optie 3 uit ontwerp/dakvorm.html)
+    '<div class="p3-dakvorm" role="group"><button type="button" class="p3-dak-tegel" data-dakvorm="plat"><svg viewBox="0 0 52 36" aria-hidden="true"><path d="M8 26 L26 34 L44 26 L26 18Z" fill="#F7C9A9"/><path d="M14 25 V14 L26 20 V31Z" fill="#FBF9F4"/><path d="M26 31 V20 L38 14 V25Z" fill="#F2D9C4"/><path d="M14 14 L26 8 L38 14 L26 20Z" fill="#E5603F"/></svg><span></span></button>' +
+    '<button type="button" class="p3-dak-tegel" data-dakvorm="schuin"><svg viewBox="0 0 52 36" aria-hidden="true"><path d="M8 27 L26 35 L44 27 L26 19Z" fill="#F7C9A9"/><path d="M14 26 V18 L26 24 V32Z" fill="#FBF9F4"/><path d="M26 32 V24 L38 18 V26Z" fill="#F2D9C4"/><path d="M38 18 L26 24 L30 9Z" fill="#F2D9C4"/><path d="M14 18 L18 3 L30 9 L26 24Z" fill="#E5603F"/><path d="M18 3 L30 9 L38 18 L34 14Z" fill="#C9452A"/></svg><span></span></button></div></div>' +
     '<p class="p3-melding" hidden></p>' +
     '<div class="p3-onder"><div class="p3-kenmerken"></div>' +
     '<div class="p3-draai"><button type="button" data-draai="-1">↺</button><button type="button" data-draai="1">↻</button></div></div>' +
@@ -39,8 +41,51 @@
   var dakVorm = null, adresVorm = null;   // eigen keuze "plat" of "schuin", per adres
   var hoek = -0.35;          // draaiing van de maquette (radialen)
   var model = null;          // opbouw van het perceel, opnieuw bij een ander perceel
+  // uitleg in het scorekaartje is in te klappen (Stan, 21-12-2026); de keuze wordt onthouden, op een smal scherm standaard dicht
+  var uitlegDicht = (function () {
+    var w = null; try { w = localStorage.getItem("npi-uitleg"); } catch (e) {}
+    return w ? w === "dicht" : !!(window.matchMedia && matchMedia("(max-width: 700px)").matches);
+  })();
+  laag.querySelector(".p3-uitleg").addEventListener("click", function () {
+    uitlegDicht = !uitlegDicht;
+    try { localStorage.setItem("npi-uitleg", uitlegDicht ? "dicht" : "open"); } catch (e) {}
+    zetUitleg();
+  });
+  function zetUitleg() {
+    laag.classList.toggle("uitleg-dicht", uitlegDicht);
+    var k = laag.querySelector(".p3-uitleg");
+    // alleen een pijltje omlaag (Stan); open wijst het omhoog, de naam staat in aria-label en tooltip
+    k.setAttribute("aria-label", NPI_T(uitlegDicht ? "p3UitlegToon" : "p3UitlegVerberg"));
+    k.title = k.getAttribute("aria-label");
+    k.setAttribute("aria-expanded", String(!uitlegDicht));
+  }
+
+  // ---------- animaties (21-12-2026, Stan koos 1, 2 en 4 uit ontwerp/score-en-3d.html) ----------
+  // 1 pop-upboek: bij openen vouwt het perceel open, het pand klapt omhoog, het dak valt erop, de rest plopt erbij.
+  // 2 groen groeit: wat er bij een ander antwoord bijkomt (groen, bloemen, bomen, struiken, water) plopt op.
+  // 4 levend perceel: bomen wiegen, de vijver rimpelt, een wolkschaduw schuift over en de bij vliegt rond.
+  // teken() bouwt de svg steeds opnieuw (ook bij slepen); daarom krijgt een lopende animatie een negatieve
+  // vertraging, zodat hij gewoon doorloopt. De levende beweging is SMIL en loopt op de klok van de svg.
+  var rustig = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var opbouwStart = 0, geboren = {}, vorigGetekend = null, getekend = {}, animBron = null, nieuwTeller = 0;
+  function klok() { return performance.now() / 1000; }
+  function begin(start, wacht, duur) {      // stijl voor een animatie die op start + wacht begint, of null als hij klaar is
+    var t = klok() - start - wacht;
+    return t > duur ? null : ' style="animation-delay:' + (-t).toFixed(2) + 's"';
+  }
+  function anim(sleutel, soort, wacht) {
+    if (rustig) return "";
+    getekend[sleutel] = true;
+    // nieuw ten opzichte van de vorige tekening: dit plopt op (groen groeit)
+    if (vorigGetekend && !opbouwStart && !vorigGetekend[sleutel]) geboren[sleutel] = { t: klok(), wacht: Math.min(nieuwTeller++, 40) * 0.025 };
+    var st = null;
+    if (opbouwStart) st = begin(opbouwStart, wacht, 0.6);
+    if (!st && geboren[sleutel]) st = begin(geboren[sleutel].t, geboren[sleutel].wacht, 0.6);
+    return st ? ' class="p3a-' + soort + '"' + st : "";
+  }
 
   NPI.toon3d = function (aan) {
+    if (aan && !s.in3d) { opbouwStart = klok(); geboren = {}; vorigGetekend = null; }
     s.in3d = aan;
     laag.hidden = !aan;
     vak.classList.toggle("op-3d", aan);
@@ -254,7 +299,7 @@
 
     return { bron: pc, perceel: perceel, pand: pand, gebouw: gebouw, buren: buren, vakjes: vakjes, opGroen: opGroen, stap: stap,
       bomen: bomen, vijver: vijver, lamp: lamp, struiken: struiken, bergplek: bergplek, grens: grens,
-      midden: midden, viewBox: viewBox, groot: groot };
+      midden: midden, viewBox: viewBox, groot: groot, straal: Math.min(straal, MAX) };
   }
 
   // ---------- projectie ----------
@@ -280,10 +325,14 @@
     melding.textContent = fout || "";
     laag.classList.toggle("leeg", !!fout);
     tekenKenmerken();
+    zetUitleg();
     if (fout) { svg.innerHTML = ""; return; }
     if (!model || model.bron !== pc || model.dak !== pc.dak || model.lagen !== pc.lagen) { model = bouwModel(pc); if (model) { model.dak = pc.dak; model.lagen = pc.lagen; } }
     if (adresVorm !== s.adres) { adresVorm = s.adres; dakVorm = null; }
     if (!model) { svg.innerHTML = ""; return; }
+    if (animBron !== model.bron) { animBron = model.bron; opbouwStart = klok(); geboren = {}; vorigGetekend = null; }
+    if (opbouwStart && klok() - opbouwStart > 3) opbouwStart = 0;
+    getekend = {}; nieuwTeller = 0;
 
     cosT = Math.cos(hoek); sinT = Math.sin(hoek); md = model.midden;
     svg.setAttribute("viewBox", model.viewBox.map(function (v) { return v.toFixed(2); }).join(" "));
@@ -291,6 +340,7 @@
 
     // papieren plaat: schaduw, rand en bovenkant
     var ring = model.perceel, dik = 0.7;
+    plat.push("<g" + anim("grond", "grond", 0) + ">");
     if (!model.groot) {
       plat.push('<polygon points="' + ring.map(function (p) { var q = P(p[0], p[1], -dik); return pt([q[0] + 1, q[1] + 0.7]); }).join(" ") + '" fill="' + KLEUR.schaduw + '"/>');
       for (var i = 0; i < ring.length; i++) {
@@ -300,13 +350,14 @@
       }
     }
     plat.push(vlak(ring.map(function (p) { return [p[0], p[1], 0]; }), KLEUR.tegels, vraag("groen")));
+    plat.push("</g>");
 
     // tuin: aandeel groen volgens vraag 1
     var deel = [0.06, 0.2, 0.45, 0.78][antw("groen")], st = model.stap * 0.53;
     var groen = model.opGroen.slice(0, Math.round(deel * model.opGroen.length));
     var g = '<g' + vraag("groen") + ' fill="' + KLEUR.gras + '" clip-path="url(#p3-perceel)">';   // binnen de perceelrand
-    groen.forEach(function (v) {
-      g += '<polygon points="' + [[v.x - st, v.y - st], [v.x + st, v.y - st], [v.x + st, v.y + st], [v.x - st, v.y + st]].map(function (p) { return pt(P(p[0], p[1], 0)); }).join(" ") + '"/>';
+    groen.forEach(function (v, n) {
+      g += '<polygon' + anim("c" + model.opGroen.indexOf(v), "plop", 1.1 + Math.min(n, 40) * 0.012) + ' points="' + [[v.x - st, v.y - st], [v.x + st, v.y - st], [v.x + st, v.y + st], [v.x - st, v.y + st]].map(function (p) { return pt(P(p[0], p[1], 0)); }).join(" ") + '"/>';
     });
     plat.push(g + "</g>");
 
@@ -317,7 +368,7 @@
       groen.forEach(function (v, n) {
         if (v.r > nBloem) return;
         var q = P(v.x + (ruis(n + 3) - 0.5) * model.stap, v.y + (ruis(n + 7) - 0.5) * model.stap, 0.25);
-        b2 += '<circle cx="' + q[0].toFixed(2) + '" cy="' + q[1].toFixed(2) + '" r="0.28" fill="' + KLEUR.bloem[n % 4] + '"/>';
+        b2 += '<circle' + anim("b" + n, "plop", 1.5 + (n % 12) * 0.03) + ' cx="' + q[0].toFixed(2) + '" cy="' + q[1].toFixed(2) + '" r="0.28" fill="' + KLEUR.bloem[n % 4] + '"/>';
       });
       plat.push(b2 + "</g>");
     }
@@ -326,8 +377,9 @@
     if (antw("water") && model.vijver) {
       var vw = model.vijver, rx = antw("water") === 2 ? 2.4 : 1.3, ry = rx * 0.7, wp = [];
       for (var w = 0; w < 18; w++) { var t = w / 18 * Math.PI * 2, rr = 1 + (antw("water") === 2 ? 0.15 * Math.sin(t * 3) : 0); wp.push([vw.x + Math.cos(t) * rx * rr, vw.y + Math.sin(t) * ry * rr, 0.02]); }
-      var wt = "<g" + vraag("water") + ">" + vlak(wp, KLEUR.waterRand) +
-        vlak(wp.map(function (p) { return [vw.x + (p[0] - vw.x) * 0.82, vw.y + (p[1] - vw.y) * 0.82, 0.03]; }), KLEUR.water);
+      var wt = "<g" + vraag("water") + "><g" + anim("w" + antw("water"), "plop", 1.5) + ">" + vlak(wp, KLEUR.waterRand) +
+        vlak(wp.map(function (p) { return [vw.x + (p[0] - vw.x) * 0.82, vw.y + (p[1] - vw.y) * 0.82, 0.03]; }), KLEUR.water) + "</g>";
+      if (!rustig) wt += rimpels(vw.x, vw.y, rx * 0.8);
       if (antw("water") === 2) {   // riet langs de oever
         for (var r2 = 0; r2 < 7; r2++) {
           var hk = r2 / 7 * Math.PI * 2 + 0.3, voet = P(vw.x + Math.cos(hk) * rx, vw.y + Math.sin(hk) * ry, 0), top = P(vw.x + Math.cos(hk) * rx, vw.y + Math.sin(hk) * ry, 1.1);
@@ -358,7 +410,7 @@
       plat.push('<polygon points="' + gb.ring.map(function (p) { var q = P(p[0], p[1], 0); return pt([q[0] + 1.1, q[1] + 0.8]); }).join(" ") + '" fill="' + KLEUR.schaduw + '"/>');
       var mx = 0, my = 0;
       gb.ring.forEach(function (p) { mx += p[0]; my += p[1]; });
-      dingen.push({ d: diepte(mx / gb.ring.length, my / gb.ring.length), svg: tekenPand(gb) });
+      dingen.push({ d: diepte(mx / gb.ring.length, my / gb.ring.length), svg: "<g" + anim("pand", "pand", 0.35) + ">" + tekenPand(gb) + "</g>" });
     }
 
     // bomen
@@ -366,7 +418,7 @@
     model.bomen.slice(0, nb).forEach(function (v, n) {
       var k = antw("bomen") === 1 ? 0.65 : (n === 0 ? 1.25 : 0.95 + v.r * 0.25);
       var inheems = antw("bomen") === 3 && n % 2 === 1;
-      dingen.push({ d: diepte(v.x, v.y), svg: tekenBoom(v.x, v.y, k, inheems) });
+      dingen.push({ d: diepte(v.x, v.y), svg: "<g" + anim("t" + n, "plop", 1.3 + n * 0.12) + ">" + tekenBoom(v.x, v.y, k, inheems, n) + "</g>" });
     });
 
     // struiken langs de rand (lagen)
@@ -376,7 +428,7 @@
       if (gekozen.every(function (g2) { return Math.hypot(g2.x - v.x, g2.y - v.y) > 2.2; })) gekozen.push(v);
       return gekozen.length >= ns;
     });
-    gekozen.forEach(function (v, n) { dingen.push({ d: diepte(v.x, v.y), svg: tekenStruik(v.x, v.y, 0.75 + v.r * 0.4, n) }); });
+    gekozen.forEach(function (v, n) { dingen.push({ d: diepte(v.x, v.y), svg: "<g" + anim("s" + n, "plop", 1.4 + n * 0.06) + ">" + tekenStruik(v.x, v.y, 0.75 + v.r * 0.4, n) + "</g>" }); });
 
     // erfgrens: schutting of haag
     var haag = antw("grens") === 1;
@@ -392,7 +444,9 @@
 
     dingen.sort(function (a, b) { return a.d - b.d; });
     svg.innerHTML = '<defs><clipPath id="p3-perceel"><polygon points="' + ring.map(function (p) { return pt(P(p[0], p[1], 0)); }).join(" ") + '"/></clipPath><pattern id="p3-stip" width="0.35" height="0.35" patternUnits="userSpaceOnUse"><circle cx="0.17" cy="0.17" r="0.07" fill="#FBF9F4"/></pattern></defs>' +
-      plat.join("") + dingen.map(function (d) { return d.svg; }).join("");
+      plat.join("") + dingen.map(function (d) { return d.svg; }).join("") + (rustig ? "" : levend());
+
+    vorigGetekend = getekend;
 
     var p = R.perceel(s.antwoorden);
     laag.querySelector(".p3-score").innerHTML = "<span>" + NPI_T("perceelScore") + "</span><b>" + Math.round(p.score) + "</b><small>/100</small>";
@@ -403,11 +457,12 @@
     dv.hidden = !gb;
     if (gb) {
       var nu = dakVorm || (gb.zadel ? "schuin" : "plat");
-      dv.querySelector(".p3-dakvorm-label").textContent = NPI_T("p3Dakvorm");
+      dv.setAttribute("aria-label", NPI_T("p3Dakvorm"));
       dv.querySelectorAll("[data-dakvorm]").forEach(function (b) {
         var v = b.getAttribute("data-dakvorm");
-        b.textContent = NPI_T(v === "plat" ? "p3Plat" : "p3Schuin");
+        b.querySelector("span").textContent = NPI_T(v === "plat" ? "p3Plat" : "p3Schuin");
         b.classList.toggle("aan", v === nu);
+        b.setAttribute("aria-pressed", String(v === nu));
       });
     }
     laag.querySelector('[data-draai="-1"]').setAttribute("aria-label", NPI_T("draaiLinks"));
@@ -461,7 +516,7 @@
     });
     var open = wanden.filter(function (w) { return !w.blind; });
     var grootste = open.slice().sort(function (x, y) { return Math.hypot(y.b[0] - y.a[0], y.b[1] - y.a[1]) - Math.hypot(x.b[0] - x.a[0], x.b[1] - x.a[1]); });
-    var out = achterDak + "<g" + vraag("gevel") + ">";
+    var out = "<g" + anim("dakA", "dak", 0.85) + ">" + achterDak + "</g><g" + vraag("gevel") + ">";
     wanden.forEach(function (w) {
       var t = (w.z.r[0] - w.z.r[1]) / Math.SQRT2;            // -1 links (licht), 1 rechts (schaduw)
       var kleur = mix(KLEUR.wandLicht, KLEUR.wandDonker, (t + 1) / 2);
@@ -517,7 +572,7 @@
       });
       out += nk + "</g>";
     }
-    return out + voorDak;
+    return out + "<g" + anim("dak", "dak", 0.85) + ">" + voorDak + "</g>";
   }
 
   function dakKleur(dak) { return dak === 1 ? KLEUR.sedum : dak >= 2 ? KLEUR.kruiden : KLEUR.dak; }
@@ -550,15 +605,47 @@
     return out + "</g>";
   }
 
-  function tekenBoom(x, y, k, inheems) {
+  function tekenBoom(x, y, k, inheems, n) {
     var voet = P(x, y, 0), top = P(x, y, 2.6 * k);
+    var wieg = rustig ? "" : '<animateTransform attributeName="transform" type="rotate" values="-2 ' + pt(voet) + ";2.5 " + pt(voet) + ";-2 " + pt(voet) +
+      '" dur="' + (3.2 + (n || 0) * 0.4).toFixed(1) + 's" begin="-' + ((n || 0) * 0.9).toFixed(1) + 's" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>';
     var kl = inheems ? [KLEUR.boom[2], KLEUR.boom[0]] : [KLEUR.boom[0], KLEUR.boom[1]];
     return "<g" + vraag("bomen") + ">" +
       '<ellipse cx="' + (voet[0] + 1.4 * k).toFixed(2) + '" cy="' + (voet[1] + 0.5 * k).toFixed(2) + '" rx="' + (2.2 * k).toFixed(2) + '" ry="' + (1.1 * k).toFixed(2) + '" fill="' + KLEUR.schaduw + '"/>' +
       '<line x1="' + voet[0].toFixed(2) + '" y1="' + voet[1].toFixed(2) + '" x2="' + top[0].toFixed(2) + '" y2="' + top[1].toFixed(2) + '" stroke="#7A4A2A" stroke-width="' + (0.35 * k).toFixed(2) + '" stroke-linecap="round"/>' +
-      '<circle cx="' + top[0].toFixed(2) + '" cy="' + (top[1] - 1.3 * k).toFixed(2) + '" r="' + (2.3 * k).toFixed(2) + '" fill="' + kl[1] + '"/>' +
-      '<circle cx="' + (top[0] - 0.6 * k).toFixed(2) + '" cy="' + (top[1] - 1.9 * k).toFixed(2) + '" r="' + (1.6 * k).toFixed(2) + '" fill="' + kl[0] + '"/>' +
+      '<g>' + wieg + '<circle cx="' + top[0].toFixed(2) + '" cy="' + (top[1] - 1.3 * k).toFixed(2) + '" r="' + (2.3 * k).toFixed(2) + '" fill="' + kl[1] + '"/>' +
+      '<circle cx="' + (top[0] - 0.6 * k).toFixed(2) + '" cy="' + (top[1] - 1.9 * k).toFixed(2) + '" r="' + (1.6 * k).toFixed(2) + '" fill="' + kl[0] + '"/></g>' +
       "</g>";
+  }
+  // vijver: twee kringen die uitdijen (een cirkel op de grond is in isometrie een liggende ellips)
+  function rimpels(x, y, r) {
+    var m = P(x, y, 0.05), out = "";
+    [0, 1.3].forEach(function (b) {
+      out += '<ellipse cx="' + m[0].toFixed(2) + '" cy="' + m[1].toFixed(2) + '" fill="none" stroke="#FFFFFF" stroke-width="0.07" pointer-events="none">' +
+        '<animate attributeName="rx" values="' + (r * 0.15).toFixed(2) + ";" + (r * 1.1).toFixed(2) + '" dur="2.6s" begin="-' + b + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="ry" values="' + (r * 0.09).toFixed(2) + ";" + (r * 0.63).toFixed(2) + '" dur="2.6s" begin="-' + b + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values="0.9;0" dur="2.6s" begin="-' + b + 's" repeatCount="indefinite"/></ellipse>';
+    });
+    return out;
+  }
+  // wolkschaduw en de origami-bij boven het perceel
+  function levend() {
+    var vb = model.viewBox, x0 = vb[0], y0 = vb[1], b = vb[2], hg = vb[3], out = "";
+    out += '<ellipse cy="' + (y0 + hg * 0.55).toFixed(2) + '" rx="' + (b * 0.16).toFixed(2) + '" ry="' + (b * 0.06).toFixed(2) + '" fill="#9A5A3A" opacity="0.08" pointer-events="none">' +
+      '<animate attributeName="cx" values="' + (x0 - b * 0.2).toFixed(2) + ";" + (x0 + b * 1.2).toFixed(2) + '" dur="16s" repeatCount="indefinite"/></ellipse>';
+    // vliegroute: een lus rond het midden, op ongeveer 6 m hoogte
+    var rr = Math.min(model.straal || 10, 14) * 0.7, route = [];
+    for (var i = 0; i <= 48; i++) {
+      var t = i / 48 * Math.PI * 2;
+      route.push(pt(P(md[0] + Math.cos(t) * rr, md[1] + Math.sin(t) * rr * 0.75, 6 + Math.sin(t * 3) * 0.8)));
+    }
+    out += '<g pointer-events="none"><animateMotion dur="11s" repeatCount="indefinite" path="M' + route.join("L") + 'Z"/>' +
+      '<g transform="scale(0.35)">' +
+      '<ellipse cx="0" cy="0" rx="1.3" ry="0.85" fill="#F2C14E" stroke="#1A1A1A" stroke-width="0.18"/>' +
+      '<path d="M-0.35,-0.8v1.6M0.35,-0.8v1.6" stroke="#1A1A1A" stroke-width="0.28"/>' +
+      '<path d="M0,-0.5 L-0.9,-2.2 L0.8,-0.7Z" fill="#FBF9F4" stroke="#1A1A1A" stroke-width="0.1"><animateTransform attributeName="transform" type="scale" values="1 1;1 0.25;1 1" dur="0.12s" repeatCount="indefinite"/></path>' +
+      "</g></g>";
+    return out;
   }
   function tekenStruik(x, y, k, n) {
     var q = P(x, y, 0.55 * k);

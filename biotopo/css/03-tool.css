@@ -7,7 +7,6 @@ html { scroll-behavior: smooth; }
   padding: 16px clamp(12px, 3vw, 40px) 20px;
 }
 /* score of potentie hoort bij stap 1; in stap 2 alleen de ondergrond */
-.stap-perceel #laagschakel { display: none; }
 
 /* ---------- stappen in de bovenbalk ---------- */
 .kop .stappen {
@@ -233,23 +232,15 @@ button.rij:hover { background: var(--perzik-licht); }
 .feiten { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-top: 14px; font-size: 14px; }
 .feiten div { display: flex; flex-direction: column; }
 
-.maatregelen { margin: 0; padding: 0; list-style: none; counter-reset: m; display: flex; flex-direction: column; gap: 8px; }
+.maatregelen { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .maatregelen li {
-  counter-increment: m;
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
   align-items: start;
   background: var(--cki-room);
   border-radius: 8px;
   padding: 10px 12px;
-}
-.maatregelen li::before {
-  content: counter(m);
-  width: 24px; height: 24px; border-radius: 50%;
-  display: grid; place-items: center;
-  font: 600 13px/1 var(--font-kop);
-  background: var(--cki-groen); color: var(--wit);
 }
 .maatregelen b { color: var(--cki-groen-donker); white-space: nowrap; }
 
@@ -276,7 +267,8 @@ button.rij:hover { background: var(--perzik-licht); }
   .paneel { overflow: visible; }
 }
 @media (max-width: 560px) {
-  .kaartpagina .logo-woord { display: none; }
+  .kaartpagina .logo { font-size: 17px; }
+  .kaartpagina .concept { padding-left: 22px; font-size: 10px; }
   .stap { font-size: 15px; padding: 8px 12px; }
   .kaart-boven { flex-wrap: wrap; }
   .zoek { flex-basis: 100%; max-width: none; }
@@ -332,8 +324,6 @@ button.rij:hover { background: var(--perzik-licht); }
 .kaartpagina .kaart-tip { background: var(--cki-room); border-radius: 12px; box-shadow: 0 3px 0 rgba(150, 75, 40, 0.18), 0 10px 22px -14px rgba(140, 70, 35, 0.5); }
 
 /* ---------- 3D-perceel (stap 2, js/10-perceel3d.js) ---------- */
-#ondergrondschakel button[data-ondergrond="3d"] { display: none; }
-.stap-perceel #ondergrondschakel button[data-ondergrond="3d"] { display: block; }
 .op-3d .leaflet-control-container, .op-3d .kaart-decor { display: none; }
 .perceel3d {
   position: absolute;
@@ -369,6 +359,17 @@ button.rij:hover { background: var(--perzik-licht); }
 .p3-score span { font-size: 13px; color: rgba(26, 26, 26, 0.6); margin-right: 4px; }
 .p3-score b { font: 600 30px/1 var(--font-kop); letter-spacing: -0.02em; }
 .p3-score small { color: rgba(26, 26, 26, 0.5); }
+.p3-uitleg {
+  position: absolute; top: 10px; right: 10px;
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border: 0; border-radius: 8px; background: none; padding: 0; cursor: pointer;
+  color: rgba(26, 26, 26, 0.55);
+}
+.p3-uitleg svg { width: 16px; height: 16px; transform: rotate(180deg); transition: transform 0.25s ease; }
+.uitleg-dicht .p3-uitleg svg { transform: none; }
+.p3-uitleg:hover { color: var(--koraal); background: var(--perzik-licht); }
+.p3-kaart .p3-score { padding-right: 34px; }
+.uitleg-dicht .p3-hint, .uitleg-dicht .p3-dakvorm { display: none; }
 .p3-hint { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: rgba(26, 26, 26, 0.65); }
 .perceel3d.leeg .p3-kaart, .perceel3d.leeg .p3-onder { display: none; }
 .p3-melding {
@@ -443,13 +444,84 @@ button.rij:hover { background: var(--perzik-licht); }
 }
 .p3-vraag { margin: 0 0 8px; font-weight: 600; font-size: 14px; line-height: 1.35; }
 .p3-keuze .klein { margin: 8px 0 0; }
-.p3-paneelknop { margin: 4px 0 14px; }
 @media (max-width: 700px) {
   .p3-kaart { max-width: none; right: 12px; padding: 8px 12px; }
-  .p3-hint { display: none; }
   .p3-svg { top: 110px; height: calc(100% - 110px - 96px); }
 }
-.p3-dakvorm { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.p3-dakvorm { display: flex; gap: 8px; margin-top: 12px; }
 .p3-dakvorm[hidden] { display: none; }
-.p3-dakvorm-label { font-size: 13px; color: rgba(26, 26, 26, 0.6); }
-.p3-dakvorm .schakel button { padding: 6px 10px; font-size: 13px; }
+.p3-dak-tegel {
+  width: 76px; padding: 5px 5px 7px; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--wit); box-shadow: 0 3px 0 #EFC4A5;
+  font: 500 12px/1.1 var(--font-tekst); color: var(--zwart); text-align: center;
+}
+.p3-dak-tegel svg { display: block; width: 100%; height: auto; border-radius: 8px; background: #F6DCCB; margin-bottom: 5px; }
+.p3-dak-tegel:hover { color: var(--koraal); }
+.p3-dak-tegel.aan { outline: 2px solid var(--groen); outline-offset: 1px; font-weight: 600; }
+@media (max-width: 700px) {
+  .p3-kaart .p3-uitleg { top: 6px; right: 8px; }
+}
+
+/* ---------- weergave: kaartjes met een voorbeeld rechtsonder (Kaart, Luchtfoto, 3D) ---------- */
+.weergave {
+  position: absolute;
+  z-index: 495;            /* boven de kaart en het 3D-perceel */
+  right: 12px;
+  bottom: 28px;            /* boven de bronvermelding */
+  display: flex;
+  gap: 8px;
+}
+.weergave .tegel {
+  width: 66px;
+  padding: 4px 4px 6px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cki-room);
+  box-shadow: 0 3px 0 #EFC4A5, 0 10px 22px -14px rgba(140, 70, 35, 0.5);
+  cursor: pointer;
+  text-align: center;
+  font: 500 12px/1.1 var(--font-tekst);
+  color: var(--zwart);
+}
+.weergave .tegel svg { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 5px; }
+.weergave .tegel:hover { color: var(--koraal); }
+.weergave .tegel.aan { outline: 2px solid var(--groen); outline-offset: 1px; font-weight: 600; }
+.weergave .tegel[data-ondergrond="3d"] { display: none; }
+.stap-perceel .weergave .tegel[data-ondergrond="3d"] { display: block; }
+/* zoomknoppen linksonder (Stan, 21-12-2026); in stap 1 rechts naast de legenda (breedte via --legenda-b uit js/05-kaart.js) */
+.kaartpagina .leaflet-bottom.leaflet-left .leaflet-control-zoom { margin: 0 0 12px 12px; }
+.tool:not(.stap-perceel) .leaflet-bottom.leaflet-left .leaflet-control-zoom { margin-left: calc(var(--legenda-b, 0px) + 22px); }
+/* in 3D de draaiknoppen links van de kaartjes */
+.perceel3d .p3-onder { right: 234px; bottom: 28px; }
+@media (max-width: 700px) {
+  .weergave { gap: 5px; right: 8px; }
+  .weergave .tegel { width: 54px; font-size: 11px; }
+  .perceel3d .p3-onder { right: 12px; bottom: 112px; flex-direction: column; align-items: stretch; }
+  /* kenmerken op één rij om opzij te schuiven, zodat de maquette zichtbaar blijft */
+  .p3-kenmerken { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .p3-kenmerk { flex: none; }
+  .p3-draai { align-self: flex-end; }
+  .p3-svg { height: calc(100% - 110px - 190px); }
+}
+
+/* ---------- Score/Potentie bovenin de legenda ---------- */
+.legenda-wissel { display: flex; gap: 2px; padding: 3px; margin: 0 0 8px; border-radius: 9px; background: #F1E3D6; }
+.legenda-wissel button {
+  flex: 1; border: 0; background: none; cursor: pointer;
+  padding: 6px 10px; border-radius: 7px;
+  font: 600 13px/1 var(--font-kop); letter-spacing: -0.01em; color: rgba(26, 26, 26, 0.55);
+}
+.legenda-wissel button:hover { color: var(--zwart); }
+.legenda-wissel button.aan { background: var(--wit); color: var(--zwart); box-shadow: 0 1px 0 rgba(150, 75, 40, 0.25); }
+
+/* ---------- animaties in het 3D-perceel (js/10-perceel3d.js) ---------- */
+.p3-svg .p3a-grond, .p3-svg .p3a-pand, .p3-svg .p3a-dak, .p3-svg .p3a-plop { transform-box: fill-box; animation-fill-mode: both; }
+.p3-svg .p3a-grond { transform-origin: 50% 50%; animation: p3a-grond 0.6s cubic-bezier(.2, .9, .3, 1) both; }
+.p3-svg .p3a-pand { transform-origin: 50% 100%; animation: p3a-pand 0.6s cubic-bezier(.3, 1.4, .5, 1) both; }
+.p3-svg .p3a-dak { animation: p3a-dak 0.5s cubic-bezier(.3, 1.3, .5, 1) both; }
+.p3-svg .p3a-plop { transform-origin: 50% 100%; animation: p3a-plop 0.5s cubic-bezier(.3, 1.7, .5, 1) both; }
+@keyframes p3a-grond { from { transform: scale(0.6, 0); opacity: 0; } }
+@keyframes p3a-pand { from { transform: scaleY(0); } }
+@keyframes p3a-dak { from { transform: translateY(-6px); opacity: 0; } }
+@keyframes p3a-plop { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .p3-svg [class^="p3a-"] { animation: none; } }

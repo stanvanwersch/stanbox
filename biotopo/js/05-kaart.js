@@ -9,7 +9,12 @@ window.NPI = (function () {
 
   var kaart = L.map("kaart", { zoomControl: false, preferCanvas: true, minZoom: 6, maxZoom: 20, attributionControl: true })
     .setView([52.2, 5.3], 7);
-  L.control.zoom({ position: "bottomright" }).addTo(kaart);
+  L.control.zoom({ position: "bottomleft" }).addTo(kaart);
+  // de zoomknoppen staan linksonder; in stap 1 schuiven ze rechts naast de legenda
+  var legendaEl = document.getElementById("legenda");
+  if (legendaEl && window.ResizeObserver) new ResizeObserver(function () {
+    document.getElementById("kaart").style.setProperty("--legenda-b", legendaEl.offsetWidth + "px");
+  }).observe(legendaEl);
   // Twee ondergronden: de grijze kaart en de luchtfoto (handig om het perceel te beoordelen)
   var ondergronden = {
     kaart: L.tileLayer("https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/grijs/EPSG:3857/{z}/{x}/{y}.png", {
@@ -187,7 +192,10 @@ window.NPI = (function () {
     var score = NPI.stand.laag === "score";
     var lijst = score ? M.klassen : M.potentieKlassen;
     var vanaf = 0;
-    var html = "<div class=\"legenda-kop\">" + NPI_T(score ? "score" : "potentie") + "</div>";
+    // Score/Potentie zit bovenin de legenda (21-12-2026, Stan koos optie 3 uit ontwerp/score-en-3d.html)
+    var html = "<div class=\"legenda-wissel\" id=\"laagschakel\" role=\"group\">" +
+      "<button type=\"button\" data-laag=\"score\"" + (score ? " class=\"aan\" aria-pressed=\"true\"" : " aria-pressed=\"false\"") + ">" + NPI_T("kaartScore") + "</button>" +
+      "<button type=\"button\" data-laag=\"potentie\"" + (!score ? " class=\"aan\" aria-pressed=\"true\"" : " aria-pressed=\"false\"") + ">" + NPI_T("kaartPotentie") + "</button></div>";
     lijst.forEach(function (k) {
       var tot = Math.min(k.tot, 100);
       html += "<div class=\"legenda-rij\"><span class=\"vlak\" style=\"background:" + k.kleur + "\"></span>" +

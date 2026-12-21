@@ -125,7 +125,7 @@
     var w = M.weging;
 
     var html = "<button type=\"button\" class=\"terug\" data-actie=\"stap\" data-stap=\"1\">" + NPI_T("terugOmgeving") + "</button>";
-    html += "<div class=\"pn-soort\">" + NPI_T("perceel") + "</div><h2>" + esc(s.adres.naam) + "</h2>";
+    html += "<h2>" + esc(s.adres.naam) + "</h2>";
 
     // pand en perceel uit BAG en Kadaster
     var pc = s.perceel;
@@ -137,7 +137,6 @@
         (pc.pandOpp ? "<div><span class=\"zacht\">" + NPI_T("pandOpp") + "</span><b>" + getal(pc.pandOpp) + " m²</b></div>" : "") +
         (pc.perceelOpp && pc.pandOpp ? "<div><span class=\"zacht\">" + NPI_T("onbebouwd") + "</span><b>" + getal(Math.max(0, pc.perceelOpp - pc.pandOpp)) + " m²</b></div>" : "") +
         "</div>";
-      if (pc && pc !== "laden" && pc.perceel && !NPI.stand.in3d) html += "<button type=\"button\" class=\"knop knop-secundair p3-paneelknop\" data-actie=\"3d\">" + NPI_T("p3Knop") + "</button>";
     }
 
     html += "<div class=\"tegels drie\">" +
@@ -155,10 +154,10 @@
 
     html += "<h3>" + NPI_T("maatregelen") + "</h3>";
     if (!p.maatregelen.length) html += "<p class=\"hint\">" + NPI_T("allesGoed") + "</p>";
-    else html += "<ol class=\"maatregelen\">" + p.maatregelen.slice(0, 3).map(function (m) {
+    else html += "<ul class=\"maatregelen\">" + p.maatregelen.slice(0, 3).map(function (m) {
       var erbij = m.winst * w.perceel / (w.omgeving + w.perceel);
       return "<li><span>" + NPI_L(m.vraag.tip) + "</span><b>+" + getal(erbij, 0) + "</b></li>";
-    }).join("") + "</ol>";
+    }).join("") + "</ul>";
 
     html += "<h3>" + NPI_T("vragen") + "</h3><p class=\"zacht klein\">" + NPI_T("vragenUitleg") + "</p>";
     M.perceel.forEach(function (v, n) {

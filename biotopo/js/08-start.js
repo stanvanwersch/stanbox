@@ -246,12 +246,12 @@
   });
 
   // ---------- kaartlaag ----------
-  document.querySelectorAll("#laagschakel button").forEach(function (knop) {
-    knop.addEventListener("click", function () {
-      s.laag = knop.getAttribute("data-laag");
-      document.querySelectorAll("#laagschakel button").forEach(function (k) { k.classList.toggle("aan", k === knop); });
-      NPI.herteken();
-    });
+  // de knoppen Score en Potentie staan in de legenda, die steeds opnieuw wordt getekend
+  document.getElementById("legenda").addEventListener("click", function (e) {
+    var knop = e.target.closest("[data-laag]");
+    if (!knop || s.laag === knop.getAttribute("data-laag")) return;
+    s.laag = knop.getAttribute("data-laag");
+    NPI.herteken();
   });
 
   // ---------- ondergrond ----------

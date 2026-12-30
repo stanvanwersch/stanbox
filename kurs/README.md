@@ -2,8 +2,9 @@
 
 Deens leren vanuit het Nederlands. Je vaart langs tien plaatsen in Denemarken, spreekt getuigen en zoekt een verdwenen scheepsbel.
 
-- 40 lessen met verhalen, ruim 3.500 woorden per thema en 16 hoofdstukken grammatica
+- 45 lessen met verhalen, ruim 3.700 woorden per thema en 16 hoofdstukken grammatica
 - Plekken en gewoonten in het Deens, van Nyhavn tot Bornholm, met tien uitstapjes tot aan Groenland
+- Een eigen onderwerp Duurzaamheid: gebouwen, klimaatadaptatie, klimaatmitigatie en circulariteit
 - Quizzen, slim herhalen en een dagelijkse oefening van tien minuten
 - Alles ingesproken door een computerstem
 

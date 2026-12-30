@@ -601,7 +601,7 @@ function hcZet(v){hush();recStop();S=G=null;HC=v;try{localStorage.setItem('deens
 /* Navigatie en bediening */
 function show(h){h=h||location.hash.slice(1)||'start';recStop();if(HC)return hcShow(h);const m=h.match(/^(les|woorden|grammatica|land)-(\d+)$/),n=m?m[2]-1:-1,sub=m&&{les:LESSONS,woorden:PACK,grammatica:GK,land:LAND}[m[1]][n]?{les:lesson,woorden:packPage,grammatica:chapter,land:landItem}[m[1]]:null;
  const v={duurzaamheid:duurPage,zaak:casePage,land:landPage,quizzen:quizzes,kiosk,woorden:review,herhalen:review,uitspraak:sounds,grammatica:gramPage,verschillen:gramPage,praten:talk}[h],on=sub&&m[1]!='les'?m[1]:h=='herhalen'?'woorden':h=='verschillen'?'grammatica':v?h:'start';
- $('#nav').innerHTML=NAV.map(x=>`<a href="#${x[0]}" ${x[0]==on?'aria-current="page"':''}>${x[1]}${x[0]=='kiosk'?` <small id="beurs">${saldo()} kr.</small>`:''}</a>`).join('');$('#hero').innerHTML='';sub?sub(n):v?v():start()}
+ $('#nav').innerHTML=NAV.map(x=>`<a href="#${x[0]}" ${x[0]==on?'aria-current="page"':''}>${x[1]}${x[0]=='kiosk'?` <small id="beurs">${saldo()} kr.</small>`:''}</a>`).join('')+'<button class="btn alt small" data-hc>Hardcore</button>';$('#hero').innerHTML='';sub?sub(n):v?v():start()}
 addEventListener('hashchange',()=>{hush();recStop();S=G=null;MP=null;show();kom(app);scrollTo(0,0)});
 $('header').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&(S||G)&&a.hash==(location.hash||'#start')){hush();recStop();S=G=null;show()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;

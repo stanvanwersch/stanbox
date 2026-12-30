@@ -11,7 +11,8 @@ var TOOLS = [
   {"id": "wateroverlast", "name": "FCAB Extreme Rainfall", "desc": "FCAB scores for flooding caused by short, extreme rainfall", "url": "https://stanbox.nl/wateroverlast"},
   {"id": "sri", "name": "Smart Readiness Indicator", "desc": "How well a building’s technology supports its users, saves energy and responds to the grid", "url": "https://stanbox.nl/sri"},
   {"id": "energyprofiles", "name": "Energy Profiles", "desc": "Electricity per municipality and neighbourhood, hour by hour", "url": "https://stanbox.nl/energyprofiles"},
-  {"id": "biotopo", "name": "Biotopo", "desc": "Indicative biodiversity score and potential, from municipality to plot", "url": "https://stanbox.nl/biotopo/?taal=en"}
+  {"id": "biotopo", "name": "Biotopo", "desc": "Indicative biodiversity score and potential, from municipality to plot", "url": "https://stanbox.nl/biotopo/?taal=en"},
+  {"id": "kurs", "name": "Kurs", "desc": "Learn Danish from Dutch: sail past ten towns and solve a case", "url": "https://stanbox.nl/kurs/"}
 ];
 
 /* Afbeelding per tool-id (bestanden in assets/img/). */
@@ -27,6 +28,7 @@ var IMAGES = {
   "wateroverlast": "assets/img/wateroverlast.webp",
   "sri": "assets/img/sri.webp",
   "energyprofiles": "assets/img/energyprofiles.webp",
-  "biotopo": "assets/img/biotopo.webp"
+  "biotopo": "assets/img/biotopo.webp",
+  "kurs": "assets/img/kurs.webp"
 };
 var GEBOUW_LOGO = "assets/img/gebouw-logo.webp";

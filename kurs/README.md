@@ -6,6 +6,7 @@ Deens leren vanuit het Nederlands. Je vaart langs tien plaatsen in Denemarken, s
 - Plekken en gewoonten in het Deens, van Nyhavn tot Bornholm, met tien uitstapjes tot aan Groenland
 - Een eigen onderwerp Duurzaamheid: gebouwen, klimaatadaptatie, klimaatmitigatie en circulariteit
 - Kroner verdienen met oefenen en daarmee in de kiosk acht extra oefeningen kopen
+- Beloningen: een papegaaiduiker, sterren, een schatkist en twintig medailles
 - Hardcore: de hele app in het Deens, zonder Nederlands
 - Quizzen, slim herhalen en een dagelijkse oefening van tien minuten
 - Alles ingesproken door een computerstem

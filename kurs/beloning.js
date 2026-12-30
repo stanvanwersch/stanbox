@@ -23,7 +23,7 @@ const MED=[
 ['v1','Verhalenverteller','Fortæller','Maak de vragen bij 10 verhalen','Lav øvelser til 10 historier','praat',2,10],
 ['z1','Speurneus','Detektiv','Vind vijf aanwijzingen in de zaak','Find fem spor i sagen','loep',1,5],
 ['z2','Zaak gesloten','Sagen er lukket','Los de zaak van de scheepsbel op','Løs sagen om skibsklokken','loep',3],
-['l1','Wereldreiziger','Berejst','Doe de quiz van 10 plekken in Het land','Tag quizzen om 10 steder i Danmark','kompas',2,10],
+['l1','Wereldreiziger','Berejst','Doe de quiz van 10 plekken bij Ontdek Denemarken','Tag quizzen om 10 steder i Danmark','kompas',2,10],
 ['g1','Groen licht','Grønt lys','Haal 80% bij de quiz over duurzaamheid','Få 80% i quizzen om bæredygtighed','blad',2],
 ['k1','Eerste aankoop','Første køb','Koop iets in de kiosk','Køb noget i kiosken','munt',1],
 ['h1','Hardcore','Hardcore','Haal 80% in hardcore','Få 80% i hardcore','flits',3],

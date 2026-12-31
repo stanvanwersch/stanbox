@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De Rijk Fysiotherapie</title>
+<meta name="claude:search" content="Oefenapp van De Rijk Fysiotherapie, in het Nederlands. Je tikt op een lichaamsdeel, bekijkt geanimeerde oefeningen met uitleg per stap, stelt een eigen schema samen en oefent mee met een teller. Na elke oefening geef je aan of het te makkelijk, goed, te moeilijk of pijnlijk was en de dosering past zich aan. Blauwe gymzaalstijl met een getekend figuur. Ook wel: fysio-app, oefeningen-app, huiswerkoefeningen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+/* Gymzaal: matblauw veld, witte en gele belijning. Geel = de plek die werkt. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a3d);--ink:light-dark(#10204d,#eef3ff);--soft:light-dark(#4a5783,#b4c2ec);--line:light-dark(#cfd8f3,#2c4183);--pan:light-dark(#fff,#142657);--blue:#2558d6;--deep:#17398f;--yel:#ffd02e;--act:light-dark(#2558d6,#ffd02e);--onact:light-dark(#fff,#10204d);--red:light-dark(#c22f1d,#ff9c8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(25px,4vw,32px)}h3{font-size:19px}p{margin:0;max-width:62ch}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 2px #10204d}
+.w{max-width:1140px;margin:auto;padding-inline:max(16px,4vw)}
+.btn{background:var(--act);color:var(--onact);font-weight:700;border-radius:10px;padding:10px 20px}
+.btn.alt{background:none;color:var(--act);box-shadow:inset 0 0 0 2px var(--act)}
+.sm{font-size:14px;color:var(--soft)}
+.stage{background:var(--blue);display:block;width:100%;aspect-ratio:4/3;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+svg path,svg line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sk{stroke:#f0b48c}.sf{stroke:#cf8d68}.sh{stroke:#fff}.shf{stroke:#c9d6fa}.br{stroke:#10204d}.brf{stroke:#0b1738}.shoe{stroke:#ff6a4d}.shoef{stroke:#c94a33}.hl{stroke:#ffd02e}.band{stroke:#ff6a4d;stroke-width:3.5}
+.prop{fill:#8fb0ff}.propd{fill:#6d92ee}.floor{fill:#17398f}
+header{background:var(--blue);color:#fff}
+header .w{display:flex;align-items:center;gap:10px;padding-block:12px}
+header a{color:#fff;text-decoration:none;font:700 20px/1.1 Gabarito,sans-serif;display:flex;gap:10px;align-items:center;min-height:44px;margin-right:auto}
+nav{position:fixed;inset:auto 0 0;z-index:5;display:flex;background:var(--pan);border-top:1px solid var(--line)}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 11px;font-weight:600;font-size:14px;color:var(--soft);text-decoration:none}
+nav a[aria-current]{color:var(--act);box-shadow:inset 0 3px var(--act)}
+nav svg{width:24px;height:24px;stroke:currentColor;stroke-width:2.2}
+#hero{background:var(--blue);color:#fff}
+#hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:24px}
+#hero p{margin:14px 0 22px;font-size:17px}
+#q{width:100%;max-width:430px;min-height:50px;border:0;border-radius:10px;padding:10px 16px;background:#fff;color:#10204d}#q::placeholder{color:#5b678f}
+#map{position:relative;aspect-ratio:240/216;max-height:560px;width:100%;max-width:600px;margin:auto}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+#map button{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#10204d;font-weight:700;border-radius:10px;padding:6px 13px}
+#map button[aria-pressed=true]{background:var(--yel)}
+@media(max-width:640px){#hero .w{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:6px}#hero p{margin:8px 0 14px}}
+</style>
+<header><div class="w"><a href="#start"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ffd02e"/><path d="M9 26 15 17 12 9M15 17l10 3" stroke="#10204d" stroke-width="4.5"/><circle cx="21" cy="9" r="3.6" fill="#10204d"/></svg>De Rijk Fysiotherapie</a></div></header>
+<main id="home">
+<section id="hero"><div class="w"><div><h1>Waar wil je aan werken?</h1><p>Tik op een lichaamsdeel en bekijk hoe je de oefening doet.</p>
+<input id="q" type="search" placeholder="Zoek, bijvoorbeeld squat of rug" aria-label="Zoek een oefening"></div>
+<div id="map"></div></div></section>
+<style>
+#lst{padding-block:28px 40px}.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:18px}.top h2{margin-right:auto}
+.lv{display:flex;gap:6px;flex-wrap:wrap}.lv button{padding:6px 14px;border-radius:10px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--line)}.lv button[aria-pressed=true]{background:var(--act);color:var(--onact);box-shadow:none}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 20px}
+#cards article{position:relative}#cards .stage{border-radius:14px}
+#cards a{color:inherit;text-decoration:none}#cards a::after{content:"";position:absolute;inset:0}
+#cards h3{margin:11px 52px 2px 0}
+#cards button{position:absolute;right:0;bottom:0;z-index:1;width:44px;border-radius:10px;box-shadow:inset 0 0 0 2px var(--act);color:var(--act)}
+#cards button[aria-pressed=true]{background:var(--act);color:var(--onact)}
+.ic{width:22px;height:22px;stroke:currentColor;stroke-width:2.6;display:block;margin:auto}
+#warn{background:var(--deep);color:#fff;padding-block:30px}#warn .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 40px}#warn p{margin-top:8px}
+@media(max-width:560px){#cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="lst" class="w"><div class="top"><h2 id="lt">Alle oefeningen</h2><div class="lv" id="lv"></div></div><div id="cards"></div><p id="none" hidden>Geen oefening gevonden. Probeer een ander woord of <button class="btn alt" id="clr">Toon alles</button></p></section>
+<section id="warn"><div class="w"><div><h3>Zo oefen je veilig</h3><p>Lichte spierpijn of rek mag. Stop als de pijn scherp is, uitstraalt of na het oefenen blijft toenemen. Twijfel je of een oefening bij jou past? Overleg eerst met je fysiotherapeut.</p></div><div><h3>Wacht niet, bel je huisarts</h3><p>Bij plots krachtverlies in een arm of been, een doof gevoel rond je kruis, problemen met plassen, of pijn na een val. Bel 112 bij pijn op de borst of als het levensbedreigend is.</p></div></div></section>
+</main>
+<style>
+#det{padding-block:18px 48px}.back{padding:0;font-weight:700;color:var(--act);display:inline-flex;align-items:center;gap:6px;text-decoration:none;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.vid{position:relative;border-radius:16px;overflow:hidden;background:var(--blue)}
+.cue{position:absolute;left:14px;top:14px;right:14px;color:#fff;font:700 20px/1.15 Gabarito,sans-serif}
+.ctl{display:flex;gap:8px;align-items:center;background:var(--deep);color:#fff;padding:6px 10px}.ctl button{padding:6px 12px;font-weight:600;border-radius:8px}.ctl button[aria-pressed=true]{background:var(--yel);color:#10204d}
+.ctl input{flex:1;accent-color:#ffd02e;height:44px;width:40px}
+.dose{display:flex;gap:26px;margin:18px 0;flex-wrap:wrap}.dose b{display:block;font:700 30px/1.1 Gabarito,sans-serif}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+#det .nt{margin:0 0 16px}.nt{font-weight:600}.facts{margin:22px 0 0;display:grid;gap:14px}.facts dt{font-weight:700}.facts dd{margin:0}
+#steps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}#steps .stage{border-radius:12px;margin-bottom:10px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr);gap:18px}#steps li{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center}#steps .stage{margin:0}#steps{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+<main id="det" class="w" hidden></main>
+<style>
+#sch{padding-block:26px 48px}#sch h1{margin-bottom:6px}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:20px 0 26px;max-width:560px}#week div{text-align:center;font-size:14px}#week i{display:grid;place-items:center;height:46px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line);font:700 18px Gabarito,sans-serif;margin-bottom:4px}#week .d i{background:var(--yel);color:#10204d;box-shadow:none}#week .t{font-weight:700}
+.it{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.it .stage{border-radius:10px}.it h3 a{color:inherit;text-decoration:none}
+.st{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:6px}.st span{display:inline-flex;align-items:center;gap:2px}.st button{width:44px;font-weight:700;font-size:20px;color:var(--act)}.st b{min-width:84px;text-align:center;font-weight:600}
+.mv{display:flex}.mv button{width:44px;color:var(--soft)}
+.pre{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0 30px}.pre button{text-align:left;background:var(--blue);color:#fff;border-radius:14px;padding:18px}.pre b{display:block;font:700 21px/1.1 Gabarito,sans-serif;margin-bottom:6px}
+#imp{width:100%;max-width:560px;display:block;margin:8px 0 10px;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--pan);min-height:76px}
+#msg{min-height:24px;font-weight:600;margin-top:8px}
+@media(max-width:600px){.it{grid-template-columns:92px minmax(0,1fr)}.it .st{grid-area:2/1/3/3!important;flex-direction:column;gap:0;margin:0}.it .mv{grid-area:2/2/3/3;justify-self:end;z-index:1}}
+#run{position:fixed;inset:0;z-index:9;background:var(--blue);color:#fff;display:flex;flex-direction:column;overflow:auto}
+#run .in{max-width:760px;width:100%;margin:auto;padding:14px 16px 22px;text-align:center}
+#run .hd{display:flex;align-items:center;gap:10px;text-align:left}#run .hd h2{margin-right:auto}
+#run .big{font:700 clamp(80px,22vw,130px)/1 Gabarito,sans-serif;color:var(--yel);font-variant-numeric:tabular-nums}
+#run .stage{max-height:48vh}#run .cu{font:700 22px/1.2 Gabarito,sans-serif;min-height:54px;margin:10px auto}
+#run .bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}#run button{border-radius:10px;padding:10px 20px;font-weight:700;box-shadow:inset 0 0 0 2px #fff}#run button.y{background:var(--yel);color:#10204d;box-shadow:none}
+.fb{display:grid;grid-template-columns:1fr 1fr;gap:12px}#run .fb button{padding:18px 12px;min-height:112px;font-weight:400;font-size:15px;background:#17398f;box-shadow:none}#run .fb b{display:block;font:700 22px/1.1 Gabarito,sans-serif;margin-bottom:6px}#run .fb [data-f=goed]{background:#ffd02e;color:#10204d}#run .fb [data-f=pijn]{background:#fff;color:#a3230f}
+.sum{text-align:left;margin-top:30px}.sum div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:10px 0;border-top:1px solid #7d9df0}.sum h3{margin-bottom:10px}
+#run input{width:100%;max-width:420px;accent-color:#ffd02e;height:44px}
+</style>
+<main id="sch" class="w" hidden></main>
+<div id="run" role="dialog" aria-modal="true" aria-label="Meedoen" hidden></div>
+<nav aria-label="Hoofdmenu"><a href="#start" id="n1"><svg viewBox="0 0 24 24"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/></svg>Oefeningen</a><a href="#schema" id="n2"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M15 10h1M15 16h1"/></svg><span id="n2t">Mijn schema</span></a></nav>
+<script>{
+const $=i=>document.getElementById(i),R=Math.PI/180;
+/* ---------- figuur: houding -> tekening ----------
+ H heup, t romphoek, hd hoofdhoek, hs hoofd naar voren, c kromming rug, fx blikrichting
+ A/B handen, F/G enkels (A,F dichtbij): [x,y] = vast punt, ['j',hoek1,hoek2,schaal] = gewrichtshoeken */
+const L1=46,L2=46,U1=29,U2=27;
+const pt=(p,a,l)=>[p[0]+Math.cos(a*R)*l,p[1]+Math.sin(a*R)*l];
+const limb=(p,v,a,b,s)=>{if(v[0]==='j'){const m=pt(p,v[1],a);return[m,pt(m,v[2],b*(v[3]??1))]}
+ let dx=v[0]-p[0],dy=v[1]-p[1],r=Math.hypot(dx,dy)||1,d=Math.min(a+b-.01,Math.max(Math.abs(a-b)+.1,r));dx/=r;dy/=r;
+ const k=(a*a-b*b+d*d)/(2*d),h=Math.sqrt(Math.max(0,a*a-k*k))*s;return[[p[0]+dx*k+dy*h,p[1]+dy*k-dx*h],[p[0]+dx*d,p[1]+dy*d]]};
+const f1=n=>n.toFixed(1),ln=(...p)=>'M'+p.map(q=>f1(q[0])+' '+f1(q[1])).join('L'),mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+const draw=(e,p)=>{const fr=e.front,sn=Math.sin(p.t*R),cs=Math.cos(p.t*R),S=[p.H[0]+56*sn,p.H[1]-56*cs],o=[],hl=e.hl||[];
+ const add=(c,w,d,k)=>{o.push([c,w,d]);if(k&&hl.includes(k))o.push(['hl',w*.55,d])};
+ const sd=(q,x)=>fr?[q[0]+x*cs,q[1]+x*sn+(Math.abs(x)>10?3:0)]:q;
+ const SA=sd(S,16),SB=sd(S,-16),HA=sd(p.H,8),HB=sd(p.H,-8);
+ const a=limb(SA,p.A,U1,U2,e.ea??-1),b=limb(SB,p.B,U1,U2,e.eb??e.ea??-1),f=limb(HA,p.F,L1,L2,1),g=limb(HB,p.G,L1,L2,1),fl=fr?9:16;
+ const arm=(s,q,x,k)=>{add('s'+x,11,ln(s,q[0]),'u'+k);add('s'+x,9.5,ln(q[0],q[1]),'v'+k);add(x==='k'?'sh':'shf',14,ln(s,mix(s,q[0],.5)))};
+ const leg=(h,q,an,x,k)=>{const n=x==='k'?'':'f';add('s'+x,17,ln(h,q[0]),0);add(n?'brf':'br',20,ln(h,mix(h,q[0],.6)));if(hl.includes('t'+k))o.push(['hl',9,ln(mix(h,q[0],.18),mix(h,q[0],.88))]);add('s'+x,13,ln(q[0],q[1]),'s'+k);add('shoe'+n,9,ln(q[1],pt(q[1],an,fl)))};
+ const m=mix(p.H,S,.5),C=[m[0],m[1]-(p.c||0)*2];
+ const hc=[S[0]+22*Math.sin(p.hd*R)+(p.hs||0),S[1]-22*Math.cos(p.hd*R)];
+ arm(SB,b,fr?'k':'f','B');leg(HB,g,p.ga,fr?'k':'f','G');
+ leg(HA,f,p.fa,'k','F');
+ add('sk',10,ln(S,hc),'n');if(fr)add('sh',16,ln(SA,SB));
+ const q=x=>f1(x[0])+' '+f1(x[1]),bd=`M${q(mix(p.H,S,.1))}Q${q(C)} ${q(mix(p.H,S,.93))}`;
+ add('sh',fr?33:27,bd);if(fr)add('br',18,ln([p.H[0]-8*cs,p.H[1]+2-8*sn],[p.H[0]+8*cs,p.H[1]+2+8*sn]));else add('br',25,ln(p.H,mix(p.H,S,.06)));
+ if(hl.includes('T')){const bx=fr?0:-7,z=[bx*cs,bx*sn];o.push(['hl',7,`M${q(mix(p.H,S,.15).map((v,i)=>v+z[i]))}Q${q(C.map((v,i)=>v+z[i]))} ${q(mix(p.H,S,.85).map((v,i)=>v+z[i]))}`])}
+ if(hl.includes('gl')){const z=fr?[14*cs,14*sn-2]:[-6*cs,-6*sn];o.push(['hl',11,ln([p.H[0]+z[0],p.H[1]+z[1]-1],[p.H[0]+z[0],p.H[1]+z[1]+1])])}
+ if(hl.includes('n'))o.push(['hl',6,ln(mix(S,hc,.12),mix(S,hc,.42))]);
+ o.push(['HEAD',0,`translate(${q(hc)}) rotate(${f1(p.hd)})`,p.fx||0]);
+ if(e.band){const P={A:a[1],B:b[1]};o.push(['band',3.5,ln(...e.band.map(k=>P[k]||k))])}
+ arm(SA,a,'k','A');
+ if(hl.includes('dA'))o.push(['hl',9,ln(SA,mix(SA,a[0],.3))]);if(hl.includes('dB'))o.push(['hl',9,ln(SB,mix(SB,b[0],.3))]);
+ return o};
+const head=(fr,x)=>fr?`<circle r="13.5" fill="#f0b48c"/><path d="M-13.5 -1A13.5 13.5 0 0 1 13.5 -1Q${x*9} -9 -13.5 -1Z" style="fill:#5a2f1c"/><circle cx="${x*6-4.5}" cy="1" r="1.6" fill="#10204d"/><circle cx="${x*6+4.5}" cy="1" r="1.6" fill="#10204d"/><path d="M${x*7-3} 6.5q3 2.4 6 0" stroke="#10204d" stroke-width="1.6"/>`
+ :`<circle cx="13" cy="2" r="3" fill="#f0b48c"/><circle r="13.2" fill="#f0b48c"/><path d="M11 -7.5A13.4 13.4 0 1 0 -9 10Q-4 3 -3 -3Q4 -3 11 -7.5Z" style="fill:#5a2f1c"/><circle cx="7.5" cy="-.5" r="1.6" fill="#10204d"/>`;
+const PR={chair:'<rect class="propd" x="94" y="163" width="6" height="47"/><rect class="propd" x="134" y="163" width="6" height="47"/><rect class="prop" x="92" y="163" width="50" height="7" rx="3"/><rect class="prop" x="90" y="92" width="7" height="76" rx="3"/>',
+ hold:'<rect class="prop" x="188" y="88" width="7" height="122" rx="3"/><rect class="prop" x="190" y="155" width="50" height="7" rx="3"/><rect class="propd" x="232" y="160" width="6" height="50"/>',
+ table:'<rect class="prop" x="200" y="117" width="90" height="8" rx="3"/><rect class="propd" x="212" y="125" width="7" height="85"/><rect class="propd" x="272" y="125" width="7" height="85"/>',
+ step:'<rect class="prop" x="168" y="184" width="70" height="26" rx="3"/>',
+ mat:'<rect x="20" y="208" width="280" height="8" rx="4" fill="#ff6a4d"/>',
+ wall:x=>`<rect class="prop" x="${x}" y="-100" width="400" height="310"/>`,hook:'<rect class="prop" x="284" y="-100" width="300" height="310"/><circle cx="286" cy="76" r="5" fill="#10204d"/>'};
+const NS='http://www.w3.org/2000/svg';
+const LOW='34 74 212 159',STD='20 0 306 230',NK='85 -8 150 112';
+class Fig{constructor(svg,e,flip){this.s=svg;this.e=e;svg.setAttribute('viewBox',e.vb||STD);svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+ svg.innerHTML=(e.bare?'':`<rect class="floor" x="-300" y="198" width="900" height="200"/><path d="M-300 224H700" stroke="#fff" stroke-width="2.5" opacity=".85"/><path d="M40 260Q160 196 330 260" stroke="#ffd02e" stroke-width="2.5" opacity=".9"/>`)+`<g ${flip?'transform="translate(320 0) scale(-1 1)"':''}>${e.pr||''}<g></g></g>`;this.g=svg.lastElementChild.lastElementChild;this.n=null}
+ set(p){const o=draw(this.e,p);if(!this.n){this.n=o.map(q=>{const x=document.createElementNS(NS,q[0]==='HEAD'?'g':'path');if(q[0]!=='HEAD'){x.setAttribute('class',q[0]);x.setAttribute('stroke-width',q[1])}this.g.append(x);return x})}
+ o.forEach((q,i)=>{const x=this.n[i];if(q[0]==='HEAD'){x.setAttribute('transform',q[2]);if(x._f!==q[3]){x._f=q[3];x.innerHTML=head(this.e.front,q[3])}}else x.setAttribute('d',q[2])})}}
+const lerp=(a,b,k)=>typeof a==='number'?a+(b-a)*k:Array.isArray(a)?a.map((v,i)=>lerp(v,b[i],k)):a;
+const pose=(e,i)=>({...e.b,...(i?e.k[i-1][1]:{})}),dur=e=>e.k.reduce((s,k)=>s+k[0],0);
+const small=(e,p,m)=>{if(m===1)return p;const o={};for(const k in p)o[k]=lerp(e.b[k]??0,p[k],m);return o};
+const at=(e,t,m=1)=>{t%=dur(e);let i=0;while(t>e.k[i][0]){t-=e.k[i][0];i++}const x=t/e.k[i][0],z=x*x*(3-2*x),a=pose(e,i),b=pose(e,i+1),p={};for(const k in b)p[k]=lerp(a[k]??0,b[k],z);return{p:small(e,p,m),c:e.k[i][2]}};
+/* ---------- basishoudingen ---------- */
+const HIP=['j',125,45],DN=['j',92,86],CH=['j',70,-60];
+const ST={H:[150,111],t:0,hd:0,A:DN,B:DN,F:[150,202],G:[150,202],fa:12,ga:12};
+const FR={H:[160,111],t:0,hd:0,fx:0,A:['j',78,84],B:['j',102,96],F:['j',90,90],G:['j',90,90],fa:60,ga:120};
+const SIT={H:[115,152],t:0,hd:0,A:['j',80,20],B:['j',80,20],F:['j',4,90],G:['j',4,90],fa:12,ga:12};
+const SUP={H:[160,197],t:-90,hd:-90,A:[158,205],B:[158,205],F:[205,202],G:[205,202],fa:12,ga:12};
+const Q4={H:[125,158],t:81,hd:88,c:0,A:['j',84,96],B:['j',84,96],F:['j',90,180],G:['j',90,180],fa:172,ga:172};
+/* ---------- oefeningen: k = [seconden, houding, aanwijzing], s = [beeldnummer, uitleg] ---------- */
+const E=[
+{id:'kin',n:'Kin intrekken',g:'Nek',l:1,m:'Geen materiaal',d:[2,10],vb:NK,hl:['n'],b:{...ST,hs:7},k:[[1.6,{hs:-4},'Schuif je kin recht naar achteren'],[3,{hs:-4},'Houd vast, kijk vooruit'],[1.6,{},'Laat rustig los']],
+ s:[[0,'Zit of sta rechtop en kijk recht vooruit.'],[1,'Schuif je hoofd naar achteren, alsof je een onderkin maakt. Je blik blijft op dezelfde hoogte.'],[3,'Houd 3 seconden vast en laat los.']],v:'Lichte rek onder je achterhoofd.',x:'Je hoofd achterover kantelen. De beweging gaat recht naar achteren.'},
+{id:'neklat',n:'Nek zijwaarts rekken',g:'Nek',l:1,m:'Geen materiaal',d:[1,3],side:1,front:1,vb:NK,hl:['n'],b:FR,k:[[2.5,{hd:-32},'Breng je oor naar je schouder'],[6,{hd:-32},'Adem rustig door'],[2.5,{},'Kom langzaam terug']],
+ s:[[0,'Sta of zit rechtop en laat je schouders zakken.'],[1,'Breng je oor naar je schouder. De andere schouder blijft laag.'],[3,'Adem een paar keer door en kom rustig terug.']],v:'Rek aan de zijkant van je nek.',x:'Je schouder optrekken naar je oor.'},
+{id:'nekdraai',n:'Nek draaien',g:'Nek',l:1,m:'Geen materiaal',d:[2,8],front:1,vb:NK,hl:['n'],b:FR,k:[[2,{fx:1},'Kijk over je ene schouder'],[1,{fx:1},'Even vasthouden'],[2,{},'Terug naar het midden'],[2,{fx:-1},'Kijk over je andere schouder'],[1,{fx:-1},'Even vasthouden'],[2,{},'Terug naar het midden']],
+ s:[[0,'Kijk recht vooruit met ontspannen schouders.'],[1,'Draai je hoofd rustig opzij tot je lichte spanning voelt.'],[4,'Draai via het midden naar de andere kant.']],v:'Soepele beweging, met lichte rek aan het eind.',x:'Te snel draaien of je romp mee laten draaien.'},
+{id:'pendel',n:'Slingeren met de arm',g:'Schouder',l:1,m:'Tafel',d:[2,15],side:1,hl:['dA','uA'],pr:PR.table,ea:-1,b:{...ST,H:[122,119],t:68,hd:78,A:['j',90,90],B:[212,113],F:[128,202],G:[106,202]},k:[[.9,{A:['j',64,60]},'Laat je arm naar voren slingeren'],[1.6,{A:['j',116,120]},'En weer naar achteren'],[.9,{},'Je arm hangt los']],
+ s:[[0,'Steun met één hand op een tafel en buig voorover. Laat je andere arm los hangen.'],[1,'Laat je arm zachtjes naar voren slingeren.'],[2,'Laat hem terugzwaaien. Je romp zet de beweging in, je schouder doet niets.']],v:'Ruimte en ontspanning in je schouder.',x:'De arm actief optillen in plaats van laten slingeren.'},
+{id:'muurglij',n:'Hand omhoog langs de muur',g:'Schouder',l:1,m:'Muur',d:[2,10],side:1,hl:['dA','uA'],pr:PR.wall(204),b:{...ST,H:[155,111],A:[197,76],B:DN,F:[155,202],G:[155,202]},k:[[2.5,{A:[197,22],hd:-8},'Schuif je hand omhoog'],[2,{A:[197,22],hd:-8},'Houd even vast'],[2.5,{},'Schuif rustig omlaag']],
+ s:[[0,'Ga voor een muur staan met je hand ertegen, op borsthoogte.'],[1,'Schuif je hand omhoog zover dat prettig gaat.'],[3,'Schuif langzaam terug naar de start.']],v:'Lichte rek rond je schouder.',x:'Je rug hol trekken om hoger te komen.'},
+{id:'roei',n:'Roeien met elastiek',g:'Schouder',l:2,m:'Elastiek',d:[3,12],hl:['T','dA'],pr:PR.hook,band:['A',[286,76]],b:{...ST,H:[140,113],A:['j',18,14],B:['j',18,14],F:[150,202],G:[132,202]},k:[[1.6,{A:['j',128,-4],B:['j',128,-4]},'Trek je ellebogen naar achteren'],[1,{A:['j',128,-4],B:['j',128,-4]},'Knijp je schouderbladen samen'],[2.2,{},'Laat langzaam vieren']],
+ s:[[0,'Maak het elastiek stevig vast op borsthoogte. Sta rechtop met gestrekte armen.'],[1,'Trek je ellebogen langs je lichaam naar achteren.'],[3,'Laat het elastiek langzaam terugkomen.']],v:'Spanning tussen je schouderbladen.',x:'Je schouders optrekken of achterover leunen.'},
+{id:'exo',n:'Onderarmen naar buiten',g:'Schouder',l:2,m:'Elastiek',d:[3,12],front:1,vb:'70 8 180 135',hl:['dA','dB'],band:['A','B'],b:{...FR,A:['j',88,8,-.25],B:['j',92,172,-.25]},k:[[1.7,{A:['j',88,8,.95],B:['j',92,172,.95]},'Draai je onderarmen naar buiten'],[1,{A:['j',88,8,.95],B:['j',92,172,.95]},'Houd je ellebogen in je zij'],[2.2,{},'Rustig terug']],
+ s:[[0,'Buig je ellebogen tot 90 graden en houd ze tegen je zij. Pak het elastiek met beide handen.'],[1,'Draai je onderarmen naar buiten.'],[3,'Laat het elastiek langzaam terugkomen.']],v:'Spanning aan de achterkant van je schouders.',x:'Je ellebogen loslaten van je zij.'},
+{id:'kat',n:'Bolle en holle rug',g:'Rug',l:1,m:'Mat',d:[2,10],vb:LOW,hl:['T'],pr:PR.mat,b:Q4,k:[[2,{c:13,hd:138},'Maak je rug bol'],[1,{c:13,hd:138},'Kin naar je borst'],[2.6,{c:-8,hd:58},'Laat je rug hol zakken'],[1,{c:-8,hd:58},'Kijk iets omhoog'],[1.6,{},'Terug naar het midden']],
+ s:[[0,'Kom op handen en knieën. Handen onder je schouders, knieën onder je heupen.'],[1,'Adem uit, maak je rug bol en laat je hoofd zakken.'],[3,'Adem in, laat je buik zakken en kijk iets omhoog.']],v:'Beweging langs je hele rug.',x:'Alleen je hoofd bewegen en je onderrug stilhouden.'},
+{id:'birddog',n:'Arm en been strekken',g:'Rug',l:2,m:'Mat',d:[3,8],side:1,vb:'10 66 262 197',hl:['T'],pr:PR.mat,b:Q4,k:[[2,{A:['j',-8,-6],G:['j',177,177],ga:120},'Strek arm en been uit'],[3,{A:['j',-8,-6],G:['j',177,177],ga:120},'Houd je rug recht'],[2,{},'Rustig terug']],
+ s:[[0,'Kom op handen en knieën met een rechte rug. Span je buik licht aan.'],[1,'Strek één arm naar voren en het been aan de andere kant naar achteren.'],[2,'Houd 3 seconden vast zonder te wiebelen en kom terug.']],v:'Spanning in je buik, onderrug en bil.',x:'Je been te hoog tillen, waardoor je rug hol trekt.'},
+{id:'kniebuik',n:'Knie naar de borst',g:'Rug',l:1,m:'Mat',d:[1,4],side:1,vb:LOW,hl:['T','gl'],pr:PR.mat,ea:1,b:{...SUP,F:['j',-54,67]},k:[[2.2,{F:['j',-128,22],fa:-10,A:[137,166],B:[137,166]},'Trek je knie naar je borst'],[5,{F:['j',-128,22],fa:-10,A:[137,166],B:[137,166]},'Adem rustig door'],[2.2,{},'Zet je voet terug']],
+ s:[[0,'Ga op je rug liggen met gebogen knieën.'],[1,'Trek één knie met je handen rustig naar je borst.'],[3,'Houd 5 tellen vast en zet je voet weer neer.']],v:'Rek in je onderrug en bil.',x:'Je hoofd en schouders optillen.'},
+{id:'cobra',n:'Opdrukken met holle rug',g:'Rug',l:1,m:'Mat',d:[2,8],vb:'30 74 212 159',hl:['T'],pr:PR.mat,b:{...ST,H:[142,198],t:88,hd:86,c:0,A:[196,205],B:[196,205],F:['j',179,179],G:['j',179,179],fa:172,ga:172},k:[[2.2,{t:44,hd:18,c:-5},'Duw je borst omhoog'],[2,{t:44,hd:18,c:-5},'Je heupen blijven liggen'],[2.2,{},'Zak langzaam terug']],
+ s:[[0,'Ga op je buik liggen met je handen onder je schouders.'],[1,'Duw je bovenlichaam omhoog. Je heupen blijven op de mat en je billen zijn ontspannen.'],[3,'Houd 2 seconden vast en zak terug.']],v:'Druk of lichte rek laag in je rug.',x:'Je heupen optillen of doorgaan als de pijn naar je been trekt.'},
+{id:'plank',n:'Plank op onderarmen',g:'Rug',l:3,m:'Mat',d:[3,2],nr:1,vb:'30 74 212 159',hl:['T'],pr:PR.mat,b:{...ST,H:[142,191],t:71,hd:80,A:['j',90,4],B:['j',90,4],F:[49.5,196],G:[49.5,196],fa:75,ga:75},k:[[1.4,{H:[139,178],t:85},'Til je heupen op'],[10,{H:[139,177],t:86},'Houd vast en adem door'],[1.6,{},'Zak rustig terug']],
+ s:[[0,'Steun op je onderarmen met je ellebogen onder je schouders.'],[1,'Til je heupen op tot je lichaam één rechte lijn is.'],[2,'Houd 10 seconden vast en blijf ademen.']],v:'Spanning in je buik en rondom je romp.',x:'Je heupen laten doorhangen.'},
+{id:'brug',n:'Bruggetje',g:'Heup',l:1,m:'Mat',d:[3,12],vb:LOW,hl:['gl','tF'],pr:PR.mat,b:SUP,k:[[1.8,{H:[151.5,167],t:-122},'Duw je heupen omhoog'],[2,{H:[151.5,167],t:-122},'Knijp je billen samen'],[2.2,{},'Zak langzaam terug']],
+ s:[[0,'Ga op je rug liggen met gebogen knieën en je voeten plat.'],[1,'Duw je heupen omhoog tot je schouders, heupen en knieën op één lijn liggen.'],[3,'Houd 2 seconden vast en zak rustig terug.']],v:'Spanning in je billen en achterkant bovenbenen.',x:'Te hoog komen, waardoor je onderrug hol trekt.'},
+{id:'abductie',n:'Been zijwaarts heffen',g:'Heup',l:1,m:'Geen materiaal',d:[3,10],side:1,front:1,hl:['gl'],b:{...FR,A:['j',42,138],B:['j',138,42]},k:[[1.6,{F:['j',60,60],fa:35},'Til je been opzij'],[1,{F:['j',60,60],fa:35},'Blijf rechtop staan'],[2,{},'Laat rustig zakken']],
+ s:[[0,'Sta rechtop met je handen in je zij. Houd zo nodig een stoel vast.'],[1,'Til één been gestrekt opzij. Je tenen wijzen naar voren.'],[3,'Laat je been langzaam zakken.']],v:'Spanning aan de buitenkant van je heup.',x:'Met je romp naar de andere kant leunen.'},
+{id:'heupbuig',n:'Heupbuiger rekken',g:'Heup',l:1,m:'Mat',d:[1,3],side:1,vb:'30 22 280 210',hl:['tF'],pr:PR.mat,b:{...ST,H:[143,161],A:HIP,B:HIP,F:['j',113.2,177],G:[205,202],fa:172},k:[[2.2,{H:[156,170],F:['j',133.2,177]},'Schuif je heup naar voren'],[7,{H:[156,170],F:['j',133.2,177]},'Houd je romp rechtop'],[2.2,{},'Kom rustig terug']],
+ s:[[0,'Kniel op één knie en zet je andere voet voor je neer.'],[1,'Schuif je heupen naar voren met een rechte romp en aangespannen bil.'],[3,'Houd 7 tellen vast en kom terug.']],v:'Rek aan de voorkant van je heup, bij het been dat achter staat.',x:'Voorover buigen of je onderrug hol maken.'},
+{id:'squat',n:'Squat',g:'Knie',l:2,m:'Geen materiaal',d:[3,10],hl:['tF','gl'],b:{...ST,A:['j',6,2],B:['j',6,2]},k:[[2.2,{H:[116,156],t:38,hd:14,A:['j',-2,-8],B:['j',-2,-8]},'Zak alsof je gaat zitten'],[.8,{H:[116,156],t:38,hd:14,A:['j',-2,-8],B:['j',-2,-8]},'Gewicht op je hele voet'],[1.6,{},'Duw jezelf omhoog']],
+ s:[[0,'Sta op heupbreedte met je armen naar voren.'],[1,'Duw je billen naar achteren en buig je knieën. Je hielen blijven staan.'],[3,'Duw via je hele voet weer omhoog.']],v:'Spanning in je bovenbenen en billen.',x:'Je knieën naar binnen laten vallen.'},
+{id:'zitsta',n:'Opstaan uit een stoel',g:'Knie',l:1,m:'Stoel',d:[3,8],nr:1,hl:['tF'],pr:PR.chair,b:{...ST,H:[115,152],A:CH,B:CH,F:[152,202],G:[152,202]},k:[[1.2,{t:36,hd:22},'Buig naar voren'],[1.6,{H:[150,111]},'Sta op zonder je handen'],[.8,{H:[150,111]},'Kom helemaal rechtop'],[1.8,{H:[132,132],t:36,hd:20},'Zak langzaam terug'],[1,{},'Ga rustig zitten']],
+ s:[[0,'Ga voor op een stevige stoel zitten met je armen gekruist voor je borst.'],[1,'Buig je romp naar voren, je neus boven je tenen.'],[2,'Sta op en strek je heupen en knieën. Ga daarna langzaam weer zitten.']],v:'Spanning in je bovenbenen.',x:'Jezelf op de stoel laten ploffen.'},
+{id:'lunge',n:'Uitvalspas',g:'Knie',l:3,m:'Geen materiaal',d:[3,8],side:1,vb:'10 34 280 210',hl:['tF','gl'],b:{...ST,H:[152,128],A:HIP,B:HIP,F:[200,202],G:[105,194],ga:62},k:[[2.2,{H:[150,160]},'Zak recht naar beneden'],[.7,{H:[150,160]},'Achterste knie net boven de vloer'],[1.6,{},'Duw omhoog met je voorste been']],
+ s:[[0,'Zet een grote stap naar voren. Je achterste hiel komt los.'],[1,'Zak recht naar beneden tot je achterste knie bijna de vloer raakt.'],[3,'Duw jezelf omhoog met je voorste been.']],v:'Spanning in het bovenbeen en de bil van je voorste been.',x:'Je voorste hiel van de vloer laten komen.'},
+{id:'stepup',n:'Opstapje',g:'Knie',l:2,m:'Traptrede',d:[3,10],side:1,nr:1,vb:'-22 -58 384 290',hl:['tF'],pr:PR.step,b:{...ST,H:[148,113],F:[187,176],G:[140,202]},k:[[1.1,{H:[172,101],t:12,hd:6,G:[150,186],ga:40},'Zet kracht met je voorste been'],[.7,{H:[182,90],t:4,G:[158,163],ga:30},'Kom omhoog'],[.7,{H:[186,85],G:[184,176]},'Sta stil boven op de trede'],[.8,{H:[186,85],G:[184,176]},'Even stilstaan'],[1,{H:[176,98],t:10,hd:5,G:[152,168],ga:25},'Stap rustig terug'],[1.1,{},'Zet je voet zacht neer']],
+ s:[[0,'Zet één voet helemaal op een traptrede.'],[1,'Duw jezelf omhoog met je voorste been, niet met je achterste voet.'],[3,'Sta even stil en stap daarna langzaam terug.']],v:'Spanning in het bovenbeen dat op de trede staat.',x:'Afzetten met je achterste voet.'},
+{id:'beenhef',n:'Gestrekt been heffen',g:'Knie',l:1,m:'Mat',d:[3,10],side:1,vb:'42 74 224 168',hl:['tF'],pr:PR.mat,b:{...SUP,F:['j',2,2],fa:-82},k:[[1.8,{F:['j',-38,-38],fa:-122},'Til je gestrekte been op'],[1.5,{F:['j',-38,-38],fa:-122},'Houd je knie op slot'],[2.2,{},'Laat langzaam zakken']],
+ s:[[0,'Lig op je rug met één knie gebogen en het andere been gestrekt.'],[1,'Trek je tenen naar je toe en til je gestrekte been op tot de hoogte van je andere knie.'],[3,'Laat je been langzaam zakken.']],v:'Spanning aan de voorkant van je bovenbeen.',x:'Je knie buigen of je onderrug hol trekken.'},
+{id:'kniestrek',n:'Knie strekken in zit',g:'Knie',l:1,m:'Stoel',d:[3,12],side:1,vb:'40 46 250 188',hl:['tF'],pr:PR.chair,b:SIT,k:[[1.7,{F:['j',2,2],fa:-82},'Strek je knie'],[2,{F:['j',2,2],fa:-82},'Span je bovenbeen aan'],[2.2,{},'Laat rustig zakken']],
+ s:[[0,'Zit rechtop op een stoel met je voeten plat op de vloer.'],[1,'Strek één knie zover je kunt en trek je tenen naar je toe.'],[3,'Houd 2 seconden vast en laat zakken.']],v:'Spanning net boven je knie.',x:'Achterover leunen tijdens het strekken.'},
+{id:'kuitheffen',n:'Op je tenen staan',g:'Enkel',l:1,m:'Stoel',d:[3,12],hl:['sF'],pr:PR.hold,b:{...ST,A:[190,90],B:[190,90]},k:[[1.4,{H:[155.7,101.5],F:[155.7,192.5],G:[155.7,192.5],fa:50,ga:50},'Kom op je tenen'],[1.2,{H:[155.7,101.5],F:[155.7,192.5],G:[155.7,192.5],fa:50,ga:50},'Zo hoog mogelijk'],[2.4,{},'Zak langzaam terug']],
+ s:[[0,'Sta rechtop en houd de rugleuning van een stoel licht vast.'],[1,'Duw jezelf omhoog tot je op je tenen staat.'],[3,'Zak in ongeveer 2 seconden terug.']],v:'Spanning in je kuiten.',x:'Te snel terugzakken of zwaar op de stoel leunen.'},
+{id:'kuitrek',n:'Kuit rekken tegen de muur',g:'Enkel',l:1,m:'Muur',d:[1,3],side:1,hl:['sF'],pr:PR.wall(214),b:{...ST,H:[138,121],t:14,hd:10,A:[207,72],B:[207,72],F:[98,202],G:[172,202]},k:[[2,{H:[151,129],t:24,hd:16},'Leun naar de muur'],[7,{H:[151,129],t:24,hd:16},'Achterste hiel blijft staan'],[2,{},'Kom rustig terug']],
+ s:[[0,'Zet je handen tegen de muur en één been gestrekt naar achteren.'],[1,'Leun naar voren en buig je voorste knie. Je achterste hiel blijft op de vloer.'],[3,'Houd 7 tellen vast en kom terug.']],v:'Rek in de kuit van je achterste been.',x:'Je hiel optillen of je voet naar buiten draaien.'},
+{id:'balans',n:'Op één been staan',g:'Enkel',l:2,m:'Geen materiaal',d:[2,3],side:1,nr:1,hl:['sF'],b:{...ST,G:['j',90,90],A:['j',60,30],B:['j',118,135]},k:[[1.4,{G:['j',22,100],ga:18},'Til één voet op'],[3,{G:['j',26,102],ga:18,t:2,A:['j',50,20],B:['j',126,146]},'Zoek een vast punt om naar te kijken'],[4,{G:['j',22,100],ga:18,t:-1},'Blijf rustig staan'],[1.4,{},'Zet je voet neer']],
+ s:[[0,'Sta rechtop, met een stoel of muur binnen handbereik.'],[1,'Til één voet op en houd je standbeen heel licht gebogen.'],[3,'Houd je evenwicht 7 tellen en zet je voet neer.']],v:'Kleine correcties rond je enkel.',x:'Je knie helemaal op slot zetten.'},
+{id:'voetpomp',n:'Voet op en neer',g:'Enkel',l:1,m:'Stoel',d:[2,15],side:1,vb:'76 88 190 142',hl:['sF'],pr:PR.chair,b:{...SIT,F:['j',4,14],fa:-62},k:[[1.1,{fa:-100},'Trek je tenen naar je toe'],[.4,{fa:-100},'Even vasthouden'],[1.5,{fa:-5},'Duw je tenen van je af'],[.4,{fa:-5},'Even vasthouden'],[.8,{},'Terug naar het midden']],
+ s:[[0,'Zit op een stoel en strek één been naar voren, met je hiel los van de vloer.'],[1,'Trek je tenen naar je toe.'],[3,'Duw je tenen van je af, alsof je een gaspedaal indrukt.']],v:'Beweging in je enkel en spanning in je kuit en scheen.',x:'Je hele been mee laten bewegen.'}];
+const by=id=>E.find(e=>e.id===id),LV=['','Rustig','Gemiddeld','Stevig'];
+/* ---------- opslag ---------- */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('derijk.'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('derijk.'+k,JSON.stringify(v))}catch{}};
+let plan=load('plan',[]).filter(p=>by(p.id)),log=load('log',{}),tune=load('tune',{}),reg='',lvl=0,q='';
+const day=(d=new Date)=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+/* ---------- meebewegen met feedback ----------
+ dos = huidige dosering. m = grootte van de beweging (1 = volledig). pain = keren pijn op rij, off = op pauze.
+ Pas de regels hieronder in adapt() aan om het tempo van opbouwen en afbouwen te veranderen. */
+const dos=id=>{const e=by(id),t=tune[id]||{},p=plan.find(x=>x.id===id);return{m:1,pain:0,s:e.d[0],r:e.d[1],...t,...(p?{s:p.s,r:p.r}:{})}};
+const setD=(id,c)=>{tune[id]=c;const p=plan.find(x=>x.id===id);if(p){p.s=c.s;p.r=c.r}save('tune',tune);save('plan',plan)};
+const FB={makkelijk:'Te makkelijk',goed:'Goed',moeilijk:'Te moeilijk',pijn:'Pijnlijk'},HARD={kin:'neklat',kat:'birddog',kniebuik:'kat',cobra:'birddog',birddog:'plank',brug:'squat',abductie:'squat',zitsta:'squat',squat:'lunge',stepup:'lunge',beenhef:'zitsta',kniestrek:'zitsta',kuitheffen:'balans',voetpomp:'kuitheffen',pendel:'muurglij',muurglij:'exo',roei:'exo'};
+const say=(id,c)=>`${c.s} ${c.s>1?'sets':'set'} van ${c.r}${by(id).side?' per kant':''}${c.m<1?', met een kleinere beweging':''}`;
+const adapt=(id,fb,hurt)=>{const e=by(id),c={...dos(id)},low=f=>{if(c.r>4)c.r=Math.max(3,Math.ceil(c.r*f));else if(c.s>1)c.s--;else c.r=Math.max(1,c.r-1)};c.last=fb;c.on=day();let t='';
+ if(fb==='goed'){if(!hurt)c.pain=0;t='Volgende keer hetzelfde'}
+ if(fb==='makkelijk'){if(hurt)t='Je had net pijn, dus we blijven nog even op dit niveau';else{c.pain=0;
+  if(c.up===day())t='Vandaag al een stap zwaarder, dus we houden dit vast';
+  else if(c.m<1){c.m=Math.min(1,Math.round(c.m*10+2)/10);c.up=day();t='Volgende keer een grotere beweging'}
+  else if(c.r<e.d[1]+(e.d[1]>4?6:2)){c.r+=e.d[1]>4?2:1;c.up=day();t='Volgende keer iets meer'}
+  else if(c.s<e.d[0]+1){c.s++;c.r=e.d[1];c.up=day();t='Volgende keer een set erbij'}
+  else t=HARD[id]?`Klaar voor meer. Vraag je fysiotherapeut of ${by(HARD[id]).n.toLowerCase()} bij je past`:'Je zit aan de top van deze oefening'}}
+ if(fb==='moeilijk'){const o=c.s+'.'+c.r;low(.75);t=o===c.s+'.'+c.r?'Lichter kan niet. Vraag je fysiotherapeut om een andere oefening':'Volgende keer lichter'}
+ if(fb==='pijn'){c.pain++;if(c.pain>=2){c.off=true;t='Deze oefening staat nu op pauze'}else{if(!e.nr)c.m=.6;low(.6);t='We maken hem een stuk lichter'}}
+ setD(id,c);return{t,c}};
+const wake=id=>{const c={...dos(id)};delete c.off;c.pain=0;setD(id,c)};
+/* ---------- animatie ---------- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,live=new Map;
+const seen=new IntersectionObserver(v=>v.forEach(x=>{const o=live.get(x.target);if(o)o.on=x.isIntersecting}));
+const thumb=(svg,e,m=1)=>{const f=new Fig(svg,e);f.set(at(e,e.k[0][0],m).p);if(!calm){live.set(svg,{f,e,m,on:false});seen.observe(svg)}};
+let play=null,sess=null,last=0;
+const frame=n=>{const dt=Math.min(.1,(n-last)/1000);last=n;for(const[s,o]of live){if(!s.isConnected){live.delete(s);seen.unobserve(s)}else if(o.on&&!s.closest('[hidden]')&&!sess)o.f.set(at(o.e,n/1000,o.m).p)}
+ if(play&&!sess&&play.go){play.t=(play.t+dt*play.v)%dur(play.e);showPlay()}if(sess&&sess.go)tick(dt);requestAnimationFrame(frame)};
+const note=c=>c.off?'<p class="nt">Op pauze, omdat hij twee keer achter elkaar pijn deed. Overleg met je fysiotherapeut voordat je hem weer aanzet.</p>':c.last?`<p class="nt">Vorige keer: ${FB[c.last].toLowerCase()}.${c.m<1?' Je doet nu een kleinere beweging.':''}</p>`:'';
+const showPlay=()=>{const r=at(play.e,play.t,play.m);play.f.set(r.p);if($('cue').textContent!==r.c)$('cue').textContent=r.c;$('scrub').value=play.t/dur(play.e)*1000};
+/* ---------- start ---------- */
+const MAP=[['Nek',160,45,232,34,['n']],['Schouder',145,60,88,50,['dA','dB']],['Rug',160,84,236,88,['T']],['Heup',150,111,82,116,['gl']],['Knie',168,157,232,152,['tF','tG']],['Enkel',152,199,86,190,['sF','sG']]];
+const hero=()=>{const m=$('map'),sel=MAP.find(x=>x[0]===reg);m.innerHTML='<svg aria-hidden="true"></svg>'+MAP.map(x=>`<button data-r="${x[0]}" aria-pressed="${x[0]===reg}" style="left:${(x[3]-40)/2.4}%;top:${(x[4]-4)/2.16}%">${x[0]}</button>`).join('');
+ const s=m.firstChild,f=new Fig(s,{front:1,bare:1,vb:'40 4 240 216',hl:sel?sel[5]:[],pr:'<ellipse cx="160" cy="209" rx="62" ry="8" fill="#17398f"/>'});f.set({...FR,A:['j',70,78],B:['j',110,102],F:['j',86,88],G:['j',94,92]});
+ s.insertAdjacentHTML('beforeend',MAP.map(x=>`<line x1="${x[1]}" y1="${x[2]}" x2="${x[3]}" y2="${x[4]}" stroke="${x[0]===reg?'#ffd02e':'#fff'}" stroke-width="1.6"/><circle cx="${x[1]}" cy="${x[2]}" r="3.4" fill="${x[0]===reg?'#ffd02e':'#fff'}" stroke="#10204d"/>`).join(''))};
+const PLUS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',OK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7"/></svg>';
+const has=id=>plan.some(p=>p.id===id);
+const list=()=>{const w=q.toLowerCase().trim(),v=E.filter(e=>(!reg||e.g===reg)&&(!lvl||e.l===lvl)&&(!w||w.split(/\s+/).every(z=>(e.n+' '+e.g+' '+e.m+' '+e.v).toLowerCase().includes(z))));
+ $('lt').textContent=(reg||'Alle oefeningen')+(reg||w||lvl?` (${v.length})`:'');
+ $('lv').innerHTML=(reg?`<button data-all>Hele lichaam</button>`:'')+[1,2,3].map(i=>`<button data-l="${i}" aria-pressed="${lvl===i}">${LV[i]}</button>`).join('');
+ $('cards').innerHTML=v.map(e=>`<article><svg class="stage" aria-hidden="true"></svg><h3><a href="#oef-${e.id}">${e.n}</a></h3><div class="sm">${LV[e.l]}, ${e.m.toLowerCase()}</div><button data-add="${e.id}" aria-pressed="${has(e.id)}" aria-label="${e.n} in mijn schema">${has(e.id)?OK:PLUS}</button></article>`).join('');
+ document.querySelectorAll('#cards svg.stage').forEach((s,i)=>thumb(s,v[i]));$('none').hidden=v.length>0};
+const nav=()=>$('n2t').textContent='Mijn schema'+(plan.length?` (${plan.length})`:'');
+const toggle=id=>{const c=dos(id);plan=has(id)?plan.filter(p=>p.id!==id):[...plan,{id,s:c.s,r:c.r}];save('plan',plan);nav()};
+const goList=()=>$('lst').scrollIntoView({behavior:calm?'auto':'smooth'});
+/* ---------- detail ---------- */
+const detail=e=>{const c=dos(e.id);$('det').innerHTML=`<a class="back" href="#start"><svg class="ic" style="margin:0" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>Alle oefeningen</a>
+<div class="cols"><div class="vid"><svg class="stage" id="vs" role="img" aria-label="Animatie van ${e.n}"></svg><div class="cue" id="cue"></div><div class="ctl"><button id="pp"></button><input id="scrub" type="range" min="0" max="999" value="0" aria-label="Plek in de beweging"><button id="slow" aria-pressed="false">Langzaam</button></div></div>
+<div><h1>${e.n}</h1><p class="sm" style="margin-top:8px">${e.g}, ${LV[e.l].toLowerCase()}, ${e.m.toLowerCase()}</p>
+<div class="dose"><div><b>${c.s}</b>${c.s>1?'sets':'set'}</div><div><b>${c.r}</b>keer${e.side?' per kant':''}</div><div><b>${Math.max(1,Math.round((dur(e)*c.r*c.s*(e.side?2:1)+20*(c.s*(e.side?2:1)-1))/60))}</b>min</div></div>
+${note(c)}<div class="acts"><button class="btn" id="go">${c.off?'Weer aanzetten':'Doe mee'}</button><button class="btn alt" id="ad"></button></div>
+<dl class="facts"><div><dt>Dit voel je</dt><dd>${e.v}</dd></div><div><dt>Let op</dt><dd>${e.x}</dd></div></dl></div></div>
+<h2 style="margin-top:34px">Stap voor stap</h2><ol id="steps">${e.s.map(s=>`<li><svg class="stage" aria-hidden="true"></svg><span>${s[1]}</span></li>`).join('')}</ol>`;
+ document.querySelectorAll('#steps svg').forEach((s,i)=>new Fig(s,e).set(pose(e,e.s[i][0])));
+ play={e,m:c.m,f:new Fig($('vs'),e),t:0,v:1,go:!calm};
+ const pp=()=>$('pp').textContent=play.go?'Pauze':'Speel af',ad=()=>$('ad').textContent=has(e.id)?'Uit mijn schema halen':'Zet in mijn schema';pp();ad();showPlay();
+ $('pp').onclick=()=>{play.go=!play.go;pp()};$('slow').onclick=x=>{play.v=play.v===1?.45:1;x.currentTarget.setAttribute('aria-pressed',play.v!==1)};
+ $('scrub').oninput=x=>{play.go=false;pp();play.t=x.target.value/1000*dur(e);showPlay()};$('ad').onclick=()=>{toggle(e.id);ad()};$('go').onclick=()=>{if(c.off){wake(e.id);detail(e)}else start([e.id])}};
+/* ---------- schema ---------- */
+const PRE=[['Soepele nek','Tussendoor, achter je bureau',['kin','neklat','nekdraai']],['Beweeglijke rug','Rustig wakker worden op de mat',['kat','kniebuik','cobra','brug']],['Sterke knieën','Opbouwen met je eigen gewicht',['zitsta','beenhef','stepup','kuitheffen']]];
+const code=()=>'DR:'+plan.map(p=>`${p.id}.${p.s}.${p.r}.${Math.round(dos(p.id).m*100)}`).join(',');
+const schema=()=>{const n=new Date,mon=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7);
+ const wk=['ma','di','wo','do','vr','za','zo'].map((w,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const v=log[day(d)];return`<div class="${v!=null?'d':''} ${day(d)===day()?'t':''}"><i${v!=null?` title="Pijnscore ${v}"`:''}>${v!=null?v:''}</i>${w}</div>`}).join('');
+ const imp=$('imp')?.value||'';
+ $('sch').innerHTML=`<h1>Mijn schema</h1>`+(plan.length?`<p>Na elke oefening zeg je hoe het ging. Je schema wordt dan vanzelf lichter of zwaarder.</p><div id="week">${wk}</div><p class="sm" style="margin:-14px 0 22px">Geel is geoefend, het cijfer is je pijnscore van die dag.</p>
+<div class="acts" style="margin-bottom:22px"><button class="btn" id="all">Start schema</button><button class="btn alt" id="cp">Kopieer schema</button></div>
+${plan.map((p,i)=>{const e=by(p.id);return`<div class="it"><svg class="stage" aria-hidden="true"></svg><div><h3><a href="#oef-${e.id}">${e.n}</a></h3><div class="sm">${e.m}${e.side?', beide kanten':''}</div>${note(dos(e.id))}${dos(e.id).off?`<button class="btn alt" data-wake="${e.id}" style="margin-top:8px">Weer aanzetten</button>`:''}</div><div class="mv"><button data-up="${i}" aria-label="${e.n} omhoog"${i?'':' disabled style="opacity:.3"'}><svg class="ic" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button><button data-del="${i}" aria-label="${e.n} verwijderen"><svg class="ic" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="st" style="grid-column:2/-1"><span><button data-st="${i}.s.-1" aria-label="Minder sets">−</button><b>${p.s} ${p.s>1?'sets':'set'}</b><button data-st="${i}.s.1" aria-label="Meer sets">+</button></span><span><button data-st="${i}.r.-1" aria-label="Minder herhalingen">−</button><b>${p.r} keer</b><button data-st="${i}.r.1" aria-label="Meer herhalingen">+</button></span></div></div>`}).join('')}`
+ :`<p>Je schema is nog leeg. Begin met een kant-en-klaar schema, of tik bij een oefening op de plus.</p><div class="pre">${PRE.map((p,i)=>`<button data-pre="${i}"><b>${p[0]}</b>${p[1]}. ${p[2].length} oefeningen.</button>`).join('')}</div>`)
+ +`<div style="border-top:1px solid var(--line);padding-top:24px;margin-top:10px"><h2>Schema gekregen?</h2><p style="margin-top:6px">Plak het bericht hier. Dit vervangt je huidige schema.</p><textarea id="imp" aria-label="Gekregen schema"></textarea><button class="btn alt" id="ib">Schema laden</button><div id="msg" role="status"></div><p class="sm" style="margin-top:14px">Je schema en pijnscores blijven alleen op dit apparaat bewaard.</p></div>`;
+ $('imp').value=imp;document.querySelectorAll('.it svg.stage').forEach((s,i)=>thumb(s,by(plan[i].id),dos(plan[i].id).m))};
+$('sch').addEventListener('click',async v=>{const b=v.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.pre)plan=PRE[d.pre][2].map(id=>({id,s:dos(id).s,r:dos(id).r}));
+ else if(d.up)plan.splice(d.up-1,0,plan.splice(d.up,1)[0]);else if(d.del)plan.splice(d.del,1);
+ else if(d.st){const[i,k,n]=d.st.split('.');plan[i][k]=Math.min(k==='s'?9:50,Math.max(1,plan[i][k]+ +n))}
+ else if(d.wake)wake(d.wake);
+ else if(b.id==='all'){const z=plan.filter(p=>!dos(p.id).off).map(p=>p.id);if(z.length)start(z);else $('msg').textContent='Alle oefeningen staan op pauze. Overleg met je fysiotherapeut.',$('msg').scrollIntoView({block:'center'});return}
+ else if(b.id==='cp'){const t='Mijn oefenschema van De Rijk Fysiotherapie\n'+plan.map(p=>`- ${by(p.id).n}: ${say(p.id,dos(p.id))}${dos(p.id).last?`. Laatst: ${FB[dos(p.id).last].toLowerCase()}`:''}${dos(p.id).off?', staat op pauze':''}`).join('\n')+'\n\nPlak dit bericht in de app bij Mijn schema:\n'+code();
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='';b.textContent='Gekopieerd'}catch{$('imp').value=t;$('msg').textContent='Kopiëren lukte niet. De tekst staat hierboven, zodat je hem zelf kunt selecteren.'}return}
+ else if(b.id==='ib'){const m=$('imp').value.match(/DR:([\w.,]+)/),z=m?m[1].split(',').map(x=>x.split('.')).filter(x=>by(x[0])).map(x=>({id:x[0],s:Math.min(9,Math.max(1,parseInt(x[1])||1)),r:Math.min(50,Math.max(1,parseInt(x[2])||1)),m:Math.min(1,Math.max(.4,(parseInt(x[3])||100)/100))})).filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i):[];
+  if(!z.length){$('msg').textContent='Geen schema gevonden. Plak het hele bericht, ook de regel die met DR: begint.';return}plan=z.map(({id,s,r})=>({id,s,r}));z.forEach(x=>tune[x.id]={s:x.s,r:x.r,m:x.m,pain:0});save('tune',tune);$('imp').value='';save('plan',plan);nav();schema();$('msg').textContent=`Schema geladen met ${z.length} ${z.length>1?'oefeningen':'oefening'}.`;return}
+ save('plan',plan);nav();schema()});
+/* ---------- meedoen ---------- */
+let opener;
+const start=ids=>{const steps=[];ids.forEach((id,j)=>{const e=by(id),c=dos(id);for(let s=1;s<=c.s;s++)for(const k of e.side?[0,1]:[0])steps.push({e,j,s,of:c.s,r:c.r,m:c.m,k})});opener=document.activeElement;sess={ids,steps,i:0,t:0,go:true,rest:5,first:1,hurt:{},sum:[]};$('run').hidden=false;document.body.style.overflow='hidden';scr()};
+const stop=()=>{sess=null;$('run').hidden=true;document.body.style.overflow='';if(!$('sch').hidden)schema();else if(!$('det').hidden&&play)detail(play.e);if(opener?.isConnected)opener.focus()};
+const scr=()=>{const x=sess.steps[sess.i];$('run').innerHTML=`<div class="in"><div class="hd"><h2 id="rh" tabindex="-1">${x.e.n}</h2><button id="rx">Stop</button></div><svg class="stage" aria-hidden="true"></svg><div class="cu" id="rc"></div><div class="big" id="rb"></div><div id="rl"></div><div class="bt"><button id="rp">Pauze</button><button id="ow">Doet pijn</button><button class="y" id="rn">Volgende</button></div></div>`;
+ sess.f=new Fig($('run').querySelector('svg'),x.e,x.k);sess.f.set(pose(x.e,0));$('rh').focus();$('rx').onclick=stop;$('ow').onclick=ow;$('rp').onclick=()=>{sess.go=!sess.go;$('rp').textContent=sess.go?'Pauze':'Verder'};$('rn').onclick=()=>sess.rest>0?(sess.rest=0):next();tick(0)};
+const panel=(h,p,bt)=>{sess.go=false;$('run').innerHTML=`<div class="in"><h2 id="rh" tabindex="-1" style="font-size:36px">${h}</h2><p style="margin:12px auto 24px">${p}</p>${bt}</div>`;$('rh').focus()};
+const STOPT='Overleg met je fysiotherapeut voordat je hem weer doet.';
+/* tijdens het oefenen: direct lichter */
+const ow=()=>{const x=sess.steps[sess.i],id=x.e.id,{t,c}=adapt(id,'pijn');sess.hurt[id]=1;const rest=()=>{while(sess.steps[sess.i+1]?.j===x.j)sess.i++;adv()};
+ if(c.off){sess.sum.push([x.e.n,'op pauze']);panel('Stop met deze oefening',`${x.e.n} deed nu twee keer achter elkaar pijn en staat op pauze. ${STOPT}`,'<div class="bt"><button class="y" id="rn">Verder</button></div>');$('rn').onclick=rest;return}
+ panel(t,`Nu ${say(id,c)}. Wacht tot de pijn zakt. Blijft het pijn doen, sla de oefening dan over.`,'<svg class="stage" aria-hidden="true"></svg><div class="bt"><button id="sk">Sla over</button><button class="y" id="rn">Ga lichter verder</button></div>');
+ new Fig($('run').querySelector('svg'),x.e,x.k).set(small(x.e,pose(x.e,x.e.s[1][0]),c.m));
+ $('sk').onclick=()=>{sess.sum.push([x.e.n,say(id,c)]);rest()};
+ $('rn').onclick=()=>{const max=Math.max(x.s,c.s);sess.steps=sess.steps.filter(y=>y.j!==x.j||y.s<=max);sess.steps.forEach(y=>{if(y.j===x.j){y.of=max;y.r=c.r;y.m=c.m}});sess.t=0;sess.rest=5;sess.first=1;sess.go=true;scr()}};
+/* na elke oefening: hoe ging het */
+const ask=x=>{const id=x.e.id;panel('Hoe ging dit?',x.e.n,`<div class="fb">${[['makkelijk','Ik kon veel meer'],['goed','Precies genoeg'],['moeilijk','Ik haalde het net of niet'],['pijn','Scherp of zeurend, geen spierpijn']].map(([k,d])=>`<button data-f="${k}"><b>${FB[k]}</b>${d}</button>`).join('')}</div><button id="sk" style="box-shadow:none;margin-top:12px">Sla deze vraag over</button>`);
+ $('sk').onclick=adv;$('run').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const{t,c}=adapt(id,b.dataset.f,sess.hurt[id]);sess.sum.push([x.e.n,c.off?'op pauze':say(id,c)]);
+  panel(t,c.off?`${x.e.n} deed twee keer achter elkaar pijn. ${STOPT}`:`${x.e.n}: ${say(id,c)}.`,`<div class="bt"><button class="y" id="rn">${sess.steps[sess.i+1]?'Volgende oefening':'Afronden'}</button></div>`);$('rn').onclick=adv})};
+const next=()=>{const a=sess.steps[sess.i];if(sess.steps[sess.i+1]?.j===a.j)adv();else ask(a)};
+const adv=()=>{sess.i++;sess.t=0;if(sess.i>=sess.steps.length)return done();sess.go=true;const a=sess.steps[sess.i-1],b=sess.steps[sess.i];sess.rest=b.k?6:a.j!==b.j?10:20;sess.first=a.j!==b.j;scr()};
+const tick=dt=>{const x=sess.steps[sess.i],put=(i,t)=>{if($(i).textContent!==String(t))$(i).textContent=t},sd=x.e.side?(x.k?', andere kant':', eerste kant'):'';
+ if(sess.rest>0){sess.rest-=dt;put('rc',sess.first?'Neem de beginhouding aan':x.k?'Wissel van kant':'Rust even uit');put('rb',Math.max(1,Math.ceil(sess.rest)));put('rl',`Hierna: set ${x.s} van ${x.of}${sd}`);return}
+ sess.t+=dt;const D=dur(x.e),n=Math.floor(sess.t/D);if(n>=x.r)return next();const r=at(x.e,sess.t,x.m);sess.f.set(r.p);put('rc',r.c);put('rb',n+1);put('rl',`van ${x.r}, set ${x.s} van ${x.of}${sd}`)};
+const done=()=>{sess.go=false;$('run').innerHTML=`<div class="in"><h2 id="rh" tabindex="-1" style="font-size:40px">Klaar, goed gedaan</h2><p style="margin:14px auto 26px">Hoeveel pijn voel je nu? 0 is geen pijn, 10 is de ergste pijn.</p><div class="big" id="rb">0</div><input id="ps" type="range" min="0" max="10" value="0" aria-label="Pijnscore"><div class="bt"><button id="rx">Niet bewaren</button><button class="y" id="rs">Bewaar score</button></div>${sess.sum.length?`<div class="sum"><h3>Je volgende ronde</h3>${sess.sum.map(z=>`<div><b>${z[0]}</b><span>${z[1]}</span></div>`).join('')}</div>`:''}</div>`;$('rh').focus();
+ $('ps').oninput=v=>$('rb').textContent=v.target.value;$('rx').onclick=stop;$('rs').onclick=()=>{log[day()]=+$('ps').value;save('log',log);stop();if($('sch').hidden&&plan.length)location.hash='schema'}};
+addEventListener('keydown',v=>{if(!sess)return;if(v.key==='Escape')stop();if(v.key==='Tab'){const b=[...$('run').querySelectorAll('button,input')];if(v.shiftKey&&(document.activeElement===b[0]||document.activeElement.id==='rh')){v.preventDefault();b.at(-1).focus()}else if(!v.shiftKey&&document.activeElement===b.at(-1)){v.preventDefault();b[0].focus()}}});
+/* ---------- navigatie ---------- */
+let pos=0;
+const route=()=>{const h=location.hash.slice(1),e=h.startsWith('oef-')&&by(h.slice(4)),v=e?'det':h==='schema'?'sch':'home';if(!$('home').hidden)pos=scrollY;const was=$('home').hidden;
+ for(const i of['home','det','sch'])$(i).hidden=i!==v;play=null;if(e)detail(e);else $('det').innerHTML='';if(v==='sch')schema();if(v==='home'){const m=MAP.find(x=>x[0].toLowerCase()===h);if(m)reg=m[0];hero();list()}
+ $('n1').toggleAttribute('aria-current',v!=='sch');$('n2').toggleAttribute('aria-current',v==='sch');scrollTo(0,v==='home'&&was?pos:0)};
+$('map').onclick=v=>{const b=v.target.closest('button');if(!b)return;reg=reg===b.dataset.r?'':b.dataset.r;hero();list();document.querySelector(`[data-r="${b.dataset.r}"]`).focus({preventScroll:true});if(reg)goList()};
+$('lv').onclick=v=>{const b=v.target.closest('button');if(!b)return;if('all'in b.dataset){reg='';hero()}else lvl=lvl===+b.dataset.l?0:+b.dataset.l;list()};
+$('cards').onclick=v=>{const b=v.target.closest('[data-add]');if(!b)return;toggle(b.dataset.add);const on=has(b.dataset.add);b.setAttribute('aria-pressed',on);b.innerHTML=on?OK:PLUS};
+$('q').oninput=v=>{q=v.target.value;if(q&&reg){reg='';hero()}list()};$('q').onkeydown=v=>{if(v.key==='Enter')goList()};
+$('clr').onclick=()=>{q=$('q').value='';reg='';lvl=0;hero();list()};
+addEventListener('hashchange',route);
+const boot=d=>{if(d?.q)q=$('q').value=d.q;if(d?.reg)reg=d.reg;if(d?.lvl)lvl=d.lvl;nav();route();if(d?.imp&&$('imp'))$('imp').value=d.imp;if(d?.run){start(d.run.ids);Object.assign(sess,{i:Math.min(d.run.i,sess.steps.length-1),rest:5});scr()}requestAnimationFrame(frame)};
+const hot=window.claude?.hot;hot?.snapshot(()=>({q,reg,lvl,imp:$('imp')?.value||'',run:sess&&sess.i<sess.steps.length?{i:sess.i,ids:sess.ids}:null}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+/*T*/
+}</script></body></html>

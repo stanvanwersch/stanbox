@@ -227,9 +227,21 @@ const wake=id=>{const c={...dos(id)};delete c.off;c.pain=0;setD(id,c)};
 /* ---------- animatie ---------- */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const still=(svg,e,m=1)=>new Fig(svg,e).set(at(e,e.k[0][0],m).p);
+/* ---------- echte video ----------
+ Zet video/<id>.mp4 neer en voeg de id hier toe, bijvoorbeeld ['squat','brug'].
+ Eén filmpje = precies één herhaling, met begin en eind in dezelfde houding. De app herhaalt het en telt mee.
+ Zonder video, of als die niet laadt, blijft de getekende animatie staan. */
+const VIDEO=[];
+const film=(svg,e,flip)=>{if(!VIDEO.includes(e.id))return null;const v=document.createElement('video'),o={n:0,p:0,dead:false};let busy=false;
+ v.className='stage';v.style.objectFit='cover';if(flip)v.style.transform='scaleX(-1)';v.muted=v.loop=v.playsInline=true;v.preload='auto';v.setAttribute('aria-label','Video van '+e.n);
+ const off=()=>{if(o.dead)return;o.dead=true;v.remove();svg.removeAttribute('hidden')};v.onerror=off;setTimeout(()=>{if(!(v.duration>0))off()},8000);
+ v.src=`video/${e.id}.mp4`;svg.setAttribute('hidden','');svg.after(v);
+ o.run=(on,speed=1)=>{if(o.dead)return;v.playbackRate=speed;if(on&&v.paused&&!busy){busy=true;v.play().then(()=>busy=false,x=>{busy=false;if(x.name!=='AbortError')off()})}else if(!on&&!v.paused)v.pause()};
+ o.time=D=>{if(!(v.duration>0))return null;const c=v.currentTime/v.duration;if(c<o.p-.5)o.n++;o.p=c;return(o.n+c)*D};return o};
 let play=null,sess=null,last=0;
 const frame=n=>{const dt=Math.min(.1,(n-last)/1000);last=n;
- if(play&&!sess&&play.go){play.t=(play.t+dt*play.v)%dur(play.e);showPlay()}if(sess&&sess.go)tick(dt);requestAnimationFrame(frame)};
+ play?.film?.run(play.go&&!sess,play.v);sess?.film?.run(sess.go&&!(sess.rest>0));
+ if(play&&!sess&&play.go){const D=dur(play.e);play.t=(play.film&&!play.film.dead?play.film.time(D)??play.t:play.t+dt*play.v)%D;showPlay()}if(sess&&sess.go)tick(dt);requestAnimationFrame(frame)};
 const showPlay=()=>{const r=at(play.e,play.t,play.m);play.f.set(r.p);if($('cue').textContent!==r.c)$('cue').textContent=r.c};
 const note=c=>c.off?'<p class="nt sm">Op pauze, omdat hij twee keer achter elkaar pijn deed. Overleg met je fysiotherapeut voordat je hem weer aanzet.</p>':c.last?`<p class="nt sm">Vorige keer: ${FB[c.last].toLowerCase()}.${c.m<1?' Je doet nu een kleinere beweging.':''}</p>`:'';
 const svgI=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,GO=svgI('m9 6 6 6-6 6'),BACK=svgI('m14 6-6 6 6 6'),DOWN=svgI('m6 9 6 6 6-6');
@@ -259,7 +271,7 @@ const detail=e=>{const c=dos(e.id),k=e.side?2:1,min=Math.max(1,Math.round((dur(e
 <div class="more"><details><summary>Uitleg in stappen${DOWN}</summary><div><ol id="steps">${e.s.map(s=>`<li><svg class="stage" aria-hidden="true"></svg><span>${s[1]}</span></li>`).join('')}</ol></div></details>
 <details><summary>Wat je voelt en waar je op let${DOWN}</summary><div><p>${e.v}</p><p style="margin-top:12px"><b style="font-weight:600">Niet doen:</b> ${e.x[0].toLowerCase()+e.x.slice(1)}</p></div></details></div>`;
  $('det').querySelectorAll('#steps svg').forEach((s,i)=>new Fig(s,e).set(pose(e,e.s[i][0])));
- play={e,m:c.m,f:new Fig($('vs'),e),t:0,v:1,go:!calm};
+ play={e,m:c.m,f:new Fig($('vs'),e),t:0,v:1,go:!calm,film:film($('vs'),e)};
  const pp=()=>$('pp').textContent=play.go?'Pauze':'Speel af',ad=()=>$('ad').textContent=has(e.id)?'Uit mijn schema':'In mijn schema';pp();ad();showPlay();
  $('pp').onclick=()=>{play.go=!play.go;pp()};$('slow').onclick=x=>{play.v=play.v===1?.45:1;x.currentTarget.setAttribute('aria-pressed',play.v!==1)};
  $('ad').onclick=()=>{toggle(e.id);ad()};$('go').onclick=()=>{if(c.off){wake(e.id);detail(e)}else start([e.id])}};
@@ -290,9 +302,9 @@ $('sch').addEventListener('click',async v=>{const b=v.target.closest('button');i
 /* ---------- meedoen ---------- */
 let opener;
 const start=ids=>{const steps=[];ids.forEach((id,j)=>{const e=by(id),c=dos(id);for(let s=1;s<=c.s;s++)for(const k of e.side?[0,1]:[0])steps.push({e,j,s,of:c.s,r:c.r,m:c.m,k})});opener=document.activeElement;sess={ids,steps,i:0,t:0,go:true,rest:5,first:1,hurt:{},sum:[]};$('run').hidden=false;document.body.style.overflow='hidden';scr()};
-const stop=()=>{sess=null;$('run').hidden=true;document.body.style.overflow='';if(!$('sch').hidden)schema();else if(!$('det').hidden&&play)detail(play.e);if(opener?.isConnected)opener.focus()};
+const stop=()=>{sess.film?.run(false);sess=null;$('run').hidden=true;document.body.style.overflow='';if(!$('sch').hidden)schema();else if(!$('det').hidden&&play)detail(play.e);if(opener?.isConnected)opener.focus()};
 const scr=()=>{const x=sess.steps[sess.i];$('run').innerHTML=`<div class="in"><div class="hd"><h2 id="rh" tabindex="-1">${x.e.n}</h2><button id="rx">Stop</button></div><svg class="stage" aria-hidden="true"></svg><div class="cu" id="rc"></div><div class="big" id="rb"></div><div id="rl"></div><div class="bt"><button id="rp">Pauze</button><button id="ow">Doet pijn</button><button class="y" id="rn">Volgende</button></div></div>`;
- sess.f=new Fig($('run').querySelector('svg'),x.e,x.k);sess.f.set(pose(x.e,0));$('rh').focus();$('rx').onclick=stop;$('ow').onclick=ow;$('rp').onclick=()=>{sess.go=!sess.go;$('rp').textContent=sess.go?'Pauze':'Verder'};$('rn').onclick=()=>sess.rest>0?(sess.rest=0):next();tick(0)};
+ sess.f=new Fig($('run').querySelector('svg'),x.e,x.k);sess.f.set(pose(x.e,0));sess.film=film($('run').querySelector('svg'),x.e,x.k);$('rh').focus();$('rx').onclick=stop;$('ow').onclick=ow;$('rp').onclick=()=>{sess.go=!sess.go;$('rp').textContent=sess.go?'Pauze':'Verder'};$('rn').onclick=()=>sess.rest>0?(sess.rest=0):next();tick(0)};
 const panel=(h,p,bt)=>{sess.go=false;$('run').innerHTML=`<div class="in"><h2 id="rh" tabindex="-1" style="font-size:32px">${h}</h2><p style="margin:12px auto 24px">${p}</p>${bt}</div>`;$('rh').focus()};
 const STOPT='Overleg met je fysiotherapeut voordat je hem weer doet.';
 /* tijdens het oefenen: direct lichter */
@@ -310,7 +322,7 @@ const next=()=>{const a=sess.steps[sess.i];if(sess.steps[sess.i+1]?.j===a.j)adv(
 const adv=()=>{sess.i++;sess.t=0;if(sess.i>=sess.steps.length)return done();sess.go=true;const a=sess.steps[sess.i-1],b=sess.steps[sess.i];sess.rest=b.k?6:a.j!==b.j?10:20;sess.first=a.j!==b.j;scr()};
 const tick=dt=>{const x=sess.steps[sess.i],put=(i,t)=>{if($(i).textContent!==String(t))$(i).textContent=t},sd=x.e.side?(x.k?', andere kant':', eerste kant'):'';
  if(sess.rest>0){sess.rest-=dt;put('rc',sess.first?'Neem de beginhouding aan':x.k?'Wissel van kant':'Rust even uit');put('rb',Math.max(1,Math.ceil(sess.rest)));put('rl',`Hierna: set ${x.s} van ${x.of}${sd}`);return}
- sess.t+=dt;const D=dur(x.e),n=Math.floor(sess.t/D);if(n>=x.r)return next();const r=at(x.e,sess.t,x.m);sess.f.set(r.p);put('rc',r.c);put('rb',n+1);put('rl',`van ${x.r}, set ${x.s} van ${x.of}${sd}`)};
+ const D=dur(x.e);if(sess.film&&!sess.film.dead){const z=sess.film.time(D);if(z==null)return;sess.t=z}else sess.t+=dt;const n=Math.floor(sess.t/D);if(n>=x.r)return next();const r=at(x.e,sess.t,x.m);sess.f.set(r.p);put('rc',r.c);put('rb',n+1);put('rl',`van ${x.r}, set ${x.s} van ${x.of}${sd}`)};
 const done=()=>{sess.go=false;$('run').innerHTML=`<div class="in"><h2 id="rh" tabindex="-1" style="font-size:32px">Klaar, goed gedaan</h2><p style="margin:14px auto 26px">Hoeveel pijn voel je nu? 0 is geen pijn, 10 is de ergste pijn.</p><div class="big" id="rb">0</div><input id="ps" type="range" min="0" max="10" value="0" aria-label="Pijnscore"><div class="bt"><button id="rx">Niet bewaren</button><button class="y" id="rs">Bewaar score</button></div>${sess.sum.length?`<div class="sum"><h3>Je volgende ronde</h3>${sess.sum.map(z=>`<div><b>${z[0]}</b><span>${z[1]}</span></div>`).join('')}</div>`:''}</div>`;$('rh').focus();
  $('ps').oninput=v=>$('rb').textContent=v.target.value;$('rx').onclick=stop;$('rs').onclick=()=>{log[day()]=+$('ps').value;save('log',log);stop();if($('sch').hidden&&plan.length)location.hash='schema'}};
 addEventListener('keydown',v=>{if(!sess)return;if(v.key==='Escape')stop();if(v.key==='Tab'){const b=[...$('run').querySelectorAll('button,input')];if(v.shiftKey&&(document.activeElement===b[0]||document.activeElement.id==='rh')){v.preventDefault();b.at(-1).focus()}else if(!v.shiftKey&&document.activeElement===b.at(-1)){v.preventDefault();b[0].focus()}}});
